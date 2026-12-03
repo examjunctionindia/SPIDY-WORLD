@@ -2,15 +2,18 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, ChevronRight, Search } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
 import { learningBatches } from '@/data/batches';
 
-export default function BatchDirectoryPage({ params }: { params: { appSlug: string } }) {
-  const app = getLearningApp(params.appSlug);
+export default function BatchDirectoryPage() {
+  const routeParams = useParams<{ appSlug: string }>();
+  const appSlug = routeParams.appSlug;
+  const app = getLearningApp(appSlug);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
-  const batches = useMemo(() => learningBatches.filter((batch) => batch.appSlug === params.appSlug && batch.active), [params.appSlug]);
+  const batches = useMemo(() => learningBatches.filter((batch) => batch.appSlug === appSlug && batch.active), [appSlug]);
   const categories = ['All', ...Array.from(new Set(batches.map((batch) => batch.category)))];
   const filtered = batches.filter((batch) => (category === 'All' || batch.category === category) && batch.name.toLowerCase().includes(query.trim().toLowerCase()));
   if (!app) return <main className="site-shell"><p>App not found.</p><Link href="/">Back to directory</Link></main>;
