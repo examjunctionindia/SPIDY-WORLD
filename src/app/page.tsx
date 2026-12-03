@@ -90,6 +90,7 @@ export default function HomePage() {
         <div className="app-grid">
           {filteredApps.map((app) => (
             <article className="app-card" key={app.name}>
+              <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
               <div className={`app-mark ${app.tone}`}>{app.mark}</div>
               <div className="app-info"><span className="app-tag">{app.tag}</span><h3>{app.name}</h3><p>{app.description}</p></div>
               <button className={favorites.includes(app.name) ? 'favorite-button saved' : 'favorite-button'} aria-label={favorites.includes(app.name) ? `Remove ${app.name} from favorites` : `Add ${app.name} to favorites`} aria-pressed={favorites.includes(app.name)} onClick={() => toggleFavorite(app.name)}><Heart size={15} fill={favorites.includes(app.name) ? 'currentColor' : 'none'} /></button>
