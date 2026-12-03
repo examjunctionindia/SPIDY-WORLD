@@ -3,6 +3,7 @@ import { getLearningApp, learningApps } from '@/data/apps';
 import { notFound } from 'next/navigation';
 import BatchDirectoryClient from './batches/BatchDirectoryClient';
 
+// App landing page includes the searchable, category-filtered batch listing.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
