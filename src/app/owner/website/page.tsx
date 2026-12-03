@@ -10,7 +10,9 @@ type MainSettings = {
 };
 type AppSettings = {
   logoUrl: string; bannerUrl: string; tagline: string; intro: string;
-  sections: { id: string; title: string; visible: boolean }[];
+  sections: { id: string; title: string; visible: boolean; order:number }[];
+  navigation: { id:string; title:string; url:string; visible:boolean; order:number }[];
+  footerLinks: { id:string; title:string; url:string; visible:boolean; order:number }[];
   officialLinks: { id: string; title: string; url: string }[];
 };
 const MAIN_KEY = 'beat-verse-main-website-settings-v1';
@@ -21,7 +23,9 @@ const DEFAULT_MAIN: MainSettings = {
 };
 const DEFAULT_APP: AppSettings = {
   logoUrl: '', bannerUrl: '', tagline: '', intro: '',
-  sections: [{ id: 'batches', title: 'Batches', visible: true }],
+  sections: [{ id: 'batches', title: 'Batches', visible: true, order:1 }],
+  navigation: [{id:'home',title:'Home',url:'/',visible:true,order:1}],
+  footerLinks: [{id:'privacy',title:'Privacy Policy',url:'/privacy',visible:true,order:1},{id:'terms',title:'Terms & Conditions',url:'/terms',visible:true,order:2}],
   officialLinks: []
 };
 const uid = () => crypto.randomUUID();
@@ -73,8 +77,10 @@ export default function WebsiteManagementPage() {
   function addSection() {
     const title = window.prompt('Section name?');
     if (!title?.trim()) return;
-    updateApp({ sections: [...currentApp().sections, { id: uid(), title: title.trim(), visible: true }] });
+    updateApp({ sections: [...currentApp().sections, { id: uid(), title: title.trim(), visible: true, order:currentApp().sections.length+1 }] });
   }
+  function addNavItem(kind:'navigation'|'footerLinks') { updateApp({ [kind]: [...currentApp()[kind], {id:uid(),title:kind==='navigation'?'Menu item':'Footer link',url:'/',visible:true,order:currentApp()[kind].length+1}] }); }
+  function updateNavItem(kind:'navigation'|'footerLinks',id:string,patch:Partial<AppSettings['navigation'][number]>) { updateApp({[kind]:currentApp()[kind].map(item=>item.id===id?{...item,...patch}:item)}); }
   function addOfficialLink() {
     updateApp({ officialLinks: [...currentApp().officialLinks, { id: uid(), title: '', url: '' }] });
   }
@@ -107,11 +113,15 @@ export default function WebsiteManagementPage() {
           <label>App banner URL<input type="url" value={activeApp.bannerUrl} onChange={e => updateApp({ bannerUrl: e.target.value })} /></label>
           <label>Tagline<input value={activeApp.tagline} onChange={e => updateApp({ tagline: e.target.value })} /></label>
           <label>Home introduction<textarea value={activeApp.intro} onChange={e => updateApp({ intro: e.target.value })} /></label>
+          <div className="owner-panel-title"><h3>App navigation / menu</h3><button type="button" className="owner-secondary" onClick={()=>addNavItem('navigation')}>+ Add menu item</button></div>
+          {activeApp.navigation.map(item=><div className="owner-form-row" key={item.id}><label>Title<input value={item.title} onChange={e=>updateNavItem('navigation',item.id,{title:e.target.value})}/></label><label>Destination (URL or #section)<input value={item.url} onChange={e=>updateNavItem('navigation',item.id,{url:e.target.value})}/></label><label>Order<input type="number" min="1" value={item.order} onChange={e=>updateNavItem('navigation',item.id,{order:Number(e.target.value)})}/></label><label><input type="checkbox" checked={item.visible} onChange={e=>updateNavItem('navigation',item.id,{visible:e.target.checked})}/> Show</label><button type="button" className="owner-delete" onClick={()=>updateApp({navigation:activeApp.navigation.filter(x=>x.id!==item.id)})}>Remove</button></div>)}
           <div className="owner-panel-title"><h3>Home sections</h3><button type="button" className="owner-secondary" onClick={addSection}>+ Add section</button></div>
           {activeApp.sections.map(section => <div className="owner-form-row" key={section.id}><label>Section title<input value={section.title} onChange={e => updateSection(section.id, { title: e.target.value })} /></label><label><input type="checkbox" checked={section.visible} onChange={e => updateSection(section.id, { visible: e.target.checked })} /> Show</label><button type="button" className="owner-delete" onClick={() => updateApp({ sections: activeApp.sections.filter(s => s.id !== section.id) })}>Remove</button></div>)}
+          <div className="owner-panel-title"><h3>App footer</h3><button type="button" className="owner-secondary" onClick={()=>addNavItem('footerLinks')}>+ Add footer link</button></div>
+          {activeApp.footerLinks.map(item=><div className="owner-form-row" key={item.id}><label>Title<input value={item.title} onChange={e=>updateNavItem('footerLinks',item.id,{title:e.target.value})}/></label><label>Destination<input value={item.url} onChange={e=>updateNavItem('footerLinks',item.id,{url:e.target.value})}/></label><label>Order<input type="number" min="1" value={item.order} onChange={e=>updateNavItem('footerLinks',item.id,{order:Number(e.target.value)})}/></label><label><input type="checkbox" checked={item.visible} onChange={e=>updateNavItem('footerLinks',item.id,{visible:e.target.checked})}/> Show</label><button type="button" className="owner-delete" onClick={()=>updateApp({footerLinks:activeApp.footerLinks.filter(x=>x.id!==item.id)})}>Remove</button></div>)}
           <div className="owner-panel-title"><h3>Official links</h3><button type="button" className="owner-secondary" onClick={addOfficialLink}>+ Add link</button></div>
           {activeApp.officialLinks.map(link => <div className="owner-form" key={link.id}><label>Link title<input value={link.title} onChange={e => updateApp({ officialLinks: activeApp.officialLinks.map(x => x.id === link.id ? { ...x, title: e.target.value } : x) })} /></label><label>URL<input type="url" value={link.url} onChange={e => updateApp({ officialLinks: activeApp.officialLinks.map(x => x.id === link.id ? { ...x, url: e.target.value } : x) })} /></label><button type="button" className="owner-delete" onClick={() => updateApp({ officialLinks: activeApp.officialLinks.filter(x => x.id !== link.id) })}>Remove</button></div>)}
-          <p className="owner-muted">App header/menu/footer structure stays as approved. App-specific theme and Student Profile are not included.</p>
+          <p className="owner-muted">App name, slug, icon/mark are managed in App Directory. App-specific theme and Student Profile are not included. Sections and links are app-specific.</p>
           <button className="owner-primary">Save App Website settings</button>
         </form>
       </>}
