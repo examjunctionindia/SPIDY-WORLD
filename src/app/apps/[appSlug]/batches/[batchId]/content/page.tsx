@@ -30,7 +30,7 @@ export default async function BatchContentPage({ params }: { params: Promise<{ a
                 {teacher.subjects.map((subject) => (
                   <div className="subject-content" key={subject.id}>
                     <h3>{subject.title}</h3>
-                    <div className="content-tabs"><span className="content-tab active">Classes</span><span className="content-tab">Sheets</span></div>
+                    <div className="content-tabs"><Link className="content-tab active" href={`/apps/${appSlug}/batches/${batchId}/content`}>Classes</Link><Link className="content-tab" href={`/apps/${appSlug}/batches/${batchId}/content/sheets`}>Sheets</Link></div>
                     {subject.chapters.map((chapter) => (
                       <details className="chapter-item" key={chapter.id}>
                         <summary>{chapter.title}<span>{chapter.lessons.length} classes</span></summary>
