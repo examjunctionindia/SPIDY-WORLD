@@ -34,7 +34,7 @@ export default function AppWebsitePreview({ appId, appName }: { appId: string; a
     dbRequest<AppLinkRow[]>(`beat_verse_apps?select=opening_link&slug=eq.${encodeURIComponent(appId)}&active=eq.true`)
       .then(rows => {
         const candidate = rows[0]?.opening_link?.trim() || '';
-        if (active && /^https?:\\/\\//i.test(candidate)) setExternalAppLink(candidate);
+        if (active && (candidate.startsWith('https://') || candidate.startsWith('http://'))) setExternalAppLink(candidate);
       })
       .catch(() => {
         // Keep the app's own home page usable if Supabase is temporarily unavailable.
@@ -46,7 +46,7 @@ export default function AppWebsitePreview({ appId, appName }: { appId: string; a
     .filter(link => link.visible && link.title.trim() && link.url.trim())
     .sort((a, b) => a.order - b.order);
   const links = (settings.officialLinks || [])
-    .filter(link => link.title.trim() && /^https?:\\/\\//i.test(link.url));
+    .filter(link => link.title.trim() && (link.url.startsWith('https://') || link.url.startsWith('http://')));
   const visibleSections = (settings.sections || [])
     .filter(section => section.visible && section.title.trim())
     .sort((a, b) => a.order - b.order);
