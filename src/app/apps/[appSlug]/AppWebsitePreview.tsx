@@ -37,7 +37,8 @@ export default function AppWebsitePreview({ appId, appName }: { appId: string; a
       return () => { active = false; };
     }
 
-    dbRequest<AppLinkRow[]>(`beat_verse_apps?select=opening_link&slug=eq.${encodeURIComponent(appId)}&active=eq.true`)
+    if (appId !== 'futurekul') return () => { active = false; };
+    dbRequest<AppLinkRow[]>(`beat_verse_apps?select=opening_link&slug=eq.futurekul&active=eq.true`)
       .then(rows => {
         const candidate = rows[0]?.opening_link?.trim() || '';
         if (active && (candidate.startsWith('https://') || candidate.startsWith('http://'))) setExternalAppLink(candidate);
