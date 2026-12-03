@@ -27,10 +27,16 @@ export default function AppWebsitePreview({ appId, appName }: { appId: string; a
     }
   }, [appId]);
 
-  // External app destinations are managed in Supabase, not in the static app directory.
+  // Futurekul is the only app allowed to show an external app destination.
+  // All app cards continue to open their own BEAT VERSE internal home.
   useEffect(() => {
     let active = true;
     setExternalAppLink('');
+
+    if (appId !== 'futurekul') {
+      return () => { active = false; };
+    }
+
     dbRequest<AppLinkRow[]>(`beat_verse_apps?select=opening_link&slug=eq.${encodeURIComponent(appId)}&active=eq.true`)
       .then(rows => {
         const candidate = rows[0]?.opening_link?.trim() || '';
