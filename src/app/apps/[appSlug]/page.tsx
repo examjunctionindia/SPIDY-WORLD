@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getLearningApp, learningApps } from '@/data/apps';
 import AppMenuHeader from './AppMenuHeader';
+import AppWebsitePreview from './AppWebsitePreview';
 import BatchDirectoryClient from './batches/BatchDirectoryClient';
 
 export const dynamicParams = false;
@@ -17,6 +18,7 @@ export default async function LearningAppPage({ params }: { params: Promise<{ ap
   return (
     <main className="site-shell app-site app-home-page">
       <AppMenuHeader app={app} />
+      <AppWebsitePreview appId={app.slug} appName={app.name} />
       <BatchDirectoryClient appSlug={app.slug} embedded />
     </main>
   );
