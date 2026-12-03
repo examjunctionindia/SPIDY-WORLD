@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, ArrowUpRight } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
@@ -88,8 +88,15 @@ export default function HomePage() {
           {orderedApps.map((app) => (
             <article className="app-card studybee-app-card" key={app.name}>
               <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
-              <div className={`app-mark ${app.tone}`}>{app.mark}</div>
-              <div className="app-info"><h3>{app.name}</h3></div>
+              <div className="studybee-card-top">
+                <div className={`app-mark ${app.tone}`}>{app.mark}</div>
+                <span className="studybee-card-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
+              </div>
+              <div className="app-info studybee-card-info">
+                <span className="studybee-card-tag">{app.tag}</span>
+                <h3>{app.name}</h3>
+                <p>{app.description}</p>
+              </div>
             </article>
           ))}
         </div>
