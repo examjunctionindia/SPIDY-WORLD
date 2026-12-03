@@ -10,12 +10,39 @@ type BatchContent = { teachers: any[] };
 type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:BatchContent };
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
+const DEMO_KEY='beat-verse-owner-demo-v1';
+function demoRead():{apps:AppItem[];batches:BatchItem[]} {
+  try { const saved=localStorage.getItem(DEMO_KEY); if(saved) return JSON.parse(saved) as {apps:AppItem[];batches:BatchItem[]}; } catch {}
+  return {apps:[],batches:[]};
+}
+function demoWrite(data:{apps:AppItem[];batches:BatchItem[]}) { localStorage.setItem(DEMO_KEY,JSON.stringify(data)); }
 async function api<T>(path:string, init:RequestInit = {}):Promise<T> {
-  if (!apiBase) throw new Error('Owner API URL is not configured. Set NEXT_PUBLIC_BEAT_VERSE_API_URL in the deployment environment.');
-  const response=await fetch(`${apiBase}${path}`,{...init,credentials:'include',headers:{'Content-Type':'application/json',...(init.headers||{})},cache:'no-store'});
-  const data=await response.json().catch(()=>({error:'Unexpected API response'}));
-  if(!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
-  return data as T;
+  if(apiBase){
+    const response=await fetch(`${apiBase}${path}`,{...init,credentials:'include',headers:{'Content-Type':'application/json',...(init.headers||{})},cache:'no-store'});
+    const data=await response.json().catch(()=>({error:'Unexpected API response'}));
+    if(!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+    return data as T;
+  }
+  const data=demoRead(); const method=init.method||'GET'; const body=init.body?JSON.parse(String(init.body)): {};
+  if(method==='GET'&&path==='/api/owner/apps') return {apps:data.apps} as T;
+  const appBatchMatch=path.match(/^\/api\/owner\/apps\/([^/]+)\/batches$/);
+  if(method==='GET'&&appBatchMatch) return {batches:data.batches.filter(batch=>batch.appId===appBatchMatch[1])} as T;
+  if(method==='POST'&&path==='/api/owner/apps'){
+    const app:AppItem={id:crypto.randomUUID(),slug:body.slug,name:body.name,tag:body.tag||'',description:body.description||'',intro:'',mark:body.mark||'',tone:body.tone||'gold',active:1};
+    if(data.apps.some(item=>item.slug===app.slug)) throw new Error('This app slug already exists.');
+    data.apps.unshift(app);demoWrite(data);return app as T;
+  }
+  if(method==='POST'&&appBatchMatch){
+    const batch:BatchItem={id:crypto.randomUUID(),appId:appBatchMatch[1],name:body.name,category:body.category||'General',description:body.description||'',active:false,originalPrice:body.originalPrice??null,discountedPrice:body.discountedPrice??null,thumbnail:body.thumbnail||'',content:body.content||{teachers:[]}};
+    data.batches.unshift(batch);demoWrite(data);return {id:batch.id} as T;
+  }
+  const batchMatch=path.match(/^\/api\/owner\/batches\/([^/]+)$/);
+  if(batchMatch){
+    const index=data.batches.findIndex(batch=>batch.id===batchMatch[1]);if(index<0)throw new Error('Batch not found.');
+    if(method==='DELETE'){data.batches.splice(index,1);demoWrite(data);return {ok:true} as T;}
+    if(method==='PATCH'){data.batches[index]={...data.batches[index],...body};demoWrite(data);return {ok:true} as T;}
+  }
+  throw new Error('Unsupported local preview action.');
 }
 
 export default function OwnerPanelPage(){
@@ -68,7 +95,7 @@ export default function OwnerPanelPage(){
 
   return <main className="site-shell owner-site">
     <header className="topbar app-topbar"><Link className="brand" href="/"><span className="brand-symbol"><BookOpen size={20}/></span><span className="brand-name">BEAT <b>VERSE</b><small>OWNER MANAGEMENT</small></span></Link><Link className="back-link" href="/"><ArrowLeft size={16}/> Public site</Link></header>
-    <section className="owner-heading"><span className="section-kicker"><ShieldCheck size={14}/> OWNER ONLY</span><h1>Control <span>center.</span></h1><p>Manage learning apps and batches. This panel requires Cloudflare Access and the protected Worker API.</p></section>
+    <section className="owner-heading"><span className="section-kicker"><ShieldCheck size={14}/> OWNER ONLY</span><h1>Control <span>center.</span></h1><p>Manage learning apps and batches. Database is not connected yet; this preview saves data only in this browser.</p></section><div className="owner-alert demo-notice">Preview mode · Local browser storage · Not secure for real/private content. Do not add credentials or private materials.</div>
     {errorText&&<div className="owner-alert error" role="alert">{errorText}</div>}
     {message&&<div className="owner-alert success" role="status">{message}</div>}
     <div className="owner-toolbar"><strong>{apps.length} learning apps</strong><button className="owner-secondary" onClick={()=>{void loadApps();if(selectedApp)void loadBatches(selectedApp);}} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
