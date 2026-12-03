@@ -64,3 +64,8 @@ button{cursor:pointer;font:inherit}
 .app-bottom-note svg{color:#9a8050}
 .app-card .card-arrow{color:var(--gold-bright);text-decoration:none}
 @media(max-width:600px){.app-hero{padding:45px 0 38px}.app-hero h1{font-size:43px}.app-highlights{grid-template-columns:1fr;gap:8px;margin-bottom:42px}.highlight-card{padding:14px}.app-empty-state{padding:36px 16px}.app-empty-state h2{font-size:17px}.app-bottom-note{font-size:10px}}
+
+.app-card-link{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.app-card .app-mark,.app-card .app-info{position:relative;z-index:2;pointer-events:none}
+.app-card .favorite-button,.app-card .card-arrow{z-index:3}
+.app-card:focus-within{outline:2px solid rgba(217,183,107,.6);outline-offset:2px}
