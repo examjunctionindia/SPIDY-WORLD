@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2, Save } from 'lucide-react';
 import OwnerContentEditor from './ContentEditor';
+import { learningApps } from '@/data/apps';
 
 type AppItem = { id:string; slug:string; name:string; tag:string; description:string; intro:string; mark:string; tone:string; active:number };
 type BatchContent = { teachers: any[] };
@@ -11,9 +12,15 @@ type BatchItem = { id:string; appId:string; name:string; category:string; descri
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
 const DEMO_KEY='beat-verse-owner-demo-v1';
+function defaultOwnerApps():AppItem[] { return learningApps.map(app=>({id:app.slug,slug:app.slug,name:app.name,tag:app.tag,description:app.description,intro:app.intro,mark:app.mark,tone:app.tone,active:1})); }
 function demoRead():{apps:AppItem[];batches:BatchItem[]} {
-  try { const saved=localStorage.getItem(DEMO_KEY); if(saved) return JSON.parse(saved) as {apps:AppItem[];batches:BatchItem[]}; } catch {}
-  return {apps:[],batches:[]};
+  try {
+    const saved=localStorage.getItem(DEMO_KEY);
+    if(saved){const data=JSON.parse(saved) as {apps:AppItem[];batches:BatchItem[]};if(!Array.isArray(data.apps))data.apps=[];if(!Array.isArray(data.batches))data.batches=[];if(!data.apps.length){data.apps=defaultOwnerApps();demoWrite(data);}return data;}
+  } catch {}
+  const data={apps:defaultOwnerApps(),batches:[] as BatchItem[]};
+  try{demoWrite(data);}catch{}
+  return data;
 }
 function demoWrite(data:{apps:AppItem[];batches:BatchItem[]}) { localStorage.setItem(DEMO_KEY,JSON.stringify(data)); }
 async function api<T>(path:string, init:RequestInit = {}):Promise<T> {
