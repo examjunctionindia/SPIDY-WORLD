@@ -8,6 +8,7 @@ import { dbRequest, readSession } from '@/lib/beatverse-db';
 type App = { id: string; name: string; slug: string; logoUrl?: string; bannerUrl?: string; openingLink?: string; active?: number; cardOrder?: number; tag?: string; description?: string; intro?: string; mark?: string; tone?: string };
 type MainSettings = {
   telegramUrl: string;
+  appVisibility: Record<string, boolean>;
   notifications: { id: string; title: string; body: string; active: boolean }[];
 };
 type AppSettings = {
@@ -22,6 +23,7 @@ const MAIN_KEY = 'beat-verse-main-website-settings-v1';
 const APP_KEY = 'beat-verse-app-website-settings-v1';
 const DEFAULT_MAIN: MainSettings = {
   telegramUrl: '',
+  appVisibility: {},
   notifications: []
 };
 const DEFAULT_APP: AppSettings = {
@@ -50,9 +52,9 @@ export default function WebsiteManagementPage() {
       setSelected(list[0]?.id || '');
       const savedMain = JSON.parse(localStorage.getItem(MAIN_KEY) || 'null');
       if (savedMain) setMain({ ...DEFAULT_MAIN, ...savedMain });
-      dbRequest<{telegram_url:string|null;notifications:MainSettings['notifications']}[]>( 'beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true')
+      dbRequest<{telegram_url:string|null;notifications:MainSettings['notifications'];app_visibility:Record<string,boolean>}[]>( 'beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true')
         .then(rows => {
-          if (rows[0]) setMain(current => ({ ...current, telegramUrl: rows[0].telegram_url || '', notifications: rows[0].notifications || [] }));
+          if (rows[0]) setMain(current => ({ ...current, telegramUrl: rows[0].telegram_url || '', notifications: rows[0].notifications || [], appVisibility: rows[0].app_visibility || {} }));
         })
         .catch(() => {});
       const savedApps = JSON.parse(localStorage.getItem(APP_KEY) || '{}');
@@ -70,7 +72,7 @@ export default function WebsiteManagementPage() {
       await dbRequest('beat_verse_main_settings?on_conflict=singleton', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify({ singleton: true, telegram_url: main.telegramUrl.trim() || null, notifications: main.notifications })
+        body: JSON.stringify({ singleton: true, telegram_url: main.telegramUrl.trim() || null, notifications: main.notifications, app_visibility: main.appVisibility })
       }, session.access_token);
       localStorage.setItem(MAIN_KEY, JSON.stringify(main));
       setNotice('Main Website Management saved in Supabase.');
@@ -117,9 +119,9 @@ export default function WebsiteManagementPage() {
     <div className="owner-toolbar"><div className="motion-options"><button className={tab === 'main' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('main'); setNotice(''); }}>Main Website</button><button className={tab === 'app' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('app'); setNotice(''); }}>App Website</button></div></div>
     {tab === 'main' ? <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Main Website Management</h2><span>App Management · Telegram · Notices</span></div>
       <section className="owner-form">
-        <div className="owner-panel-title"><h3>Static App Directory</h3><span>Manual updates</span></div>
-        <p className="owner-muted">App cards static hain. Is list ko Owner Panel se live edit nahi kiya ja sakta. App add, rename, hide/show, logo/mark ya order change karne ke liye GitHub par <code>src/data/apps.ts</code> manually edit karein, phir build/deploy karein. Deploy hone ke baad hi public Home par changes dikhenge.</p>
-        <div className="owner-muted">Current static apps: {learningApps.map((app, index) => `${index + 1}. ${app.name} (${app.slug})`).join(' · ')}</div>
+        <div className="owner-panel-title"><h3>App Directory · Hide / Show</h3><span>Live visibility</span></div>
+        <p className="owner-muted">Show se app card main website par dikhega. Hide se sirf main website par card chhupega; app aur uska content delete nahi hoga.</p>
+        {learningApps.map(app => <label className="owner-form-row" key={app.slug}><span><strong>{app.name}</strong><small className="owner-muted"> · {app.slug}</small></span><span><input type="checkbox" checked={main.appVisibility[app.slug] !== false} onChange={e => setMain(current => ({...current, appVisibility:{...current.appVisibility,[app.slug]:e.target.checked}}))}/> Show</span></label>)}
       </section>
       <form className="owner-form" onSubmit={e => { e.preventDefault(); saveMain(); }}>
         <div className="owner-panel-title"><h3>Telegram Join Management</h3></div>
