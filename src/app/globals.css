@@ -810,3 +810,48 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   .studybee-home .studybee-telegram-copy strong,
   .studybee-home .studybee-telegram-arrow{transition:none!important}
 }
+
+
+/* Subtle 3D depth animation for the Telegram community card. */
+.studybee-home .studybee-telegram-card{
+  transform:perspective(900px) translateZ(0);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.studybee-home .studybee-telegram-icon,
+.studybee-home .studybee-telegram-copy,
+.studybee-home .studybee-telegram-arrow{
+  transform:translateZ(0);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),background-color .24s ease,border-color .24s ease,color .24s ease,box-shadow .24s ease;
+}
+@media(hover:hover) and (pointer:fine){
+  .studybee-home .studybee-telegram-card:hover{
+    transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px) scale(1.008);
+    box-shadow:0 16px 34px rgba(0,0,0,.34),0 0 22px rgba(41,151,255,.11);
+  }
+  .studybee-home .studybee-telegram-card:hover .studybee-telegram-icon{
+    transform:translateZ(15px) scale(1.045);
+  }
+  .studybee-home .studybee-telegram-card:hover .studybee-telegram-copy{
+    transform:translateZ(9px);
+  }
+  .studybee-home .studybee-telegram-card:hover .studybee-telegram-arrow{
+    transform:translateZ(19px) translateX(3px) rotate(-5deg);
+  }
+}
+.studybee-home .studybee-telegram-card:active{
+  transform:perspective(900px) rotateX(1deg) scale(.985);
+  box-shadow:0 5px 14px rgba(0,0,0,.3),0 0 16px rgba(41,151,255,.1);
+}
+.studybee-home .studybee-telegram-card:active .studybee-telegram-icon{
+  transform:translateZ(8px) scale(1.025);
+}
+.studybee-home .studybee-telegram-card:active .studybee-telegram-arrow{
+  transform:translateZ(10px) scale(.96);
+}
+@media(prefers-reduced-motion:reduce){
+  .studybee-home .studybee-telegram-card,
+  .studybee-home .studybee-telegram-icon,
+  .studybee-home .studybee-telegram-copy,
+  .studybee-home .studybee-telegram-arrow{transform:none!important;will-change:auto!important}
+}
