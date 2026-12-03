@@ -1,16 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { learningApps as apps } from '@/data/apps';
 import { ArrowUpRight, Bell, BookOpen, ChevronRight, GraduationCap, Heart, Search, Sparkles, X } from 'lucide-react';
 
-const apps = [
-  { name: 'SelectionWay', tag: 'Competitive Exams', mark: 'SW', tone: 'violet', description: 'Focused preparation for your next selection.' },
-  { name: 'Physics Wallah', tag: 'School & Exams', mark: 'PW', tone: 'blue', description: 'Explore classes, batches and study material.' },
-  { name: 'Mission Jeet', tag: 'Exam Preparation', mark: 'MJ', tone: 'green', description: 'Structured learning for ambitious students.' },
-  { name: 'Next Topper', tag: 'School Learning', mark: 'NT', tone: 'orange', description: 'Learn concepts and prepare with confidence.' },
-  { name: 'Bee Books', tag: 'Books & Notes', mark: 'BB', tone: 'gold', description: 'Find useful books and learning resources.' },
-  { name: 'Master Sahab', tag: 'Learning Platform', mark: 'MS', tone: 'pink', description: 'Discover lessons and classroom content.' },
-];
+
 
 const FAVORITES_KEY = 'beat-verse-favorite-apps';
 
@@ -98,7 +93,7 @@ export default function HomePage() {
               <div className={`app-mark ${app.tone}`}>{app.mark}</div>
               <div className="app-info"><span className="app-tag">{app.tag}</span><h3>{app.name}</h3><p>{app.description}</p></div>
               <button className={favorites.includes(app.name) ? 'favorite-button saved' : 'favorite-button'} aria-label={favorites.includes(app.name) ? `Remove ${app.name} from favorites` : `Add ${app.name} to favorites`} aria-pressed={favorites.includes(app.name)} onClick={() => toggleFavorite(app.name)}><Heart size={15} fill={favorites.includes(app.name) ? 'currentColor' : 'none'} /></button>
-              <span className="card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
+              <Link className="card-arrow" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`}><ArrowUpRight size={18} /></Link>
             </article>
           ))}
         </div>
