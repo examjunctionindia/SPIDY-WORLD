@@ -11,7 +11,8 @@ const MOTION_KEY = 'beat-verse-motion-mode';
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 export default function HomePage() {
-  const [showNotifications, setShowNotifications] = useState(false);\n  const [showOwnerPanel, setShowOwnerPanel] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showOwnerPanel, setShowOwnerPanel] = useState(false);
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
@@ -25,6 +26,19 @@ export default function HomePage() {
       }
     } catch { /* use balanced motion by default */ }
   }, []);
+
+  useEffect(() => {
+    if (!showOwnerPanel) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowOwnerPanel(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [showOwnerPanel]);
 
   function changeMotionMode(mode: MotionMode) {
     setMotionMode(mode);
