@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowUpRight, BookOpen, ChevronRight, GraduationCap } from '
 import { getLearningApp, learningApps } from '@/data/apps';
 import { notFound } from 'next/navigation';
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return learningApps.map((app) => ({ appSlug: app.slug }));
 }
