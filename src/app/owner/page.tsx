@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2, Save } from 'lucide-react';
 import OwnerContentEditor from './ContentEditor';
 import { learningApps } from '@/data/apps';
+import type { BatchTeacher } from '@/data/batches';
 
 type AppItem = { id:string; slug:string; name:string; tag:string; description:string; intro:string; mark:string; tone:string; active:number };
-type BatchContent = { teachers: any[] };
+type BatchContent = { teachers: BatchTeacher[] };
 type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:BatchContent };
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
