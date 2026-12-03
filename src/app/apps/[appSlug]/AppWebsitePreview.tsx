@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { dbRequest } from '@/lib/beatverse-db';
 
 type AppHomeSettings = {
   bannerUrl?: string;
@@ -11,8 +12,12 @@ type AppHomeSettings = {
   officialLinks?: { id: string; title: string; url: string }[];
 };
 
+type AppLinkRow = { opening_link: string | null };
+
 export default function AppWebsitePreview({ appId, appName }: { appId: string; appName: string }) {
   const [settings, setSettings] = useState<AppHomeSettings>({});
+  const [externalAppLink, setExternalAppLink] = useState('');
+
   useEffect(() => {
     try {
       const all = JSON.parse(localStorage.getItem('beat-verse-app-website-settings-v1') || '{}') as Record<string, AppHomeSettings>;
@@ -22,17 +27,40 @@ export default function AppWebsitePreview({ appId, appName }: { appId: string; a
     }
   }, [appId]);
 
+  // External app destinations are managed in Supabase, not in the static app directory.
+  useEffect(() => {
+    let active = true;
+    setExternalAppLink('');
+    dbRequest<AppLinkRow[]>(`beat_verse_apps?select=opening_link&slug=eq.${encodeURIComponent(appId)}&active=eq.true`)
+      .then(rows => {
+        const candidate = rows[0]?.opening_link?.trim() || '';
+        if (active && /^https?:\\/\\//i.test(candidate)) setExternalAppLink(candidate);
+      })
+      .catch(() => {
+        // Keep the app's own home page usable if Supabase is temporarily unavailable.
+      });
+    return () => { active = false; };
+  }, [appId]);
+
   const footerLinks = (settings.footerLinks || [])
     .filter(link => link.visible && link.title.trim() && link.url.trim())
     .sort((a, b) => a.order - b.order);
   const links = (settings.officialLinks || [])
-    .filter(link => link.title.trim() && /^https?:\/\//i.test(link.url));
+    .filter(link => link.title.trim() && /^https?:\\/\\//i.test(link.url));
   const visibleSections = (settings.sections || [])
     .filter(section => section.visible && section.title.trim())
     .sort((a, b) => a.order - b.order);
 
   return (
     <>
+      {externalAppLink && (
+        <section className="managed-app-official-links">
+          <h2>Official App</h2>
+          <a className="owner-primary app-external-launch" href={externalAppLink} target="_blank" rel="noopener noreferrer">
+            Open {appName} App ↗
+          </a>
+        </section>
+      )}
       {settings.bannerUrl && <div className="managed-app-banner"><img src={settings.bannerUrl} alt={appName} /></div>}
       {(settings.tagline || settings.intro) && (
         <section className="managed-app-intro">
