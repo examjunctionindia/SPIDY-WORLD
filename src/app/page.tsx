@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2 } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
@@ -116,7 +116,7 @@ export default function HomePage() {
         </div>
       </section>}
 
-      {telegramUrl && <a className="telegram-join-banner" href={telegramUrl} target="_blank" rel="noreferrer"><span className="telegram-join-icon">✈</span><span><strong>Join our Telegram community</strong><small>Get updates and learning announcements.</small></span></a>}
+      {telegramUrl && <a className="telegram-join-banner studybee-telegram-card" href={telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Join our Telegram community"><span className="telegram-join-icon studybee-telegram-icon"><Send size={25} strokeWidth={1.8} /></span><span className="studybee-telegram-copy"><strong>Join Our Telegram</strong><small><i aria-hidden="true" />86,148 JOINED</small></span><span className="studybee-telegram-arrow"><ArrowRight size={23} /></span></a>}
 
       <section className="apps-section studybee-apps" id="apps">
         <div className="section-heading"><div><span className="section-kicker">LEARNING DIRECTORY</span><h2>Explore <span>your apps.</span></h2></div></div>
