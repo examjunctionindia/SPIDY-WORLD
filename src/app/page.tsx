@@ -1,5 +1,7 @@
 'use client';
 
+// Production sync: app search and favorites belong inside each app's batch directory.
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as apps } from '@/data/apps';
