@@ -349,3 +349,10 @@ html[data-theme="system"]{color-scheme:light dark}
 @media(prefers-color-scheme:dark){html[data-theme="system"]{--bg:#090909;--panel:#121211;--panel2:#171715;--gold:#d9b76b;--gold-bright:#f0d18a;--text:#f5f1e8;--muted:#96938a;--line:rgba(255,255,255,.08)}}
 @media(prefers-color-scheme:light){html[data-theme="system"]{--bg:#f5f3ee;--panel:#fff;--panel2:#eeece6;--gold:#9b7227;--gold-bright:#7a5618;--text:#211f1b;--muted:#68645c;--line:rgba(35,30,20,.13)}}
 .main-notification-item{padding:11px 0;border-top:1px solid var(--line)}.main-notification-item strong{font-size:12px}.main-notification-item p{font-size:11px;line-height:1.55;color:var(--muted);white-space:pre-wrap}
+
+/* Top-right Study Bee-style animated notification bell. */
+.notification-bell-button{position:relative;width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(217,183,107,.28);border-radius:50%;background:linear-gradient(145deg,#1d1a13,#0e0e0d);color:var(--gold-bright);cursor:pointer;overflow:visible}
+.notification-bell-icon{filter:drop-shadow(0 0 5px rgba(240,209,138,.22));transform-origin:50% 12%;animation:notification-bell-sway 2.8s ease-in-out infinite}
+.notification-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);border-radius:999px;background:#e53935;color:#fff;font-size:10px;line-height:1;font-weight:800;letter-spacing:-.2px;box-shadow:0 2px 8px rgba(229,57,53,.35)}
+@keyframes notification-bell-sway{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(12deg)}80%{transform:rotate(-10deg)}84%{transform:rotate(7deg)}88%{transform:rotate(-4deg)}92%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.notification-bell-icon{animation:none}}
