@@ -11,16 +11,19 @@
 - [x] Add lint/build verification workflow
 - [x] Create responsive dark/gold design foundation
 - [x] Build public home and app directory cards
-- [x] Add Owner Panel bottom-sheet launcher directly below app cards
+- [x] Add Owner Panel launcher directly below app cards; opens full Owner Panel page
 - [x] Add individual app routes
 - [x] Motion selector exists on public Home (local preference)
 - [x] Owner website settings preview page added (Main Website and per-App Website settings; browser-local only)
+- [x] Main Website preview settings connected to public home for site name/tagline, theme, Telegram, app ordering, and notices
+- [x] Seed existing app directory entries into Owner Panel browser preview
 - [ ] Connect website settings to approved persistent backend
 - [ ] Confirm approved Main Website theme behavior
 
 ## Phase 2: Public app and batch experience
 - [x] App card routes to the app website
 - [x] Batch listing/search/category filter structure exists
+- [x] Owner-created active preview batches render in the public App Home preview; Batch Details remains empty and Batch Content opens separately in the preview
 - [x] Favorites moved into the category-filter row on the implementation branch
 - [x] App header uses app logo/name and menu trigger
 - [x] Batch Details route now presents an empty Details tab and separate Content tab
@@ -39,8 +42,10 @@
 - [ ] Persist settings through secure Owner API/database
 - [x] Batch CRUD/visibility and overview editing in Owner Panel local preview
 - [x] Teacher/Subject/Chapter/Class/Sheet/Note add/edit/delete and visibility/order fields in content editor local preview
+- [x] App-scoped Category add/delete in browser preview and public filter
 - [ ] Category CRUD with persistent category records
-- [ ] Dynamic public-site rendering from Owner-managed data
+- [x] Public App Home reads browser-local preview settings, categories and active batches
+- [ ] Complete dynamic public-site rendering from Owner-managed data through secure shared backend
 - [ ] Class link paste and auto-detect behavior in Admin Panel
 - [ ] Secure Owner authentication and server-side authorization
 - [ ] Validate app data isolation
@@ -63,11 +68,15 @@
 - `feature/finalized-app-home`
 - Changes are isolated from `main`.
 - Owner website settings page and Owner Panel link added to this branch.
-- Main Website now has a bottom-sheet Owner Panel launcher beneath the app-card grid, with Website Management and App & Content Management routes.
+- Main Website Owner Panel launcher beneath app cards opens the full `/owner` page (not a bottom sheet).
+- Main Website preview settings are wired into the public home; app website banner/intro/sections and categories are rendered from browser-local settings.
+- Owner Panel seeds existing directory apps and local published batches appear in public app-home preview.
 - Content editor expanded for CRUD actions, link detection/manual type, visibility and order fields.
 - PR #1 body updated with current scope and limitations.
 - Settings currently use browser localStorage only; not secure, shared, or production-live.
-- Build/lint and browser/UI verification have not been run in this session.
+- CI previously failed due missing npm lockfile cache config and missing ESLint flat config; workflow install was adjusted and ESLint flat config added.
+- Latest CI run/status has not yet been reported; do not claim build passes.
+- Build/lint and browser/UI verification are still required.
 - CI workflow runs have not yet appeared for the latest commits; verify before merge.
 - Review via draft pull request before merge; do not deploy until verification.
 
