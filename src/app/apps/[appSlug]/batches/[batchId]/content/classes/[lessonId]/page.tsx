@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen, FileText, ExternalLink } from 'lucide-react';
-import { getLearningApp } from '@/data/apps';
+import { getLearningApp, learningApps } from '@/data/apps';
 import { getLearningBatch, learningBatches } from '@/data/batches';
 
 
 export const dynamicParams = false;
-export function generateStaticParams() { return learningBatches.flatMap(batch => batch.teachers.flatMap(teacher => teacher.subjects.flatMap(subject => subject.chapters.flatMap(chapter => chapter.lessons.map(lesson => ({ appSlug: batch.appSlug, batchId: batch.id, lessonId: lesson.id })))))); }
+export function generateStaticParams() { return [...learningBatches.flatMap(batch => batch.teachers.flatMap(teacher => teacher.subjects.flatMap(subject => subject.chapters.flatMap(chapter => chapter.lessons.map(lesson => ({ appSlug: batch.appSlug, batchId: batch.id, lessonId: lesson.id }))))), ...learningApps.map(app => ({ appSlug: app.slug, batchId: '__empty__', lessonId: '__empty__' }))]; }
 
 function youtubeEmbed(url: string) {
   try {
