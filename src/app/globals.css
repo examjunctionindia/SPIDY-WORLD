@@ -349,3 +349,82 @@ html[data-theme="system"]{color-scheme:light dark}
 @media(prefers-color-scheme:dark){html[data-theme="system"]{--bg:#090909;--panel:#121211;--panel2:#171715;--gold:#d9b76b;--gold-bright:#f0d18a;--text:#f5f1e8;--muted:#96938a;--line:rgba(255,255,255,.08)}}
 @media(prefers-color-scheme:light){html[data-theme="system"]{--bg:#f5f3ee;--panel:#fff;--panel2:#eeece6;--gold:#9b7227;--gold-bright:#7a5618;--text:#211f1b;--muted:#68645c;--line:rgba(35,30,20,.13)}}
 .main-notification-item{padding:11px 0;border-top:1px solid var(--line)}.main-notification-item strong{font-size:12px}.main-notification-item p{font-size:11px;line-height:1.55;color:var(--muted);white-space:pre-wrap}
+
+
+/* December homepage polish: premium offer, centered hero and Telegram card */
+.studybee-home{position:relative;isolation:isolate}
+.studybee-home::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(217,183,107,.13) 1px,transparent 1px);background-size:25px 25px;opacity:.22}
+.studybee-home .topbar{height:82px}
+.studybee-home .brand-symbol{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ffe7a1,#b7832b 70%,#704711);color:#261b08;box-shadow:0 5px 20px #d9b76b25}
+.studybee-home .brand-name{font-size:17px;letter-spacing:2px}
+.studybee-home .brand-name small{font-size:8px;letter-spacing:2.6px}
+.studybee-home .icon-button{width:46px;height:46px;border-radius:50%;position:relative}
+.notification-trigger .notification-count{position:absolute;right:-3px;top:-5px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#e33c3c;color:white;font-size:10px;font-weight:800;border:2px solid #090909}
+.studybee-hero{min-height:0;padding:54px 0 38px;border-bottom:0;background:radial-gradient(ellipse at 50% 24%,rgba(194,145,48,.14),transparent 56%)}
+.studybee-hero-inner{max-width:760px}
+.hero-logo-wrap{margin-bottom:28px}
+.hero-logo-book{width:112px;height:112px;border-radius:50%;border:3px solid #f7d98c;background:radial-gradient(circle at 32% 25%,#ffe8a9,#d5a13e 65%,#9a671b);color:#2b1d08;box-shadow:0 0 0 8px rgba(217,183,107,.07),0 15px 42px rgba(0,0,0,.48),0 0 35px rgba(217,183,107,.15)}
+.studybee-hero h1{max-width:680px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,7.3vw,82px);font-weight:700;line-height:1.06;letter-spacing:-2.2px;margin:10px 0 22px;text-wrap:balance}
+.studybee-hero p{max-width:650px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(15px,2.2vw,20px);line-height:1.65;color:#b8b1a5}
+.limited-offer-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-width:260px;min-height:68px;margin-top:38px;padding:14px 30px;border:2px solid #dcae45;border-radius:999px;background:linear-gradient(120deg,rgba(55,38,12,.72),rgba(26,20,10,.92));color:#f4cf72;font-size:19px;font-weight:750;box-shadow:0 0 0 1px rgba(255,223,139,.08),0 0 28px rgba(213,157,43,.16),inset 0 0 20px rgba(213,157,43,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.limited-offer-button:hover{transform:translateY(-2px);border-color:#ffe09a;box-shadow:0 0 35px rgba(213,157,43,.28),inset 0 0 22px rgba(213,157,43,.1)}
+.limited-offer-button svg{color:#ff9c26}
+.telegram-join-banner{min-height:112px;margin:12px 0 48px;padding:20px 24px;border-radius:24px;border-color:rgba(217,183,107,.25);background:linear-gradient(110deg,#211c13,#171613 60%,#211b11);box-shadow:0 12px 35px rgba(0,0,0,.2);transition:border-color .2s,transform .2s}
+.telegram-join-banner:hover{border-color:rgba(240,209,138,.55);transform:translateY(-2px)}
+.telegram-join-icon{width:64px;height:64px;border-radius:50%;background:#08090e;color:#c4c7d3}
+.telegram-copy{display:grid;gap:9px;flex:1;min-width:0}
+.telegram-join-banner strong{font-size:19px;font-weight:750;color:#f5f1e8}
+.telegram-join-banner small{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:1.6px;color:#aaa397}
+.telegram-join-banner small i{width:9px;height:9px;border-radius:50%;background:#20d486;box-shadow:0 0 12px #20d48680}
+.telegram-arrow{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#292721;color:#c7bda8;transition:background .2s,color .2s}
+.telegram-join-banner:hover .telegram-arrow{background:#d9b76b;color:#17130a}
+.studybee-apps{padding-top:4px}
+.studybee-apps .section-heading{margin-bottom:25px}
+.studybee-apps .section-heading h2{font-size:clamp(25px,3.5vw,34px);font-weight:500}
+.studybee-app-card{min-height:235px;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:22px 14px;border-radius:25px;border-color:rgba(217,183,107,.18);background:linear-gradient(145deg,#171715,#10100f);text-align:center}
+.studybee-app-card:hover{border-color:rgba(217,183,107,.45);box-shadow:0 12px 30px #0005}
+.studybee-app-card .app-mark{width:112px;height:112px;flex:0 0 112px;border-radius:27px;border:7px solid #09090b;outline:1px solid #4b463b;background:linear-gradient(145deg,#ffe6a1,#c28b2c);color:#241a09;font-size:22px;box-shadow:0 0 0 7px #ffffff08,inset 0 0 0 2px #fff5d1}
+.studybee-app-card .app-info h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;margin:0;color:#f1ece2}
+.studybee-app-card .app-info{padding:0}
+.studybee-app-card .app-card-link{z-index:2}
+.studybee-app-card .app-mark,.studybee-app-card .app-info{pointer-events:none}
+.studybee-home .owner-panel-entry{margin:28px 0 10px}
+.offer-modal-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
+.offer-modal{position:relative;width:min(100%,470px);max-height:min(80dvh,650px);overflow:auto;padding:35px 28px 30px;border:1px solid rgba(230,188,93,.45);border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#342817,#171511 65%);box-shadow:0 25px 90px #000b,0 0 35px #d9b76b18;text-align:center}
+.offer-modal-close{position:absolute;right:15px;top:15px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:50%;background:#ffffff09;color:#d9d0c1}
+.offer-modal-icon{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 17px;border:1px solid #d9b76b66;border-radius:50%;background:#d9b76b18;color:#f4bb51}
+.offer-modal .section-kicker{justify-content:center}
+.offer-modal h2{margin:12px 0 18px;font-family:Georgia,serif;font-size:34px;color:#f3e7ca}
+.offer-empty{color:#aaa397;font-size:13px;line-height:1.8}
+.offer-notice{text-align:left;padding:14px;margin:10px 0;border:1px solid #d9b76b35;border-radius:12px;background:#ffffff08}
+.offer-notice strong{color:#f1d58e;font-size:14px}
+.offer-notice p{margin:7px 0 0;color:#c0b7a6;font-size:12px;line-height:1.7;white-space:pre-wrap}
+@media(max-width:600px){
+ .studybee-home .topbar{height:70px}
+ .studybee-home .brand-symbol{width:38px;height:38px;border-radius:12px}
+ .studybee-home .brand-name{font-size:13px;letter-spacing:1.6px}
+ .studybee-home .brand-name small{font-size:7px;letter-spacing:2px}
+ .studybee-home .top-actions{gap:11px}
+ .studybee-home .icon-button{width:38px;height:38px}
+ .studybee-hero{padding:52px 0 34px}
+ .hero-logo-wrap{margin-bottom:27px}
+ .hero-logo-book{width:105px;height:105px}
+ .studybee-hero h1{font-size:clamp(43px,12vw,59px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0 20px}
+ .studybee-hero p{font-size:15px;line-height:1.65;padding:0 5px}
+ .limited-offer-button{min-width:0;width:min(100%,290px);min-height:66px;margin-top:36px;font-size:18px}
+ .telegram-join-banner{min-height:104px;margin:12px 0 42px;padding:15px;border-radius:21px;gap:12px}
+ .telegram-join-icon{width:55px;height:55px;flex:0 0 55px}
+ .telegram-join-banner strong{font-size:16px}
+ .telegram-join-banner small{font-size:9px;letter-spacing:1px}
+ .telegram-arrow{width:42px;height:42px;flex:0 0 42px}
+ .studybee-apps{padding-top:0}
+ .studybee-apps .section-heading{margin-bottom:21px}
+ .studybee-apps .section-heading h2{font-size:25px}
+ .studybee-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studybee-app-card{min-height:205px;padding:17px 9px;gap:16px;border-radius:22px}
+ .studybee-app-card .app-mark{width:94px;height:94px;flex-basis:94px;border-radius:24px;font-size:19px}
+ .studybee-app-card .app-info h3{font-size:17px;line-height:1.3}
+ .offer-modal{padding:32px 20px 25px}
+ .offer-modal h2{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){.limited-offer-button,.telegram-join-banner,.telegram-arrow,.studybee-app-card{transition:none}}
