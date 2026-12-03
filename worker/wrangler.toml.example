@@ -1,0 +1,15 @@
+name = "beat-verse-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "beat-verse-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+ACCESS_TEAM_DOMAIN = "https://REPLACE_WITH_TEAM.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_CLOUDFLARE_ACCESS_APPLICATION_AUD"
+OWNER_EMAIL = "REPLACE_WITH_OWNER_EMAIL"
+ALLOWED_ORIGIN = "https://beat-verse.pages.dev"
