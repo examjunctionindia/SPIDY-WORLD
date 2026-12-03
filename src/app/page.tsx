@@ -6,22 +6,33 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, ArrowUpRight, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, Calculator, Globe, Microscope, LibraryBig } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
-const APP_SETTINGS_KEY = 'beat-verse-app-website-settings-v1';
-const OWNER_APPS_KEY = 'beat-verse-owner-demo-v1';
 type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
 type MotionMode = 'smooth' | 'balanced' | 'lite';
-type LogoApp = { id?: string; slug?: string; name?: string; logoUrl?: string };
-type LogoSettings = Record<string, { logoUrl?: string }>;
+
+
+function BuiltInAppLogo({ slug, mark }: { slug: string; mark: string }) {
+  const iconMap: Record<string, typeof GraduationCap> = {
+    selectionway: Target, 'physics-wallah': Atom, 'mission-jeet': Trophy,
+    'next-topper': GraduationCap, 'bee-books': BookMarked, 'master-sahab': LibraryBig,
+    unc: Landmark, futurekul: Brain, 'exam-junction': BookOpen,
+  };
+  const Icon = iconMap[slug] || GraduationCap;
+  return <span className={`studybee-built-in-logo logo-${slug}`} aria-hidden="true">
+    <span className="built-in-logo-glow" />
+    <Icon className="built-in-logo-icon" size={43} strokeWidth={1.8} />
+    <span className="built-in-logo-mark">{mark}</span>
+    <span className="built-in-logo-spark">✦</span>
+  </span>;
+}
 
 export default function HomePage() {
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
-  const [appLogoUrls, setAppLogoUrls] = useState<Record<string, string>>({});
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
   const orderedApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
@@ -39,17 +50,6 @@ export default function HomePage() {
         if (parsed.theme) document.documentElement.dataset.theme = parsed.theme;
       }
 
-      // App logos configured in Owner > Website Management are displayed on the directory cards.
-      const ownerData = JSON.parse(window.localStorage.getItem(OWNER_APPS_KEY) || '{}') as { apps?: LogoApp[] };
-      const appList = Array.isArray(ownerData.apps) ? ownerData.apps : [];
-      const appSettings = JSON.parse(window.localStorage.getItem(APP_SETTINGS_KEY) || '{}') as LogoSettings;
-      const logoMap: Record<string, string> = {};
-      fallbackApps.forEach(app => {
-        const ownerApp = appList.find(item => item.slug === app.slug || item.name === app.name);
-        const logoUrl = (ownerApp?.logoUrl || (ownerApp?.id ? appSettings[ownerApp.id]?.logoUrl : '') || '').trim();
-        if (logoUrl) logoMap[app.slug] = logoUrl;
-      });
-      setAppLogoUrls(logoMap);
     } catch { /* use static public defaults */ }
   }, []);
 
@@ -106,8 +106,7 @@ export default function HomePage() {
             <article className="app-card studybee-app-card studybee-logo-card" key={app.name}>
               <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
               <div className="studybee-logo-frame">
-                {appLogoUrls[app.slug] && <img className="studybee-app-logo" src={appLogoUrls[app.slug]} alt={`${app.name} logo`} onError={(event) => { event.currentTarget.hidden = true; const fallback = event.currentTarget.nextElementSibling; if (fallback instanceof HTMLElement) fallback.hidden = false; }} />}
-                <span className={`studybee-logo-fallback ${app.tone}`} hidden={Boolean(appLogoUrls[app.slug])}>{mainSettings.appCardMarks?.[app.slug] || app.mark}</span>
+                <BuiltInAppLogo slug={app.slug} mark={mainSettings.appCardMarks?.[app.slug] || app.mark} />
               </div>
               <div className="studybee-logo-card-title"><h3>{app.name}</h3></div>
             </article>
