@@ -79,6 +79,14 @@ export default function OwnerPanelPage(){
   useEffect(()=>{void loadApps();},[]);
   useEffect(()=>{void loadBatches(selectedApp);},[selectedApp]);
 
+  function exportPreviewData(){
+    const data=demoRead();
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;link.download='beat-verse-preview-backup.json';link.click();
+    URL.revokeObjectURL(url);
+  }
   async function createApp(event:FormEvent){
     event.preventDefault();setBusy(true);setErrorText('');setMessage('');
     try{await api('/api/owner/apps',{method:'POST',body:JSON.stringify({...appForm,mark:appForm.name.trim().slice(0,2).toUpperCase(),tone:'gold',active:true})});setAppForm({name:'',slug:'',tag:'',description:''});setMessage('App created.');await loadApps();}
@@ -106,7 +114,7 @@ export default function OwnerPanelPage(){
     <section className="owner-heading"><span className="section-kicker"><ShieldCheck size={14}/> OWNER ONLY</span><h1>Control <span>center.</span></h1><p>Manage learning apps and batches. Database is not connected yet; this preview saves data only in this browser.</p></section><div className="owner-alert demo-notice">Preview mode · Local browser storage · Not secure for real/private content. Do not add credentials or private materials.</div>
     {errorText&&<div className="owner-alert error" role="alert">{errorText}</div>}
     {message&&<div className="owner-alert success" role="status">{message}</div>}
-    <div className="owner-toolbar"><strong>{apps.length} learning apps</strong><button className="owner-secondary" onClick={()=>{void loadApps();if(selectedApp)void loadBatches(selectedApp);}} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
+    <div className="owner-toolbar"><strong>{apps.length} learning apps</strong><div className="owner-toolbar-actions"><button className="owner-secondary" onClick={exportPreviewData}>Export local backup</button><button className="owner-secondary" onClick={()=>{void loadApps();if(selectedApp)void loadBatches(selectedApp);}} disabled={loading}><RefreshCw size={15}/> Refresh</button></div></div>
     <div className="owner-layout">
       <section className="owner-panel"><div className="owner-panel-title"><h2>App directory</h2><span>{apps.length}</span></div>
         {loading?<p className="owner-muted">Loading protected data…</p>:apps.length?apps.map(app=><div key={app.id} className={selectedApp===app.id?'owner-app-choice selected':'owner-app-choice'}><button className="owner-app-main" onClick={()=>setSelectedApp(app.id)}><span className="owner-app-mark">{app.mark||app.name.slice(0,2)}</span><span><strong>{app.name}</strong><small>/{app.slug}</small></span><span className={app.active?'owner-status active':'owner-status'}>{app.active?'Active':'Hidden'}</span></button><button className="owner-status-toggle" disabled={busy} onClick={async()=>{setBusy(true);try{await api('/api/owner/apps/'+app.id,{method:'PATCH',body:JSON.stringify({active:app.active?0:1})});setMessage(app.active?'App hidden.':'App published.');await loadApps();}catch(e){setErrorText(e instanceof Error?e.message:'App status update failed.');}finally{setBusy(false);}}}>{app.active?'Hide':'Publish'}</button></div>):<p className="owner-muted">No apps in the database yet.</p>}
