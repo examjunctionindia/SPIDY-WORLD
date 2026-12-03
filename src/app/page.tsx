@@ -107,7 +107,7 @@ export default function HomePage() {
           <div className="studybee-notification-list">
             {displayNotifications.map((item, index) => <article className="studybee-notification-card" key={item.id}>
               <div className="studybee-notification-meta"><span className="studybee-notification-avatar" aria-hidden="true"><LibraryBig size={17} strokeWidth={2} /></span><span><strong>BEAT VERSE ADMIN</strong><small>{formatNotificationDate(item)}</small></span></div>
-              <h3>{item.title}</h3><p>{item.id === 'study-check-in' ? <><strong className="study-check-in-emphasis">Kaisa hai mere bachcha</strong><br />Padhai achhi chal rahi hai na, baby 💋🤭</> : item.body}</p>
+              {item.id !== 'study-check-in' && <h3>{item.title}</h3>}<p>{item.id === 'study-check-in' ? <><strong className="study-check-in-emphasis">Kaisa hai mere bachcha</strong><br />Padhai achhi chal rahi hai na, baby 💋🤭</> : item.body}</p>
               <div className="studybee-notification-likes" aria-label={`${(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')} likes`}><span aria-hidden="true">♡</span><strong>{(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')}</strong><span>Likes</span></div>
             </article>)}
           </div>
