@@ -6,6 +6,8 @@ import Link from 'next/link';
 type App = { id: string; name: string; slug: string };
 type MainSettings = {
   siteName: string; tagline: string; theme: 'light' | 'dark' | 'system';
+  heroVisible:boolean; heroTitle:string; heroDescription:string; heroBannerUrl:string;
+  aboutVisible:boolean; aboutTitle:string; aboutDescription:string;
   telegramUrl: string; appOrder: string[]; appVisibility: Record<string,boolean>; appCardMarks: Record<string,string>; notifications: { id: string; title: string; body: string; active: boolean }[];
 };
 type AppSettings = {
@@ -19,6 +21,7 @@ const MAIN_KEY = 'beat-verse-main-website-settings-v1';
 const APP_KEY = 'beat-verse-app-website-settings-v1';
 const DEFAULT_MAIN: MainSettings = {
   siteName: 'BEAT VERSE', tagline: 'YOUR LEARNING UNIVERSE', theme: 'dark',
+  heroVisible:true,heroTitle:'Your learning universe.',heroDescription:'One place. Many possibilities. Learn, grow and achieve—at your own pace.',heroBannerUrl:'',aboutVisible:true,aboutTitle:'One place. Many possibilities.',aboutDescription:'Find your learning space with Beat Verse.',
   telegramUrl: '', appOrder: [], appVisibility: {}, appCardMarks: {}, notifications: []
 };
 const DEFAULT_APP: AppSettings = {
@@ -98,6 +101,14 @@ export default function WebsiteManagementPage() {
         <label>Tagline<input value={main.tagline} onChange={e => setMain({ ...main, tagline: e.target.value })} /></label>
         <label>Theme & Appearance<select value={main.theme} onChange={e => setMain({ ...main, theme: e.target.value as MainSettings['theme'] })}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System default</option></select></label>
         <label>Telegram join link<input type="url" placeholder="https://t.me/..." value={main.telegramUrl} onChange={e => setMain({ ...main, telegramUrl: e.target.value })} /></label>
+        <div className="owner-panel-title"><h3>Main Home content</h3></div>
+        <label><input type="checkbox" checked={main.heroVisible} onChange={e=>setMain({...main,heroVisible:e.target.checked})}/> Show Home hero</label>
+        <label>Hero title<input value={main.heroTitle} onChange={e=>setMain({...main,heroTitle:e.target.value})}/></label>
+        <label>Hero description<textarea value={main.heroDescription} onChange={e=>setMain({...main,heroDescription:e.target.value})}/></label>
+        <label>Hero banner image URL<input type="url" value={main.heroBannerUrl} onChange={e=>setMain({...main,heroBannerUrl:e.target.value})}/></label>
+        <label><input type="checkbox" checked={main.aboutVisible} onChange={e=>setMain({...main,aboutVisible:e.target.checked})}/> Show About section</label>
+        <label>About title<input value={main.aboutTitle} onChange={e=>setMain({...main,aboutTitle:e.target.value})}/></label>
+        <label>About description<textarea value={main.aboutDescription} onChange={e=>setMain({...main,aboutDescription:e.target.value})}/></label>
         <div className="owner-panel-title"><h3>App cards</h3><span>Visibility, icon/mark and order</span></div>
         {apps.map((app, index) => <div className="owner-form-row" key={app.id}>
           <label>{app.name} card order<input type="number" min="1" value={main.appOrder.indexOf(app.id) < 0 ? index + 1 : main.appOrder.indexOf(app.id) + 1} onChange={e => { const order = [...apps].sort((a, b) => { const av = a.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(a.id) < 0 ? apps.indexOf(a) + 1 : main.appOrder.indexOf(a.id) + 1); const bv = b.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(b.id) < 0 ? apps.indexOf(b) + 1 : main.appOrder.indexOf(b.id) + 1); return av - bv; }).map(x => x.id); setMain({ ...main, appOrder: order }); }} /></label>
