@@ -4,12 +4,14 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { learningApps as apps } from '@/data/apps';
+import { learningApps as fallbackApps } from '@/data/apps';
+import { dbRequest } from '@/lib/beatverse-db';
 import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
 type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
+type PublicApp = (typeof fallbackApps)[number] & { logo_url?:string; opening_link?:string; active?:boolean; card_order?:number };
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 export default function HomePage() {
@@ -17,14 +19,22 @@ export default function HomePage() {
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
+  const [apps, setApps] = useState<PublicApp[]>(fallbackApps);
   const telegramUrl = mainSettings.telegramUrl || process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
-  const orderedApps = [...apps].filter(app=>mainSettings.appVisibility?.[app.slug]!==false).sort((a,b) => {
+  const orderedApps = [...apps].filter(app=>app.active!==false && mainSettings.appVisibility?.[app.slug]!==false).sort((a,b) => {
+    if (typeof a.card_order === 'number' || typeof b.card_order === 'number') return (a.card_order ?? 9999)-(b.card_order ?? 9999);
     const order = mainSettings.appOrder || [];
     const ai = order.indexOf(a.slug); const bi = order.indexOf(b.slug);
     return (ai < 0 ? Number.MAX_SAFE_INTEGER : ai) - (bi < 0 ? Number.MAX_SAFE_INTEGER : bi);
   });
 
   useEffect(() => {
+    dbRequest<PublicApp[]>('beat_verse_apps?select=slug,name,logo_url,banner_url,opening_link,active,card_order&active=eq.true&order=card_order.asc')
+      .then(rows => { if (rows.length) setApps(rows.map(row => { const fallback=fallbackApps.find(a=>a.slug===row.slug); return {...(fallback || {tag:'Learning',mark:row.name.slice(0,2).toUpperCase(),tone:'gold',description:'',intro:'',highlights:[]}), ...row, slug:row.slug, name:row.name} as PublicApp; })); })
+      .catch(() => { /* keep static fallback when database is unavailable */ });
+    dbRequest<{telegram_url:string;notifications:{id:string;title:string;body:string;active:boolean}[] }[]>('beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true')
+      .then(rows => { const row=rows[0]; if(row) setMainSettings(current=>({...current,telegramUrl:row.telegram_url,notifications:row.notifications||[]})); })
+      .catch(() => {});
     try {
       const savedMain = window.localStorage.getItem(MAIN_SETTINGS_KEY);
       if (savedMain) {
@@ -87,8 +97,8 @@ export default function HomePage() {
         <div className="app-grid">
           {orderedApps.map((app) => (
             <article className="app-card studybee-app-card" key={app.name}>
-              <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
-              <div className={`app-mark ${app.tone}`}>{mainSettings.appCardMarks?.[app.slug] || app.mark}</div>
+              <Link className="app-card-link" href={app.opening_link || `/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
+              <div className={`app-mark ${app.tone}`}>{app.logo_url ? <img src={app.logo_url} alt="" style={{width:"100%",height:"100%",objectFit:"contain"}} /> : (mainSettings.appCardMarks?.[app.slug] || app.mark)}</div>
               <div className="app-info"><h3>{app.name}</h3></div>
             </article>
           ))}
