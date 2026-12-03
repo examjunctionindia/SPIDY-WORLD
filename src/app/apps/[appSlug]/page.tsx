@@ -28,7 +28,7 @@ export default async function LearningAppPage({ params }: { params: Promise<{ ap
         <h1>{app.name}</h1>
         <p>{app.intro}</p>
         <div className="app-hero-actions">
-          <a className="hero-cta" href="#batches">Explore batches <ArrowUpRight size={17} /></a>
+          <Link className="hero-cta" href={`/apps/${app.slug}/batches`}>Explore batches <ArrowUpRight size={17} /></Link>
           <span className="app-status"><span /> Learning space</span>
         </div>
       </section>
@@ -41,13 +41,13 @@ export default async function LearningAppPage({ params }: { params: Promise<{ ap
 
       <section className="app-batches" id="batches">
         <div className="section-heading">
-          <div><span className="section-kicker">LEARNING DIRECTORY</span><h2>Explore <span>courses.</span></h2></div>
+          <div><span className="section-kicker">LEARNING DIRECTORY</span><h2>Explore <span>batches.</span></h2></div>
         </div>
         <div className="app-empty-state">
           <div className="empty-book"><BookOpen size={25} /></div>
-          <h2>Courses are being organized</h2>
-          <p>When course and batch content is added for {app.name}, it will appear here.</p>
-          <Link className="back-home-cta" href="/">Back to all apps <ChevronRight size={16} /></Link>
+          <h2>Explore available batches</h2>
+          <p>Browse batch listings, overview details, classes and study sheets for {app.name}.</p>
+          <Link className="back-home-cta" href={`/apps/${app.slug}/batches`}>Open batch directory <ChevronRight size={16} /></Link>
         </div>
       </section>
 
