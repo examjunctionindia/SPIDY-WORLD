@@ -1,19 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { LearningApp } from '@/data/apps';
 
-const menuItems = ['About App', 'Contact Us', 'Help & Support', 'Privacy Policy', 'Terms & Conditions'];
+type AppMenuItem={id:string;title:string;url:string;visible:boolean;order:number};
+type AppSettings={logoUrl?:string;navigation?:AppMenuItem[]};
 
 export default function AppMenuHeader({ app }: { app: LearningApp }) {
   const [open, setOpen] = useState(false);
+  const [settings,setSettings]=useState<AppSettings>({});
+  useEffect(()=>{try{const all=JSON.parse(localStorage.getItem('beat-verse-app-website-settings-v1')||'{}') as Record<string,AppSettings>;setSettings(all[app.slug]||{});}catch{setSettings({});}},[app.slug]);
+  const menuItems=(settings.navigation||[{id:'about',title:'About App',url:'#about',visible:true,order:1},{id:'contact',title:'Contact Us',url:'#contact',visible:true,order:2},{id:'help',title:'Help & Support',url:'#help',visible:true,order:3},{id:'privacy',title:'Privacy Policy',url:'/privacy',visible:true,order:4},{id:'terms',title:'Terms & Conditions',url:'/terms',visible:true,order:5}]).filter(item=>item.visible&&item.title.trim()).sort((a,b)=>a.order-b.order);
 
   return (
     <header className="topbar app-topbar app-home-header">
       <Link className="app-brand" href="/" aria-label="Back to Beat Verse">
-        <span className={`app-brand-mark app-mark ${app.tone}`}>{app.mark}</span>
+        <span className={`app-brand-mark app-mark ${app.tone}`}>{settings.logoUrl ? <img src={settings.logoUrl} alt="" /> : app.mark}</span>
         <span className="app-brand-name">{app.name}<small>BEAT VERSE APP</small></span>
       </Link>
       <button className="app-menu-trigger" type="button" aria-label={open ? 'Close app menu' : 'Open app menu'} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
@@ -25,7 +29,7 @@ export default function AppMenuHeader({ app }: { app: LearningApp }) {
           <nav className="app-menu-panel" aria-label={`${app.name} menu`}>
             <div className="app-menu-heading"><strong>{app.name}</strong><button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={17} /></button></div>
             {menuItems.map((item) => (
-              <button className="app-menu-item" key={item} type="button" onClick={() => setOpen(false)}>{item}</button>
+              <a className="app-menu-item" key={item.id} href={item.url||'#'} target={/^https?:\/\//i.test(item.url)?'_blank':undefined} rel={/^https?:\/\//i.test(item.url)?'noreferrer':undefined} onClick={() => setOpen(false)}>{item.title}</a>
             ))}
           </nav>
         </>
