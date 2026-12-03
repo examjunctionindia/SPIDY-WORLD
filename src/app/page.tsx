@@ -18,7 +18,7 @@ export default function HomePage() {
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
-  const telegramUrl = mainSettings.telegramUrl || process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
+  const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
   const orderedApps = fallbackApps;
 
@@ -30,7 +30,7 @@ export default function HomePage() {
       const savedMain = window.localStorage.getItem(MAIN_SETTINGS_KEY);
       if (savedMain) {
         const parsed = JSON.parse(savedMain) as MainPreviewSettings;
-        setMainSettings(parsed);
+        delete parsed.telegramUrl;\n        setMainSettings(current => ({ ...current, ...parsed }));
         if (parsed.theme) document.documentElement.dataset.theme = parsed.theme;
       }
     } catch { /* use static public defaults */ }
