@@ -5,10 +5,8 @@ import Link from 'next/link';
 
 type App = { id: string; name: string; slug: string };
 type MainSettings = {
-  siteName: string; tagline: string; theme: 'light' | 'dark' | 'system';
-  heroVisible:boolean; heroTitle:string; heroDescription:string; heroBannerUrl:string;
-  aboutVisible:boolean; aboutTitle:string; aboutDescription:string;
-  telegramUrl: string; appOrder: string[]; appVisibility: Record<string,boolean>; appCardMarks: Record<string,string>; notifications: { id: string; title: string; body: string; active: boolean }[];
+  telegramUrl: string;
+  notifications: { id: string; title: string; body: string; active: boolean }[];
 };
 type AppSettings = {
   logoUrl: string; bannerUrl: string; tagline: string; intro: string;
@@ -21,9 +19,8 @@ type AppSettings = {
 const MAIN_KEY = 'beat-verse-main-website-settings-v1';
 const APP_KEY = 'beat-verse-app-website-settings-v1';
 const DEFAULT_MAIN: MainSettings = {
-  siteName: 'BEAT VERSE', tagline: 'YOUR LEARNING UNIVERSE', theme: 'dark',
-  heroVisible:true,heroTitle:'Your learning universe.',heroDescription:'One place. Many possibilities. Learn, grow and achieve—at your own pace.',heroBannerUrl:'',aboutVisible:true,aboutTitle:'One place. Many possibilities.',aboutDescription:'Find your learning space with Beat Verse.',
-  telegramUrl: '', appOrder: [], appVisibility: {}, appCardMarks: {}, notifications: []
+  telegramUrl: '',
+  notifications: []
 };
 const DEFAULT_APP: AppSettings = {
   logoUrl: '', bannerUrl: '', tagline: '', intro: '',
@@ -58,7 +55,7 @@ export default function WebsiteManagementPage() {
 
   function saveMain() {
     localStorage.setItem(MAIN_KEY, JSON.stringify(main));
-    setNotice('Main Website settings saved in this browser preview.');
+    setNotice('Main Website Management saved in this browser preview.');
   }
   function currentApp(): AppSettings {
     return { ...DEFAULT_APP, ...(appSettings[selected] || {}) };
@@ -97,29 +94,14 @@ export default function WebsiteManagementPage() {
     <div className="owner-alert demo-notice">Preview settings save only in this browser (localStorage). Database/auth is not connected; these settings are not live or production-secure.</div>
     {notice && <div className="owner-alert success" role="status">{notice}</div>}
     <div className="owner-toolbar"><div className="motion-options"><button className={tab === 'main' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('main'); setNotice(''); }}>Main Website</button><button className={tab === 'app' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('app'); setNotice(''); }}>App Website</button></div></div>
-    {tab === 'main' ? <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Main Website Management</h2></div>
+    {tab === 'main' ? <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Main Website Management</h2><span>Telegram Join & Notices</span></div>
       <form className="owner-form" onSubmit={e => { e.preventDefault(); saveMain(); }}>
-        <label>Website name<input value={main.siteName} onChange={e => setMain({ ...main, siteName: e.target.value })} /></label>
-        <label>Tagline<input value={main.tagline} onChange={e => setMain({ ...main, tagline: e.target.value })} /></label>
-        <label>Theme & Appearance<select value={main.theme} onChange={e => setMain({ ...main, theme: e.target.value as MainSettings['theme'] })}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System default</option></select></label>
-        <label>Telegram join link<input type="url" placeholder="https://t.me/..." value={main.telegramUrl} onChange={e => setMain({ ...main, telegramUrl: e.target.value })} /></label>
-        <div className="owner-panel-title"><h3>Main Home content</h3></div>
-        <label><input type="checkbox" checked={main.heroVisible} onChange={e=>setMain({...main,heroVisible:e.target.checked})}/> Show Home hero</label>
-        <label>Hero title<input value={main.heroTitle} onChange={e=>setMain({...main,heroTitle:e.target.value})}/></label>
-        <label>Hero description<textarea value={main.heroDescription} onChange={e=>setMain({...main,heroDescription:e.target.value})}/></label>
-        <label>Hero banner image URL<input type="url" value={main.heroBannerUrl} onChange={e=>setMain({...main,heroBannerUrl:e.target.value})}/></label>
-        <label><input type="checkbox" checked={main.aboutVisible} onChange={e=>setMain({...main,aboutVisible:e.target.checked})}/> Show About section</label>
-        <label>About title<input value={main.aboutTitle} onChange={e=>setMain({...main,aboutTitle:e.target.value})}/></label>
-        <label>About description<textarea value={main.aboutDescription} onChange={e=>setMain({...main,aboutDescription:e.target.value})}/></label>
-        <div className="owner-panel-title"><h3>App cards</h3><span>Visibility, icon/mark and order</span></div>
-        {apps.map((app, index) => <div className="owner-form-row" key={app.id}>
-          <label>{app.name} card order<input type="number" min="1" value={main.appOrder.indexOf(app.id) < 0 ? index + 1 : main.appOrder.indexOf(app.id) + 1} onChange={e => { const order = [...apps].sort((a, b) => { const av = a.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(a.id) < 0 ? apps.indexOf(a) + 1 : main.appOrder.indexOf(a.id) + 1); const bv = b.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(b.id) < 0 ? apps.indexOf(b) + 1 : main.appOrder.indexOf(b.id) + 1); return av - bv; }).map(x => x.id); setMain({ ...main, appOrder: order }); }} /></label>
-          <label>Card mark<input maxLength={5} value={main.appCardMarks[app.slug] ?? app.name.slice(0,2).toUpperCase()} onChange={e=>setMain({...main,appCardMarks:{...main.appCardMarks,[app.slug]:e.target.value}})}/></label>
-          <label><input type="checkbox" checked={main.appVisibility[app.slug] !== false} onChange={e=>setMain({...main,appVisibility:{...main.appVisibility,[app.slug]:e.target.checked}})}/> Show app card</label>
-        </div>)}
+        <div className="owner-panel-title"><h3>Telegram Join Management</h3></div>
+        <p className="owner-muted">Telegram Join Card Home Page par hamesha dikhega. Link empty hone par card par tap karne se koi action nahi hoga.</p>
+        <label>Telegram Join Link<input type="url" placeholder="https://t.me/..." value={main.telegramUrl} onChange={e => setMain({ ...main, telegramUrl: e.target.value })} /></label>
         <div className="owner-panel-title"><h3>Main website notifications</h3><button type="button" className="owner-secondary" onClick={addNotification}>+ Add notice</button></div>
         {main.notifications.map(n => <div className="owner-form" key={n.id}><label>Title<input value={n.title} onChange={e => updateNotification(n.id, { title: e.target.value })} /></label><label>Message<textarea value={n.body} onChange={e => updateNotification(n.id, { body: e.target.value })} /></label><label><input type="checkbox" checked={n.active} onChange={e => updateNotification(n.id, { active: e.target.checked })} /> Published</label><button type="button" className="owner-delete" onClick={() => setMain({ ...main, notifications: main.notifications.filter(x => x.id !== n.id) })}>Remove</button></div>)}
-        <button className="owner-primary">Save Main Website settings</button>
+        <button className="owner-primary">Save Main Website Management</button>
       </form>
     </section> : <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>App Website Management</h2></div>
       {!apps.length ? <p className="owner-muted">Create an app in the Owner Panel first.</p> : <>
