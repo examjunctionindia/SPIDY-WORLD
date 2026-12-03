@@ -4,6 +4,8 @@ import { ArrowLeft, BookOpen, ChevronRight, PlayCircle } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
 import { getLearningBatch, learningBatches } from '@/data/batches';
 
+
+export const dynamicParams = false;
 export function generateStaticParams() {
   return learningBatches.map((batch) => ({ appSlug: batch.appSlug, batchId: batch.id }));
 }
