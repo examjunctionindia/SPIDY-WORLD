@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps } from '@/data/apps';
+import { dbRequest, readSession } from '@/lib/beatverse-db';
 
 type App = { id: string; name: string; slug: string; logoUrl?: string; bannerUrl?: string; openingLink?: string; active?: number; cardOrder?: number; tag?: string; description?: string; intro?: string; mark?: string; tone?: string };
 type MainSettings = {
@@ -92,7 +93,7 @@ export default function WebsiteManagementPage() {
   return <main className="site-shell owner-site">
     <header className="topbar app-topbar"><Link className="brand" href="/owner"><span className="brand-symbol">BV</span><span className="brand-name">BEAT <b>VERSE</b><small>WEBSITE MANAGEMENT</small></span></Link><Link className="back-link" href="/owner">← Owner Panel</Link></header>
     <section className="owner-heading"><span className="section-kicker">OWNER MANAGEMENT</span><h1>Website <span>settings.</span></h1><p>Configure the Main Website separately from each App Website.</p></section>
-    <div className="owner-alert demo-notice">Preview settings save only in this browser (localStorage). Database/auth is not connected; these settings are not live or production-secure.</div>
+    <div className="owner-alert demo-notice">Telegram Join Link and Main Website notices are saved in Supabase using your Owner login. App Website preview settings remain browser-local for now.</div>
     {notice && <div className="owner-alert success" role="status">{notice}</div>}
     <div className="owner-toolbar"><div className="motion-options"><button className={tab === 'main' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('main'); setNotice(''); }}>Main Website</button><button className={tab === 'app' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('app'); setNotice(''); }}>App Website</button></div></div>
     {tab === 'main' ? <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Main Website Management</h2><span>App Management · Telegram · Notices</span></div>
@@ -103,7 +104,7 @@ export default function WebsiteManagementPage() {
       </section>
       <form className="owner-form" onSubmit={e => { e.preventDefault(); saveMain(); }}>
         <div className="owner-panel-title"><h3>Telegram Join Management</h3></div>
-        <p className="owner-muted">Telegram Join Card Home Page par hamesha dikhega. Link empty hone par card par tap karne se koi action nahi hoga.</p>
+        <p className="owner-muted">Telegram Join Link Supabase ke Main Website Settings mein save hoga aur public Home Page par wahin se load hoga.</p>
         <label>Telegram Join Link<input type="url" placeholder="https://t.me/..." value={main.telegramUrl} onChange={e => setMain({ ...main, telegramUrl: e.target.value })} /></label>
         <div className="owner-panel-title"><h3>Main website notifications</h3><button type="button" className="owner-secondary" onClick={addNotification}>+ Add notice</button></div>
         {main.notifications.map(n => <div className="owner-form" key={n.id}><label>Title<input value={n.title} onChange={e => updateNotification(n.id, { title: e.target.value })} /></label><label>Message<textarea value={n.body} onChange={e => updateNotification(n.id, { body: e.target.value })} /></label><label><input type="checkbox" checked={n.active} onChange={e => updateNotification(n.id, { active: e.target.checked })} /> Published</label><button type="button" className="owner-delete" onClick={() => setMain({ ...main, notifications: main.notifications.filter(x => x.id !== n.id) })}>Remove</button></div>)}
