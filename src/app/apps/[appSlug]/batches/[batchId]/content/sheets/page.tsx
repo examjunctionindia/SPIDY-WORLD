@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen, FileText, ExternalLink } from 'lucide-react';
-import { getLearningApp } from '@/data/apps';
+import { getLearningApp, learningApps } from '@/data/apps';
 import { getLearningBatch, learningBatches } from '@/data/batches';
 
 
 export const dynamicParams = false;
 export async function generateStaticParams() {
-  return learningBatches.map((batch) => ({ appSlug: batch.appSlug, batchId: batch.id }));
+  return [...learningBatches.map((batch) => ({ appSlug: batch.appSlug, batchId: batch.id })), ...learningApps.map((app) => ({ appSlug: app.slug, batchId: '__empty__' }))];
 }
 
 export default async function BatchSheetsPage({ params }: { params: Promise<{ appSlug: string; batchId: string }> }) {
