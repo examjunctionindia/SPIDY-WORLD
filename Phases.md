@@ -2,45 +2,48 @@
 
 ## Phase 0: Planning and repository
 - [x] Create repository examjunctionindia/beat-verse
-- [x] Add project overview to README
-- [ ] Review planning documents
-- [ ] Confirm framework, backend, database, and deployment
-- [ ] Finalize schema and security design
+- [x] Add planning documents and project rules
+- [ ] Confirm database, API, and deployment design
+- [ ] Finalize schema and security review
 
 ## Phase 1: Foundation
-- Initialize confirmed framework and TypeScript
-- Configure linting, formatting, and checks
-- Create responsive layout and design tokens
-- Build public main home and app directory
-- Add app routes and shared loading/error states
+- [x] Initialize Next.js App Router, React, TypeScript, and Tailwind
+- [x] Add lint/build verification workflow
+- [x] Create responsive dark/gold design foundation
+- [x] Build public home and app directory cards
+- [x] Add app detail routes
+- [ ] Finish animation mode selector and app website settings
 
 ## Phase 2: Public app and batch experience
-- App home sections and configurable navigation
-- Batch listing, search, categories, favorites
-- Batch Overview and Batch Content
-- Teacher → Subject → Classes / Sheets
-- Chapter → Class video page and separate Sheets
-- Animation modes and reduced-motion support
+- [x] App page links to batch directory
+- [x] Batch listing with search and category filter structure
+- [x] Batch overview route
+- [x] Batch content route with teacher/subject/chapter structure
+- [x] Separate Sheets view
+- [x] Class video player route and class notes links
+- [ ] Complete favorites and category integration for batch records
+- [ ] QA app-specific navigation and content isolation
 
 ## Phase 3: Owner management
-- Secure Owner authentication
-- Main Website Management
-- App Website Management
-- Batch and content CRUD
-- Verify authorization and app data isolation
+- [ ] Secure single Owner authentication
+- [ ] Main Website Management
+- [ ] App Website Management
+- [ ] Batch and content CRUD
+- [ ] Validate authorization and app data isolation
 
 ## Phase 4: Data and production readiness
-- Connect selected database and migrations
-- Server-side validation and API authorization
-- Configure production secrets safely
-- Health checks, error handling, backups, deployment workflow
-- Test app isolation and access controls
+- [ ] Choose free database/API design and confirm current free limits
+- [ ] Create schema and migrations
+- [ ] Add server-side validation and authorization
+- [ ] Configure production environment variables safely
+- [ ] Health checks, error handling, backups, and deployment workflow
 
 ## Phase 5: QA and release
-- Mobile, tablet, desktop, and accessibility tests
-- Test reduced motion, empty states, broken links, and media
-- Verify Phase 1 exclusions
-- Deploy and verify production URL
+- [ ] Fix all build/type/lint errors
+- [ ] Test mobile, tablet, desktop, and accessibility
+- [ ] Test reduced motion, empty states, broken links, and video embeds
+- [ ] Verify Phase 1 exclusions
+- [ ] Deploy and verify production URL
 
 ## Future scope
 Student accounts, app notifications, multiple admins, payment workflows, and other expansions require separate planning and approval.
