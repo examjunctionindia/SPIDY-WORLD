@@ -71,11 +71,11 @@ export default function HomePage() {
         <div className="studybee-hero-inner">
           <div className="hero-logo-wrap" aria-label="Beat Verse logo">
             <span className="hero-logo-book logo-book-3d"><BookOpen size={42} strokeWidth={1.7} /></span>
-            <div className="hero-logo-wordmark">BEAT <b>VERSE</b></div>
+            <div className="hero-logo-wordmark">{mainSettings.siteName || 'BEAT VERSE'}</div>
             <span className="hero-logo-tagline">{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</span>
           </div>
-          <div className="eyebrow studybee-welcome"><Sparkles size={13} /> WELCOME TO BEAT VERSE</div>
-          <h1>Your learning<br /><span>universe.</span></h1>
+          <div className="eyebrow studybee-welcome"><Sparkles size={13} /> WELCOME TO {mainSettings.siteName || 'BEAT VERSE'}</div>
+          <h1>{mainSettings.tagline || 'Your learning'}<br /><span>universe.</span></h1>
           <p>One place. Many possibilities.<br />Learn, grow and achieve—at your own pace.</p>
         </div>
       </section>
