@@ -208,3 +208,10 @@ html[data-motion="lite"] .app-card:hover,html[data-motion="lite"] .batch-card:ho
 .owner-alert.success{border-color:#31533c;background:#142016;color:#a8d3b3}
 @media(max-width:780px){.owner-layout{grid-template-columns:1fr}.owner-heading{padding-top:32px}.owner-panel,.owner-content-editor{padding:14px}}
 @media(max-width:480px){.owner-form-row{grid-template-columns:1fr}.builder-teacher,.builder-subject,.builder-chapter{grid-template-columns:1fr auto;gap:7px}.builder-lesson{grid-template-columns:1fr}.owner-content-footer{align-items:stretch;flex-direction:column}.owner-content-footer .owner-primary{width:100%}}
+
+.owner-app-choice{justify-content:space-between}
+.owner-app-main{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:0;background:none;text-align:left;color:inherit}
+.owner-app-main>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.owner-app-main strong{font-size:11px;color:#e3dbce}
+.owner-app-main small{font-size:9px;color:#8d887e}
+.demo-notice{border-color:#55472d;background:#1d1911;color:#b9a77e}
