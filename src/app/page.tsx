@@ -30,7 +30,8 @@ export default function HomePage() {
       const savedMain = window.localStorage.getItem(MAIN_SETTINGS_KEY);
       if (savedMain) {
         const parsed = JSON.parse(savedMain) as MainPreviewSettings;
-        delete parsed.telegramUrl;\n        setMainSettings(current => ({ ...current, ...parsed }));
+        delete parsed.telegramUrl;
+        setMainSettings(current => ({ ...current, ...parsed }));
         if (parsed.theme) document.documentElement.dataset.theme = parsed.theme;
       }
     } catch { /* use static public defaults */ }
