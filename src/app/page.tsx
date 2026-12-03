@@ -116,12 +116,16 @@ export default function HomePage() {
         </div>
       </section>}
 
-      <a className="studybee-limited-offer" href={mainSettings.limitedOfferUrl || '#apps'} target={mainSettings.limitedOfferUrl ? '_blank' : undefined} rel={mainSettings.limitedOfferUrl ? 'noopener noreferrer' : undefined}>
-        <span aria-hidden="true">🔥</span> Limited Offer
+      <a className="studybee-limited-offer" href={mainSettings.limitedOfferUrl || '#apps'} target={mainSettings.limitedOfferUrl ? '_blank' : undefined} rel={mainSettings.limitedOfferUrl ? 'noopener noreferrer' : undefined}
+        style={{display:'flex',alignItems:'center',justifyContent:'center',gap:12,width:'max-content',maxWidth:'calc(100% - 32px)',minWidth:220,minHeight:58,margin:'25px auto 28px',padding:'13px 30px',border:'1.5px solid #d99b18',borderRadius:999,background:'linear-gradient(110deg,rgba(41,29,10,.96),rgba(27,21,12,.96))',color:'#f5c94e',fontSize:'clamp(16px,3vw,18px)',fontWeight:700,letterSpacing:'.1px',boxShadow:'0 0 18px rgba(224,159,25,.18),inset 0 1px 0 rgba(255,255,255,.06)',textDecoration:'none'}}>
+        <span aria-hidden="true" style={{fontSize:21,lineHeight:1}}>🔥</span> Limited Offer
       </a>
 
-
-      {telegramUrl && <a className="telegram-join-banner studybee-telegram-card" href={telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Join our Telegram community"><span className="telegram-join-icon studybee-telegram-icon"><Send size={25} strokeWidth={1.8} /></span><span className="studybee-telegram-copy"><strong>Join Our Telegram</strong><small><i aria-hidden="true" />86,148 JOINED</small></span><span className="studybee-telegram-arrow"><ArrowRight size={23} /></span></a>}
+      <a className="telegram-join-banner studybee-telegram-card" href={telegramUrl || '#telegram'} onClick={!telegramUrl ? (event) => event.preventDefault() : undefined} target={telegramUrl ? '_blank' : undefined} rel={telegramUrl ? 'noopener noreferrer' : undefined} aria-label="Join our Telegram community" aria-disabled={!telegramUrl}>
+        <span className="telegram-join-icon studybee-telegram-icon"><Send size={25} strokeWidth={1.8} /></span>
+        <span className="studybee-telegram-copy"><strong>Join Our Telegram</strong><small><i aria-hidden="true" />86,148 JOINED</small></span>
+        <span className="studybee-telegram-arrow"><ArrowRight size={23} /></span>
+      </a>
 
       <section className="apps-section studybee-apps" id="apps">
         <div className="section-heading"><div><span className="section-kicker">LEARNING DIRECTORY</span><h2>Explore <span>your apps.</span></h2></div></div>
