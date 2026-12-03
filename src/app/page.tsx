@@ -10,7 +10,8 @@ import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, Graduation
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
-type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; limitedOfferUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
+type MainNotification = { id:string; title:string; body:string; active:boolean; created_at?:string; published_at?:string; likes?:number; likes_count?:number };
+type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; limitedOfferUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: MainNotification[] };
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 
@@ -43,7 +44,14 @@ export default function HomePage() {
   const visibleApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
   const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
   const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
-  const displayNotifications = visibleNotifications.length ? visibleNotifications : [{ id: 'welcome-update', title: 'Welcome to Beat Verse', body: 'Your learning universe is ready. Explore your apps and discover learning resources in one place.', active: true }];
+  const displayNotifications: MainNotification[] = visibleNotifications.length ? visibleNotifications : [{ id: 'welcome-update', title: 'Welcome to Beat Verse', body: 'Your learning universe is ready. Explore your apps and discover learning resources in one place.', active: true }];
+  const formatNotificationDate = (item: MainNotification) => {
+    const value = item.published_at || item.created_at;
+    if (!value) return 'Date unavailable';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Date unavailable';
+    return new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:true }).format(date);
+  };
 
   useEffect(() => {
     dbRequest<{telegram_url:string;notifications:{id:string;title:string;body:string;active:boolean}[];app_visibility:Record<string,boolean>}[]>('beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true')
@@ -97,9 +105,9 @@ export default function HomePage() {
           </div>
           <div className="studybee-notification-list">
             {displayNotifications.map((item, index) => <article className="studybee-notification-card" key={item.id}>
-              <div className="studybee-notification-meta"><span className="studybee-notification-avatar"><BookOpen size={16} /></span><span><strong>BEAT VERSE ADMIN</strong><small>{index === 0 ? 'Just now' : 'Update'}</small></span></div>
+              <div className="studybee-notification-meta"><span className="studybee-notification-avatar" aria-hidden="true"><LibraryBig size={17} strokeWidth={2} /></span><span><strong>BEAT VERSE ADMIN</strong><small>{formatNotificationDate(item)}</small></span></div>
               <h3>{item.title}</h3><p>{item.body}</p>
-              <div className="studybee-notification-likes"><span>♡</span> Official update</div>
+              <div className="studybee-notification-likes" aria-label={`${(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')} likes`}><span aria-hidden="true">♡</span><strong>{(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')}</strong><span>Likes</span></div>
             </article>)}
           </div>
         </section>}
