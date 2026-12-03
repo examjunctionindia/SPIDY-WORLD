@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronRight, Heart, Search } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
-import { learningBatches } from '@/data/batches';
+import { learningBatches, type LearningBatch } from '@/data/batches';
+import BatchContentClient from '../[batchId]/content/BatchContentClient';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
 const FAVORITES_FILTER = 'Favorites';
@@ -15,6 +16,17 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   const [category, setCategory] = useState('All');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [managedCategories, setManagedCategories] = useState<string[]>([]);
+  const [managedBatches, setManagedBatches] = useState<LearningBatch[]>([]);
+  const [selectedManagedBatch, setSelectedManagedBatch] = useState<LearningBatch | null>(null);
+  const [managedTab, setManagedTab] = useState<'details'|'content'>('details');
+
+  useEffect(() => {
+    try {
+      const ownerData = JSON.parse(window.localStorage.getItem('beat-verse-owner-demo-v1') || '{"batches":[]}') as { batches?: { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:{teachers:any[]} }[] };
+      const items = (ownerData.batches || []).filter(item => item.appId === appSlug && item.active).map(item => ({ id:item.id, appSlug, name:item.name, thumbnail:item.thumbnail || undefined, description:item.description || '', category:item.category || 'General', originalPrice:item.originalPrice ?? undefined, discountedPrice:item.discountedPrice ?? undefined, active:true, teachers:item.content?.teachers || [] } as LearningBatch));
+      setManagedBatches(items);
+    } catch { setManagedBatches([]); }
+  }, [appSlug]);
 
   useEffect(() => {
     try {
@@ -36,8 +48,8 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   }, []);
 
   const batches = useMemo(
-    () => learningBatches.filter((batch) => batch.appSlug === appSlug && batch.active),
-    [appSlug],
+    () => [...learningBatches.filter((batch) => batch.appSlug === appSlug && batch.active), ...managedBatches],
+    [appSlug, managedBatches],
   );
 
   const categories = useMemo(() => {
@@ -79,6 +91,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   if (!app) return <main className="site-shell"><p>App not found.</p><Link href="/">Back to directory</Link></main>;
 
   const favoriteCount = batches.filter((batch) => favorites.includes(`${appSlug}:${batch.id}`)).length;
+  const managedBatchIds = new Set(managedBatches.map(batch => batch.id));
 
   const directorySection = (
     <section className={`app-batches batch-directory${embedded ? ' embedded-batch-directory' : ''}`}>
@@ -115,7 +128,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
             const isFavorite = favorites.includes(favoriteKey);
             return (
               <article className="batch-card" key={batch.id}>
-                <Link className="batch-card-main" href={`/apps/${app.slug}/batches/${batch.id}`}>
+                {managedBatchIds.has(batch.id) ? <button type="button" className="batch-card-main" onClick={() => { setSelectedManagedBatch(batch); setManagedTab('details'); }}> : <Link className="batch-card-main" href={`/apps/${app.slug}/batches/${batch.id}`}>
                   <div className="batch-thumbnail">
                     {batch.thumbnail ? <img src={batch.thumbnail} alt="" loading="lazy" /> : <BookOpen size={30} />}
                     <span>#{batch.id.slice(0, 8)}</span>
@@ -134,7 +147,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
                     </div>
                     <span className="batch-access">Access Batch <ChevronRight size={16} /></span>
                   </div>
-                </Link>
+                </Link>}
                 <button
                   className={isFavorite ? 'batch-favorite saved' : 'batch-favorite'}
                   aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
@@ -155,6 +168,13 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
           {(query || category !== 'All') && <button className="back-home-cta" onClick={clearFilters}>Clear filters</button>}
         </div>
       )}
+      {selectedManagedBatch && <div className="managed-batch-overlay" role="dialog" aria-modal="true" aria-label={selectedManagedBatch.name}>
+        <div className="managed-batch-dialog">
+          <div className="managed-batch-header"><div><span className="section-kicker">BATCH · {selectedManagedBatch.id.slice(0,8)}</span><h2>{selectedManagedBatch.name}</h2></div><button type="button" className="owner-sheet-close" onClick={() => setSelectedManagedBatch(null)} aria-label="Close batch">×</button></div>
+          <div className="batch-page-tabs"><button type="button" className={managedTab==='details'?'batch-page-tab active':'batch-page-tab'} onClick={()=>setManagedTab('details')}>Batch Details</button><button type="button" className={managedTab==='content'?'batch-page-tab active':'batch-page-tab'} onClick={()=>setManagedTab('content')}>Batch Content</button></div>
+          {managedTab==='details'?<div className="batch-details-empty" aria-label="Batch Details currently empty" />:<BatchContentClient appSlug={appSlug} batch={selectedManagedBatch}/>}
+        </div>
+      </div>}
     </section>
   );
 
