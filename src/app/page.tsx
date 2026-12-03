@@ -35,12 +35,14 @@ function BuiltInAppLogo({ slug, mark }: { slug: string; mark: string }) {
 export default function HomePage() {
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showLimitedOffer, setShowLimitedOffer] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
   const orderedApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
   const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
+  const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
   const displayNotifications = visibleNotifications.length ? visibleNotifications : [{ id: 'welcome-update', title: 'Welcome to Beat Verse', body: 'Your learning universe is ready. Explore your apps and discover learning resources in one place.', active: true }];
 
   useEffect(() => {
@@ -116,10 +118,10 @@ export default function HomePage() {
         </div>
       </section>}
 
-      <a className="studybee-limited-offer" href={mainSettings.limitedOfferUrl || '#apps'} target={mainSettings.limitedOfferUrl ? '_blank' : undefined} rel={mainSettings.limitedOfferUrl ? 'noopener noreferrer' : undefined}
-        style={{display:'flex',alignItems:'center',justifyContent:'center',gap:12,width:'max-content',maxWidth:'calc(100% - 32px)',minWidth:220,minHeight:58,margin:'25px auto 28px',padding:'13px 30px',border:'1.5px solid #d99b18',borderRadius:999,background:'linear-gradient(110deg,rgba(41,29,10,.96),rgba(27,21,12,.96))',color:'#f5c94e',fontSize:'clamp(16px,3vw,18px)',fontWeight:700,letterSpacing:'.1px',boxShadow:'0 0 18px rgba(224,159,25,.18),inset 0 1px 0 rgba(255,255,255,.06)',textDecoration:'none'}}>
+      <button className="studybee-limited-offer" type="button" onClick={() => setShowLimitedOffer(true)}
+        style={{display:'flex',alignItems:'center',justifyContent:'center',gap:12,width:'max-content',maxWidth:'calc(100% - 32px)',minWidth:220,minHeight:58,margin:'25px auto 28px',padding:'13px 30px',border:'1.5px solid #d99b18',borderRadius:999,background:'linear-gradient(110deg,rgba(41,29,10,.96),rgba(27,21,12,.96))',color:'#f5c94e',fontSize:'clamp(16px,3vw,18px)',fontWeight:700,letterSpacing:'.1px',boxShadow:'0 0 18px rgba(224,159,25,.18),inset 0 1px 0 rgba(255,255,255,.06)',cursor:'pointer'}}>
         <span aria-hidden="true" style={{fontSize:21,lineHeight:1}}>🔥</span> Limited Offer
-      </a>
+      </button>
 
       <a className="telegram-join-banner studybee-telegram-card" href={telegramUrl || '#telegram'} onClick={!telegramUrl ? (event) => event.preventDefault() : undefined} target={telegramUrl ? '_blank' : undefined} rel={telegramUrl ? 'noopener noreferrer' : undefined} aria-label="Join our Telegram community" aria-disabled={!telegramUrl}>
         <span className="telegram-join-icon studybee-telegram-icon"><Send size={25} strokeWidth={1.8} /></span>
@@ -147,7 +149,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {mainSettings.aboutVisible !== false && <section className="join-banner studybee-about" id="about"><div className="join-icon"><BookOpen size={23} /></div><div><h3>{mainSettings.aboutTitle || 'One place. Many possibilities.'}</h3><p>{mainSettings.aboutDescription || 'Find your learning space with Beat Verse.'}</p></div><span className="banner-spark">✦</span></section>}
+      {mainSettings.aboutVisible !== false && <section className="join-banner studybee-about" id="about"><div className="join-icon"><BookOpen size={23} /></div><div><h3>{mainSettings.aboutTitle || 'One place. Many possibilities.'}</h3><p>{mainSettings.aboutDescription || 'Find your learning space with Beat Verse.'}</p></div><span className="banner-spark">✦</span></section>}      
+      {showLimitedOffer && <div role="presentation" onClick={() => setShowLimitedOffer(false)} style={{position:'fixed',inset:0,zIndex:3000,display:'grid',placeItems:'center',padding:18,background:'rgba(0,0,0,.78)',backdropFilter:'blur(7px)'}}>
+        <section role="dialog" aria-modal="true" aria-labelledby="limited-offer-title" onClick={event => event.stopPropagation()} style={{position:'relative',width:'min(100%,460px)',maxHeight:'min(78dvh,620px)',overflowY:'auto',padding:'34px 24px 26px',border:'1px solid rgba(217,183,107,.42)',borderRadius:22,background:'radial-gradient(ellipse at top,#302515,#151411 70%)',boxShadow:'0 24px 80px rgba(0,0,0,.55)',color:'#f3ead8',textAlign:'center'}}>
+          <button type="button" aria-label="Close Limited Offer" onClick={() => setShowLimitedOffer(false)} style={{position:'absolute',right:14,top:14,width:34,height:34,display:'grid',placeItems:'center',border:'1px solid rgba(255,255,255,.15)',borderRadius:'50%',background:'rgba(255,255,255,.06)',color:'#e8dfcf'}}><X size={18}/></button>
+          <span aria-hidden="true" style={{display:'grid',placeItems:'center',width:58,height:58,margin:'0 auto 14px',border:'1px solid rgba(217,183,107,.4)',borderRadius:'50%',background:'rgba(217,183,107,.12)',fontSize:27}}>🔥</span>
+          <span style={{display:'block',color:'#d9b76b',fontSize:10,fontWeight:800,letterSpacing:2}}>BEAT VERSE SPECIAL</span>
+          <h2 id="limited-offer-title" style={{margin:'10px 0 18px',fontFamily:'Georgia,serif',fontSize:30,color:'#f5e8c8'}}>Limited Offer</h2>
+          {offerNotifications.length ? offerNotifications.map(item => <article key={item.id} style={{margin:'10px 0',padding:14,border:'1px solid rgba(217,183,107,.25)',borderRadius:12,background:'rgba(255,255,255,.04)',textAlign:'left'}}>
+            <strong style={{color:'#f1d58e',fontSize:14}}>{item.title}</strong><p style={{margin:'7px 0 0',color:'#c5bcad',fontSize:13,lineHeight:1.7,whiteSpace:'pre-wrap'}}>{item.body}</p>
+          </article>) : <p style={{margin:0,color:'#aaa397',fontSize:13,lineHeight:1.8}}>There are no active offers right now. Please check back soon.</p>}
+        </section>
+      </div>}
+
     </main>
   );
 }
