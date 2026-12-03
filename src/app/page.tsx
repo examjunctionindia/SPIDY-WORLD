@@ -108,7 +108,7 @@ export default function HomePage() {
             <span className="hero-logo-tagline">{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</span>
           </div>
           <div className="eyebrow studybee-welcome"><Sparkles size={13} /> WELCOME TO {mainSettings.siteName || 'BEAT VERSE'}</div>
-          <h1>{mainSettings.heroTitle || mainSettings.tagline || 'Your learning universe.'}</h1>
+          <h1>{mainSettings.heroTitle || 'Welcome to Beat Verse'}</h1>
           <p>{mainSettings.heroDescription || 'One place. Many possibilities. Learn, grow and achieve—at your own pace.'}</p>
         </div>
       </section>}
