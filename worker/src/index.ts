@@ -174,6 +174,12 @@ export default {
       }
 
       const batchMatch=url.pathname.match(/^\/api\/owner\/batches\/([A-Za-z0-9_-]+)$/);
+      if (batchMatch && request.method === 'GET') {
+        const row = await env.DB.prepare('SELECT * FROM batches WHERE id=?').bind(batchMatch[1]).first<BatchRow>();
+        if (!row) return error('Batch not found',404);
+        return json({ batch: mapBatch(row) },200,cors);
+      }
+
       if (batchMatch && request.method==='PATCH') {
         const body=await readBody(request); if(!body) return error('Invalid JSON body');
         const current=await env.DB.prepare('SELECT * FROM batches WHERE id=?').bind(batchMatch[1]).first<BatchRow>();
