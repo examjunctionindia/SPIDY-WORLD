@@ -8,7 +8,7 @@ import { learningBatches } from '@/data/batches';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
 
-export default function BatchDirectoryClient({ appSlug }: { appSlug: string }) {
+export default function BatchDirectoryClient({ appSlug, embedded = false }: { appSlug: string; embedded?: boolean }) {
   const app = getLearningApp(appSlug);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -49,14 +49,9 @@ export default function BatchDirectoryClient({ appSlug }: { appSlug: string }) {
 
   if (!app) return <main className="site-shell"><p>App not found.</p><Link href="/">Back to directory</Link></main>;
 
-  return (
-    <main className="site-shell app-site">
-      <header className="topbar app-topbar">
-        <Link className="brand" href="/"><span className="brand-symbol"><BookOpen size={20} /></span><span className="brand-name">BEAT <b>VERSE</b><small>YOUR LEARNING UNIVERSE</small></span></Link>
-        <Link className="back-link" href={`/apps/${app.slug}`}><ArrowLeft size={16} /> {app.name}</Link>
-      </header>
-      <section className="app-batches batch-directory">
-        <div className="section-heading"><div><span className="section-kicker">{app.name.toUpperCase()}</span><h1>Explore <span>batches.</span></h1><p>Choose a learning batch to view its overview and content.</p></div></div>
+  const directorySection = (
+      <section className={`app-batches batch-directory${embedded ? ' embedded-batch-directory' : ''}`}>
+        <div className="section-heading"><div><span className="section-kicker">{embedded ? 'BATCHES & COURSES' : app.name.toUpperCase()}</span><h1>{embedded ? 'Available ' : 'Explore '}<span>batches.</span></h1><p>Search and filter batches by category, then open a batch to view its details.</p></div></div>
         <label className="search-bar"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search batches" aria-label="Search batches" /></label>
         <div className="directory-filters">
           <button className={!showFavorites ? 'filter-chip selected' : 'filter-chip'} onClick={() => setShowFavorites(false)}>All batches</button>
@@ -83,6 +78,17 @@ export default function BatchDirectoryClient({ appSlug }: { appSlug: string }) {
           <div className="app-empty-state"><div className="empty-book"><BookOpen size={25} /></div><h2>{query ? 'No matching batches' : showFavorites ? 'No favorite batches yet' : 'Batches will appear here'}</h2><p>{query ? 'Try a different search term.' : `No published batches have been added to ${app.name} yet.`}</p>{(query || showFavorites || category !== 'All') && <button className="back-home-cta" onClick={() => { setQuery(''); setCategory('All'); setShowFavorites(false); }}>Clear filters</button>}</div>
         )}
       </section>
+  );
+
+  if (embedded) return directorySection;
+
+  return (
+    <main className="site-shell app-site">
+      <header className="topbar app-topbar">
+        <Link className="brand" href="/"><span className="brand-symbol"><BookOpen size={20} /></span><span className="brand-name">BEAT <b>VERSE</b><small>YOUR LEARNING UNIVERSE</small></span></Link>
+        <Link className="back-link" href={`/apps/${app.slug}`}><ArrowLeft size={16} /> {app.name}</Link>
+      </header>
+      {directorySection}
     </main>
   );
 }
