@@ -1,0 +1,83 @@
+'use client';
+
+import { FormEvent, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
+
+type AppItem = { id:string; slug:string; name:string; tag:string; description:string; intro:string; mark:string; tone:string; active:number };
+type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string };
+
+const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
+async function api<T>(path:string, init:RequestInit = {}):Promise<T> {
+  if (!apiBase) throw new Error('Owner API URL is not configured. Set NEXT_PUBLIC_BEAT_VERSE_API_URL in the deployment environment.');
+  const response=await fetch(`${apiBase}${path}`,{...init,credentials:'include',headers:{'Content-Type':'application/json',...(init.headers||{})},cache:'no-store'});
+  const data=await response.json().catch(()=>({error:'Unexpected API response'}));
+  if(!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data as T;
+}
+
+export default function OwnerPanelPage(){
+  const [apps,setApps]=useState<AppItem[]>([]);
+  const [batches,setBatches]=useState<BatchItem[]>([]);
+  const [selectedApp,setSelectedApp]=useState('');
+  const [loading,setLoading]=useState(true);
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState('');
+  const [errorText,setErrorText]=useState('');
+  const [appForm,setAppForm]=useState({name:'',slug:'',tag:'',description:''});
+  const [batchForm,setBatchForm]=useState({name:'',category:'General',description:'',thumbnail:'',originalPrice:'',discountedPrice:''});
+
+  async function loadApps(){
+    setLoading(true);setErrorText('');
+    try{const result=await api<{apps:AppItem[]}>('/api/owner/apps');setApps(result.apps);setSelectedApp(current=>result.apps.some(app=>app.id===current)?current:result.apps[0]?.id||'');}
+    catch(e){setErrorText(e instanceof Error?e.message:'Could not load Owner data. Check Cloudflare Access and API setup.');}
+    finally{setLoading(false);}
+  }
+  async function loadBatches(appId:string){
+    if(!appId){setBatches([]);return;}
+    try{const result=await api<{batches:BatchItem[]}>(`/api/owner/apps/${appId}/batches`);setBatches(result.batches);}
+    catch(e){setErrorText(e instanceof Error?e.message:'Could not load batches.');}
+  }
+  useEffect(()=>{void loadApps();},[]);
+  useEffect(()=>{void loadBatches(selectedApp);},[selectedApp]);
+
+  async function createApp(event:FormEvent){
+    event.preventDefault();setBusy(true);setErrorText('');setMessage('');
+    try{await api('/api/owner/apps',{method:'POST',body:JSON.stringify({...appForm,mark:appForm.name.trim().slice(0,2).toUpperCase(),tone:'gold',active:true})});setAppForm({name:'',slug:'',tag:'',description:''});setMessage('App created.');await loadApps();}
+    catch(e){setErrorText(e instanceof Error?e.message:'Could not create app.');}
+    finally{setBusy(false);}
+  }
+  async function createBatch(event:FormEvent){
+    event.preventDefault();if(!selectedApp)return;setBusy(true);setErrorText('');setMessage('');
+    const originalPrice=batchForm.originalPrice===''?null:Number(batchForm.originalPrice);
+    const discountedPrice=batchForm.discountedPrice===''?null:Number(batchForm.discountedPrice);
+    try{await api(`/api/owner/apps/${selectedApp}/batches`,{method:'POST',body:JSON.stringify({...batchForm,originalPrice,discountedPrice,active:false,content:{teachers:[]}})});setBatchForm({name:'',category:'General',description:'',thumbnail:'',originalPrice:'',discountedPrice:''});setMessage('Batch created as Hidden. Add content and publish when ready.');await loadBatches(selectedApp);}
+    catch(e){setErrorText(e instanceof Error?e.message:'Could not create batch.');}
+    finally{setBusy(false);}
+  }
+  async function deleteBatch(id:string){
+    if(!window.confirm('Delete this batch and its content permanently?'))return;
+    setBusy(true);setErrorText('');
+    try{await api(`/api/owner/batches/${id}`,{method:'DELETE'});setMessage('Batch deleted.');await loadBatches(selectedApp);}
+    catch(e){setErrorText(e instanceof Error?e.message:'Could not delete batch.');}
+    finally{setBusy(false);}
+  }
+
+  return <main className="site-shell owner-site">
+    <header className="topbar app-topbar"><Link className="brand" href="/"><span className="brand-symbol"><BookOpen size={20}/></span><span className="brand-name">BEAT <b>VERSE</b><small>OWNER MANAGEMENT</small></span></Link><Link className="back-link" href="/"><ArrowLeft size={16}/> Public site</Link></header>
+    <section className="owner-heading"><span className="section-kicker"><ShieldCheck size={14}/> OWNER ONLY</span><h1>Control <span>center.</span></h1><p>Manage learning apps and batches. This panel requires Cloudflare Access and the protected Worker API.</p></section>
+    {errorText&&<div className="owner-alert error" role="alert">{errorText}</div>}
+    {message&&<div className="owner-alert success" role="status">{message}</div>}
+    <div className="owner-toolbar"><strong>{apps.length} learning apps</strong><button className="owner-secondary" onClick={()=>{void loadApps();if(selectedApp)void loadBatches(selectedApp);}} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
+    <div className="owner-layout">
+      <section className="owner-panel"><div className="owner-panel-title"><h2>App directory</h2><span>{apps.length}</span></div>
+        {loading?<p className="owner-muted">Loading protected data…</p>:apps.length?apps.map(app=><button key={app.id} className={selectedApp===app.id?'owner-app-choice selected':'owner-app-choice'} onClick={()=>setSelectedApp(app.id)}><span className="owner-app-mark">{app.mark||app.name.slice(0,2)}</span><span><strong>{app.name}</strong><small>/{app.slug}</small></span><span className={app.active?'owner-status active':'owner-status'}>{app.active?'Active':'Hidden'}</span></button>):<p className="owner-muted">No apps in the database yet.</p>}
+        <form className="owner-form" onSubmit={createApp}><h3><Plus size={16}/> Add app</h3><label>App name<input required maxLength={120} value={appForm.name} onChange={e=>setAppForm({...appForm,name:e.target.value,slug:e.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')})}/></label><label>Slug<input required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={80} value={appForm.slug} onChange={e=>setAppForm({...appForm,slug:e.target.value})}/></label><label>Category / tag<input maxLength={120} value={appForm.tag} onChange={e=>setAppForm({...appForm,tag:e.target.value})}/></label><label>Description<textarea maxLength={1000} value={appForm.description} onChange={e=>setAppForm({...appForm,description:e.target.value})}/></label><button className="owner-primary" disabled={busy}>Create app</button></form>
+      </section>
+      <section className="owner-panel owner-batch-panel"><div className="owner-panel-title"><h2>Batch management</h2><span>{batches.length}</span></div>
+        {!selectedApp?<p className="owner-muted">Select an app first.</p>:<><p className="owner-muted">New batches are created Hidden by default.</p><form className="owner-form" onSubmit={createBatch}><label>Batch name<input required maxLength={180} value={batchForm.name} onChange={e=>setBatchForm({...batchForm,name:e.target.value})}/></label><label>Category<input maxLength={120} value={batchForm.category} onChange={e=>setBatchForm({...batchForm,category:e.target.value})}/></label><label>Thumbnail URL<input type="url" maxLength={2000} value={batchForm.thumbnail} onChange={e=>setBatchForm({...batchForm,thumbnail:e.target.value})}/></label><label>Description<textarea maxLength={5000} value={batchForm.description} onChange={e=>setBatchForm({...batchForm,description:e.target.value})}/></label><div className="owner-form-row"><label>Original price<input type="number" min="0" max="10000000" value={batchForm.originalPrice} onChange={e=>setBatchForm({...batchForm,originalPrice:e.target.value})}/></label><label>Discounted price<input type="number" min="0" max="10000000" value={batchForm.discountedPrice} onChange={e=>setBatchForm({...batchForm,discountedPrice:e.target.value})}/></label></div><button className="owner-primary" disabled={busy}>Create hidden batch</button></form>
+        <div className="owner-batch-list"><h3>Existing batches</h3>{batches.length?batches.map(batch=><div className="owner-batch-item" key={batch.id}><div><strong>{batch.name}</strong><small>{batch.id.slice(0,8)} · {batch.category} · {batch.active?'Active':'Hidden'}</small></div><button className="owner-delete" aria-label={`Delete ${batch.name}`} disabled={busy} onClick={()=>void deleteBatch(batch.id)}><Trash2 size={15}/></button></div>):<p className="owner-muted">No batches created for this app yet.</p>}</div></>}
+      </section>
+    </div>
+  </main>;
+}
