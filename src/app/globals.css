@@ -460,3 +460,25 @@ html[data-theme="system"]{color-scheme:light dark}
  .built-in-logo-icon{width:39px;height:39px}
  .studybee-logo-card-title h3{font-size:17px}
 }
+
+
+/* Full-screen Study Bee-style updates view */
+.studybee-notification-panel{position:fixed;inset:0;z-index:80;overflow-y:auto;background:#090909;color:#f3eee4;padding-bottom:calc(24px + env(safe-area-inset-bottom));animation:studybee-notice-in .18s ease}
+.studybee-notification-heading{position:sticky;top:0;z-index:2;min-height:76px;display:flex;align-items:center;justify-content:space-between;padding:14px max(22px,calc((100vw - 760px)/2));border-bottom:1px solid rgba(255,255,255,.09);background:rgba(13,13,13,.96);backdrop-filter:blur(12px)}
+.studybee-notification-brand{display:flex;align-items:center;gap:12px;font-family:Georgia,'Times New Roman',serif;font-size:21px}
+.studybee-notification-logo,.studybee-notification-avatar{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(240,209,138,.55);border-radius:50%;background:radial-gradient(circle at 30% 20%,#ffe9a9,#d9a647 60%,#80531b);color:#38250e;box-shadow:0 0 12px rgba(217,183,107,.16)}
+.studybee-notification-heading>button{width:38px;height:38px;display:grid;place-items:center;border:0;background:transparent;color:#aaa;cursor:pointer}
+.studybee-notification-list{width:min(100% - 36px,690px);margin:28px auto}
+.studybee-notification-card{padding:20px 18px 17px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:#121212;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.studybee-notification-meta{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.studybee-notification-avatar{width:38px;height:38px;flex-basis:38px}
+.studybee-notification-meta>span:last-child{display:grid;gap:4px}
+.studybee-notification-meta strong{color:#f0c45d;font-size:12px;letter-spacing:.4px}
+.studybee-notification-meta small{color:#858585;font-size:11px}
+.studybee-notification-card h3{margin:0 0 9px;color:#f0eee9;font-size:17px;font-weight:650}
+.studybee-notification-card p{margin:0;color:#aaa;font-size:15px;line-height:1.65;white-space:pre-wrap}
+.studybee-notification-likes{display:flex;align-items:center;gap:9px;margin-top:17px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);color:#858585;font-size:12px}
+.studybee-notification-likes span{font-size:23px;line-height:1}
+@keyframes studybee-notice-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.studybee-notification-heading{min-height:68px;padding:12px 20px}.studybee-notification-brand{font-size:18px}.studybee-notification-list{width:calc(100% - 36px);margin:26px auto}.studybee-notification-card{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){.studybee-notification-panel{animation:none}}
