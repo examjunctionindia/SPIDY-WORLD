@@ -715,6 +715,29 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   overflow-wrap:anywhere;
 }
 .studybee-home .studybee-logo-frame{flex-shrink:0}
+/* Fixed notification control for consistent mobile and desktop access.
+   The unread number remains driven by the live notification list. */
+.studybee-home .notification-bell-button{
+  position:fixed!important;
+  top:max(14px,env(safe-area-inset-top));
+  right:max(18px,calc((100vw - 760px)/2 + 18px));
+  z-index:90;
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  backdrop-filter:blur(10px);
+}
+.studybee-home .notification-count{top:-5px;right:-5px}
+@media(max-width:600px){
+  .studybee-home .notification-bell-button{
+    top:max(12px,env(safe-area-inset-top));
+    right:max(12px,env(safe-area-inset-right));
+    width:42px;
+    height:42px;
+    flex-basis:42px;
+  }
+}
+
 /* Limited Offer keeps its original in-flow position and styling. */
 @media(min-width:601px){
   .studybee-home .studybee-apps .app-grid{gap:14px}
