@@ -19,6 +19,14 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   const [managedBatches, setManagedBatches] = useState<LearningBatch[]>([]);
   const [selectedManagedBatch, setSelectedManagedBatch] = useState<LearningBatch | null>(null);
   const [managedTab, setManagedTab] = useState<'details'|'content'>('details');
+  const [appWebsiteSettings, setAppWebsiteSettings] = useState<{logoUrl?:string;bannerUrl?:string;tagline?:string;intro?:string;sections?:{id:string;title:string;visible:boolean}[];officialLinks?:{id:string;title:string;url:string}[]}>({});
+
+  useEffect(() => {
+    try {
+      const appSettings = JSON.parse(window.localStorage.getItem('beat-verse-app-website-settings-v1') || '{}') as Record<string,typeof appWebsiteSettings>;
+      setAppWebsiteSettings(appSettings[appSlug] || {});
+    } catch { setAppWebsiteSettings({}); }
+  }, [appSlug]);
 
   useEffect(() => {
     try {
@@ -95,6 +103,9 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
 
   const directorySection = (
     <section className={`app-batches batch-directory${embedded ? ' embedded-batch-directory' : ''}`}>
+      {appWebsiteSettings.bannerUrl && <div className="managed-app-banner"><img src={appWebsiteSettings.bannerUrl} alt={app.name} /></div>}
+      {(appWebsiteSettings.tagline || appWebsiteSettings.intro) && <section className="managed-app-intro"><span className="section-kicker">{app.name.toUpperCase()}</span>{appWebsiteSettings.tagline && <h1>{appWebsiteSettings.tagline}</h1>}{appWebsiteSettings.intro && <p>{appWebsiteSettings.intro}</p>}</section>}
+      {appWebsiteSettings.sections?.filter(section=>section.visible&&section.title.trim()).map(section=><section className="managed-app-sections" key={section.id}><h2>{section.title}</h2></section>)}
       <div className="section-heading">
         <div>
           <span className="section-kicker">{embedded ? 'BATCHES & COURSES' : app.name.toUpperCase()}</span>
