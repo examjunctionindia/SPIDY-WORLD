@@ -41,8 +41,6 @@ export default function HomePage() {
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
   const visibleApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
-  const demoSlugs = ['master-sahab', 'unc-offline', 'rojgar-with-ankit', 'physics-wallah'];
-  const orderedApps = [...visibleApps.filter(app => demoSlugs.includes(app.slug)), ...visibleApps.filter(app => !demoSlugs.includes(app.slug))];
   const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
   const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
   const displayNotifications = visibleNotifications.length ? visibleNotifications : [{ id: 'welcome-update', title: 'Welcome to Beat Verse', body: 'Your learning universe is ready. Explore your apps and discover learning resources in one place.', active: true }];
@@ -134,12 +132,12 @@ export default function HomePage() {
       <section className="apps-section studybee-apps" id="apps">
         <div className="section-heading"><div><span className="section-kicker">LEARNING DIRECTORY</span><h2>Explore <span>your apps.</span></h2></div></div>
         <div className="app-grid studybee-logo-grid">
-          {orderedApps.map((app) => (
-            <article className={`app-card studybee-app-card studybee-logo-card ${demoSlugs.includes(app.slug) ? "sj-demo-card" : ""}`} key={app.name}>
+          {visibleApps.map((app) => (
+            <article className="app-card studybee-app-card studybee-logo-card" key={app.name}>
               <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
               <div className="studybee-logo-frame">
                 <BuiltInAppLogo slug={app.slug} mark={mainSettings.appCardMarks?.[app.slug] || app.mark} />
-                {demoSlugs.includes(app.slug) && <span className="sj-corner-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="13.5" r="4.5" fill="#18181b" stroke="#60a5fa" strokeWidth="1.5" /><circle cx="12" cy="8" r="2.3" fill="#18181b" stroke="#60a5fa" strokeWidth="1.5" /><path d="M8.2 10.8L3.8 7.8M8 13.5L2.8 13.5M8.2 16.2L3.8 19.2M15.8 10.8L20.2 7.8M16 13.5L21.2 13.5M15.8 16.2L20.2 19.2" stroke="#93c5fd" strokeWidth="1.6" strokeLinecap="round" fill="none" /></svg></span>}
+
               </div>
               <div className="studybee-logo-card-title"><h3>{app.name}</h3></div>
             </article>
