@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, ArrowUpRight, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, Calculator, Globe, Microscope, LibraryBig, Bug } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2 } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
@@ -19,6 +19,9 @@ function BuiltInAppLogo({ slug, mark }: { slug: string; mark: string }) {
     selectionway: Target, 'physics-wallah': Atom, 'mission-jeet': Trophy,
     'next-topper': GraduationCap, 'bee-books': BookMarked, 'master-sahab': LibraryBig,
     unc: Landmark, futurekul: Brain, 'exam-junction': BookOpen,
+    's-and-f': FlaskConical, 'yes-officer': BadgeCheck, 'unc-offline': Building2,
+    'rojgar-with-ankit': BriefcaseBusiness, 'selection-bee': FileText,
+    'vibrant-academy': Mountain, 'sachin-academy': GraduationCap,
   };
   const Icon = iconMap[slug] || GraduationCap;
   return <span className={`studybee-built-in-logo logo-${slug}`} aria-hidden="true">
@@ -76,7 +79,7 @@ export default function HomePage() {
     <main className="site-shell studybee-home">
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Beat Verse home">
-          <span className="brand-symbol beatverse-bee-logo"><Bug size={23} strokeWidth={2.1} /></span>
+          <span className="brand-symbol beatverse-bee-logo"><LibraryBig size={23} strokeWidth={2.1} /></span>
           <span className="brand-name">{mainSettings.siteName || 'BEAT VERSE'}<small>{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</small></span>
         </a>
         <nav className="top-actions" aria-label="Main navigation">
@@ -103,7 +106,7 @@ export default function HomePage() {
       {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
         <div className="studybee-hero-inner">
           <div className="hero-logo-wrap" aria-label="Beat Verse logo">
-            <span className="hero-logo-book beatverse-hero-bee"><Bug size={48} strokeWidth={1.7} /></span>
+            <span className="hero-logo-book beatverse-hero-bee"><LibraryBig size={48} strokeWidth={1.7} /></span>
             <div className="hero-logo-wordmark">{mainSettings.siteName || 'BEAT VERSE'}</div>
             <span className="hero-logo-tagline">{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</span>
           </div>
