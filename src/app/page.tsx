@@ -67,7 +67,7 @@ export default function HomePage() {
         {showNotifications && <div className="notification-popover" role="status"><div className="popover-heading"><strong>Notifications</strong><button aria-label="Close notifications" onClick={() => setShowNotifications(false)}><X size={15} /></button></div>{(mainSettings.notifications || []).filter(item => item.active).length ? (mainSettings.notifications || []).filter(item => item.active).map(item => <article className="main-notification-item" key={item.id}><strong>{item.title}</strong><p>{item.body}</p></article>) : <p>No new notifications yet.</p>}</div>}
       </header>
 
-      <section className="hero studybee-hero" id="home">
+      {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
         <div className="studybee-hero-inner">
           <div className="hero-logo-wrap" aria-label="Beat Verse logo">
             <span className="hero-logo-book logo-book-3d"><BookOpen size={42} strokeWidth={1.7} /></span>
@@ -75,10 +75,10 @@ export default function HomePage() {
             <span className="hero-logo-tagline">{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</span>
           </div>
           <div className="eyebrow studybee-welcome"><Sparkles size={13} /> WELCOME TO {mainSettings.siteName || 'BEAT VERSE'}</div>
-          <h1>{mainSettings.tagline || 'Your learning'}<br /><span>universe.</span></h1>
-          <p>One place. Many possibilities.<br />Learn, grow and achieve—at your own pace.</p>
+          <h1>{mainSettings.heroTitle || mainSettings.tagline || 'Your learning universe.'}</h1>
+          <p>{mainSettings.heroDescription || 'One place. Many possibilities. Learn, grow and achieve—at your own pace.'}</p>
         </div>
-      </section>
+      </section>}
 
       {telegramUrl && <a className="telegram-join-banner" href={telegramUrl} target="_blank" rel="noreferrer"><span className="telegram-join-icon">✈</span><span><strong>Join our Telegram community</strong><small>Get updates and learning announcements.</small></span></a>}
 
@@ -100,7 +100,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="join-banner studybee-about" id="about"><div className="join-icon"><BookOpen size={23} /></div><div><h3>One place. Many possibilities.</h3><p>Find your learning space with Beat Verse.</p></div><span className="banner-spark">✦</span></section>
+      {mainSettings.aboutVisible !== false && <section className="join-banner studybee-about" id="about"><div className="join-icon"><BookOpen size={23} /></div><div><h3>{mainSettings.aboutTitle || 'One place. Many possibilities.'}</h3><p>{mainSettings.aboutDescription || 'Find your learning space with Beat Verse.'}</p></div><span className="banner-spark">✦</span></section>}
     </main>
   );
 }
