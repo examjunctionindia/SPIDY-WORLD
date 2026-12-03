@@ -44,7 +44,7 @@ export default function HomePage() {
   const visibleApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
   const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
   const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
-  const displayNotifications: MainNotification[] = [...visibleNotifications, { id: 'study-check-in', title: 'A little check-in', body: 'Kaise ho? Padhai achhi chal rahi hai na? 😊🤭', active: true }];
+  const displayNotifications: MainNotification[] = [...visibleNotifications, { id: 'study-check-in', title: 'A little check-in', body: 'Kaisa hai mere bachcha? Padhai achhi chal rahi hai na, baby? 💋🤭', active: true }];
   const formatNotificationDate = (item: MainNotification) => {
     const value = item.published_at || item.created_at;
     if (!value) return 'Date unavailable';
@@ -106,7 +106,7 @@ export default function HomePage() {
           <div className="studybee-notification-list">
             {displayNotifications.map((item, index) => <article className="studybee-notification-card" key={item.id}>
               <div className="studybee-notification-meta"><span className="studybee-notification-avatar" aria-hidden="true"><LibraryBig size={17} strokeWidth={2} /></span><span><strong>BEAT VERSE ADMIN</strong><small>{formatNotificationDate(item)}</small></span></div>
-              <h3>{item.title}</h3><p>{item.body}</p>
+              <h3>{item.title}</h3><p>{item.id === 'study-check-in' ? <>Kaisa hai mere bachcha? <strong className="study-check-in-emphasis">Padhai achhi</strong> chal rahi hai na, baby? 💋🤭</> : item.body}</p>
               <div className="studybee-notification-likes" aria-label={`${(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')} likes`}><span aria-hidden="true">♡</span><strong>{(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')}</strong><span>Likes</span></div>
             </article>)}
           </div>
