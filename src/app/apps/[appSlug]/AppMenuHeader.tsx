@@ -6,7 +6,7 @@ import { Menu, X } from 'lucide-react';
 import type { LearningApp } from '@/data/apps';
 
 type AppMenuItem={id:string;title:string;url:string;visible:boolean;order:number};
-type AppSettings={logoUrl?:string;navigation?:AppMenuItem[]};
+type AppSettings={logoUrl?:string;navigation?:AppMenuItem[];menuOpenMode?:'drawer'|'page'};
 
 export default function AppMenuHeader({ app }: { app: LearningApp }) {
   const [open, setOpen] = useState(false);
@@ -23,17 +23,7 @@ export default function AppMenuHeader({ app }: { app: LearningApp }) {
       <button className="app-menu-trigger" type="button" aria-label={open ? 'Close app menu' : 'Open app menu'} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? <X size={20} /> : <Menu size={20} />}
       </button>
-      {open && (
-        <>
-          <button className="app-menu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
-          <nav className="app-menu-panel" aria-label={`${app.name} menu`}>
-            <div className="app-menu-heading"><strong>{app.name}</strong><button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={17} /></button></div>
-            {menuItems.map((item) => (
-              <a className="app-menu-item" key={item.id} href={item.url||'#'} target={/^https?:\/\//i.test(item.url)?'_blank':undefined} rel={/^https?:\/\//i.test(item.url)?'noreferrer':undefined} onClick={() => setOpen(false)}>{item.title}</a>
-            ))}
-          </nav>
-        </>
-      )}
+      {open && (settings.menuOpenMode==='page' ? <nav className="app-menu-page" aria-label={`${app.name} menu`}><div className="app-menu-heading"><strong>{app.name}</strong><button type="button" aria-label="Close menu" onClick={()=>setOpen(false)}><X size={17}/></button></div>{menuItems.map(item=><a className="app-menu-item" key={item.id} href={item.url||'#'} onClick={()=>setOpen(false)}>{item.title}</a>)}</nav> : <><button className="app-menu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} /><nav className="app-menu-panel" aria-label={`${app.name} menu`}><div className="app-menu-heading"><strong>{app.name}</strong><button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={17} /></button></div>{menuItems.map((item) => <a className="app-menu-item" key={item.id} href={item.url||'#'} target={/^https?:\/\//i.test(item.url)?'_blank':undefined} rel={/^https?:\/\//i.test(item.url)?'noreferrer':undefined} onClick={() => setOpen(false)}>{item.title}</a>)}</nav></>)}
     </header>
   );
 }
