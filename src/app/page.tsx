@@ -46,7 +46,7 @@ export default function HomePage() {
   const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
   const displayNotifications: MainNotification[] = [...visibleNotifications, { id: 'study-check-in', title: 'A little check-in', body: 'Kaisa hai mere bachcha? Padhai achhi chal rahi hai na, baby? 💋🤭', active: true }];
   const formatNotificationDate = (item: MainNotification) => {
-    if (item.id === 'study-check-in') return '16 AUG, 05:11pm';
+    if (item.id === 'study-check-in') return '16 SEP, 05:11PM';
     const value = item.published_at || item.created_at;
     if (!value) return 'Date unavailable';
     const date = new Date(value);
