@@ -6,10 +6,12 @@ import { learningBatches, getLearningBatch } from '@/data/batches';
 
 export const dynamicParams = false;
 
-export function generateStaticParams({ params }: { params: { slug: string } }) {
-  const appBatches = learningBatches.filter(batch => batch.appSlug === params.slug && batch.active).map(batch => ({ batchId: batch.id }));
-  // A placeholder route keeps static export valid before real batches are added.
-  return [...appBatches, { batchId: '__empty__' }];
+export function generateStaticParams() {
+  const published = learningBatches
+    .filter(batch => batch.active)
+    .map(batch => ({ slug: batch.appSlug, batchId: batch.id }));
+  const placeholders = learningApps.map(app => ({ slug: app.slug, batchId: '__empty__' }));
+  return [...published, ...placeholders];
 }
 
 export default async function BatchDetailsPage({ params }: { params: Promise<{ slug: string; batchId: string }> }) {
