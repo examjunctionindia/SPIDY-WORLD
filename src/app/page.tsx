@@ -10,7 +10,7 @@ import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, Graduation
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
-type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
+type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; limitedOfferUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 
@@ -115,6 +115,11 @@ export default function HomePage() {
           <p>{mainSettings.heroDescription || 'One place. Many possibilities. Learn, grow and achieve—at your own pace.'}</p>
         </div>
       </section>}
+
+      <a className="studybee-limited-offer" href={mainSettings.limitedOfferUrl || '#apps'} target={mainSettings.limitedOfferUrl ? '_blank' : undefined} rel={mainSettings.limitedOfferUrl ? 'noopener noreferrer' : undefined}>
+        <span aria-hidden="true">🔥</span> Limited Offer
+      </a>
+
 
       {telegramUrl && <a className="telegram-join-banner studybee-telegram-card" href={telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Join our Telegram community"><span className="telegram-join-icon studybee-telegram-icon"><Send size={25} strokeWidth={1.8} /></span><span className="studybee-telegram-copy"><strong>Join Our Telegram</strong><small><i aria-hidden="true" />86,148 JOINED</small></span><span className="studybee-telegram-arrow"><ArrowRight size={23} /></span></a>}
 
