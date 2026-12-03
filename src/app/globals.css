@@ -258,3 +258,19 @@ html[data-motion="lite"] .app-card:hover,html[data-motion="lite"] .batch-card:ho
  .studybee-app-card .app-info h3{font-size:12px}
  .telegram-join-banner{padding:13px}
 }
+
+/* Individual app header and compact menu */
+.app-home-header{height:76px;position:relative;z-index:20}
+.app-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.app-brand-mark{width:39px;height:39px;flex-basis:39px;border-radius:11px}
+.app-brand-name{display:block;min-width:0;color:#f0eadf;font-size:14px;font-weight:700;letter-spacing:.2px}
+.app-brand-name small{display:block;margin-top:4px;color:#89847a;font-size:8px;font-weight:500;letter-spacing:1.6px}
+.app-menu-trigger{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#131311;color:#d9b76b}
+.app-menu-trigger:hover{border-color:rgba(217,183,107,.4);background:#211d14}
+.app-menu-backdrop{position:fixed;inset:0;z-index:20;border:0;background:rgba(0,0,0,.48);backdrop-filter:blur(2px)}
+.app-menu-panel{position:absolute;right:0;top:calc(100% + 9px);z-index:21;width:min(300px,calc(100vw - 32px));padding:12px;border:1px solid rgba(217,183,107,.2);border-radius:13px;background:#171613;box-shadow:0 20px 50px rgba(0,0,0,.48)}
+.app-menu-heading{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 12px;border-bottom:1px solid var(--line);color:#eee6d8;font-size:13px}
+.app-menu-heading button{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#10100f;color:#aaa397}
+.app-menu-item{display:block;width:100%;padding:12px 9px;text-align:left;border:0;border-radius:7px;background:transparent;color:#bdb5a8;font-size:12px}
+.app-menu-item:hover,.app-menu-item:focus-visible{background:#282216;color:var(--gold-bright);outline:none}
+@media(max-width:600px){.app-home-header{height:68px}.app-brand-mark{width:35px;height:35px;flex-basis:35px}.app-brand-name{font-size:13px}.app-menu-trigger{width:36px;height:36px}.app-menu-panel{top:calc(100% + 7px)}}
