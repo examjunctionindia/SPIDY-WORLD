@@ -1,6 +1,7 @@
-import { ArrowUpRight, BookOpen, ChevronRight, GraduationCap } from 'lucide-react';
+import { BookOpen, ChevronRight, GraduationCap } from 'lucide-react';
 import { getLearningApp, learningApps } from '@/data/apps';
 import { notFound } from 'next/navigation';
+import BatchDirectoryClient from './batches/BatchDirectoryClient';
 
 export const dynamicParams = false;
 
@@ -16,10 +17,10 @@ export default async function LearningAppPage({ params }: { params: Promise<{ ap
   return (
     <main className="site-shell app-site">
       <header className="topbar app-topbar">
-        <Link className="brand" href="/" aria-label="Beat Verse home">
+        <a className="brand" href="/" aria-label="Beat Verse home">
           <span className="brand-symbol"><BookOpen size={20} /></span>
           <span className="brand-name">BEAT <b>VERSE</b><small>YOUR LEARNING UNIVERSE</small></span>
-        </Link>
+        </a>
       </header>
 
       <section className="app-hero">
