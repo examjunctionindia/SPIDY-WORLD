@@ -12,7 +12,9 @@
 - [x] Create responsive dark/gold design foundation
 - [x] Build public home and app directory cards
 - [x] Add individual app routes
-- [ ] Finish motion selector and app website settings
+- [x] Motion selector exists on public Home (local preference)
+- [x] Owner website settings preview page added (Main Website and per-App Website settings; browser-local only)
+- [ ] Connect website settings to approved persistent backend
 - [ ] Confirm approved Main Website theme behavior
 
 ## Phase 2: Public app and batch experience
@@ -31,9 +33,10 @@
 
 ## Phase 3: Owner management
 - [ ] Secure single Owner authentication
-- [ ] Main Website Management
-- [ ] App Website Management
-- [ ] App Content Management (Category, Batch, Teacher, Subject, Chapter, Class, Sheet, Note)
+- [x] Main Website Management preview UI (name, tagline, theme, Telegram, app order, notices; browser-local only)
+- [x] App Website Management preview UI (logo/banner, intro, sections, official links; browser-local only)
+- [ ] Persist settings through secure Owner API/database
+- [ ] Complete App Content Management (Category, Batch, Teacher, Subject, Chapter, Class, Sheet, Note) and CRUD/ordering/visibility
 - [ ] Class link paste and auto-detect behavior in Admin Panel
 - [ ] Validate authorization and app data isolation
 
@@ -54,6 +57,8 @@
 ## Current implementation branch
 - `feature/finalized-app-home`
 - Changes are isolated from `main`.
+- Owner website settings page and Owner Panel link added to this branch.
+- Settings currently use browser localStorage only; not secure, shared, or production-live.
 - Build/lint and browser/UI verification have not been run in this session.
 - Review via draft pull request before merge; do not deploy until verification.
 
