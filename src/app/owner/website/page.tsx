@@ -50,14 +50,33 @@ export default function WebsiteManagementPage() {
       setSelected(list[0]?.id || '');
       const savedMain = JSON.parse(localStorage.getItem(MAIN_KEY) || 'null');
       if (savedMain) setMain({ ...DEFAULT_MAIN, ...savedMain });
+      dbRequest<{telegram_url:string|null;notifications:MainSettings['notifications']}[]>( 'beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true')
+        .then(rows => {
+          if (rows[0]) setMain(current => ({ ...current, telegramUrl: rows[0].telegram_url || '', notifications: rows[0].notifications || [] }));
+        })
+        .catch(() => {});
       const savedApps = JSON.parse(localStorage.getItem(APP_KEY) || '{}');
       setAppSettings(savedApps);
     } catch { setNotice('Could not load browser preview settings.'); }
   }, []);
 
-  function saveMain() {
-    localStorage.setItem(MAIN_KEY, JSON.stringify(main));
-    setNotice('Main Website Management saved in this browser preview.');
+  async function saveMain() {
+    const session = readSession();
+    if (!session?.access_token) {
+      setNotice('Owner login session missing. Please log in again.');
+      return;
+    }
+    try {
+      await dbRequest('beat_verse_main_settings?on_conflict=singleton', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ singleton: true, telegram_url: main.telegramUrl.trim() || null, notifications: main.notifications })
+      }, session.access_token);
+      localStorage.setItem(MAIN_KEY, JSON.stringify(main));
+      setNotice('Main Website Management saved in Supabase.');
+    } catch {
+      setNotice('Save failed. Check Owner permissions and Supabase connection.');
+    }
   }
   function currentApp(): AppSettings {
     return { ...DEFAULT_APP, ...(appSettings[selected] || {}) };
@@ -93,7 +112,7 @@ export default function WebsiteManagementPage() {
   return <main className="site-shell owner-site">
     <header className="topbar app-topbar"><Link className="brand" href="/owner"><span className="brand-symbol">BV</span><span className="brand-name">BEAT <b>VERSE</b><small>WEBSITE MANAGEMENT</small></span></Link><Link className="back-link" href="/owner">← Owner Panel</Link></header>
     <section className="owner-heading"><span className="section-kicker">OWNER MANAGEMENT</span><h1>Website <span>settings.</span></h1><p>Configure the Main Website separately from each App Website.</p></section>
-    <div className="owner-alert demo-notice">Telegram Join Link and Main Website notices are saved in Supabase using your Owner login. App Website preview settings remain browser-local for now.</div>
+    <div className="owner-alert demo-notice">Telegram Join Link and Main Website notices save to Supabase. App Website preview settings remain browser-local for now.</div>
     {notice && <div className="owner-alert success" role="status">{notice}</div>}
     <div className="owner-toolbar"><div className="motion-options"><button className={tab === 'main' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('main'); setNotice(''); }}>Main Website</button><button className={tab === 'app' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('app'); setNotice(''); }}>App Website</button></div></div>
     {tab === 'main' ? <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Main Website Management</h2><span>App Management · Telegram · Notices</span></div>
