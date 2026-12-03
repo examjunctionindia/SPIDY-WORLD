@@ -7,31 +7,47 @@ import { getLearningApp } from '@/data/apps';
 import { learningBatches } from '@/data/batches';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
+const FAVORITES_FILTER = 'Favorites';
 
 export default function BatchDirectoryClient({ appSlug, embedded = false }: { appSlug: string; embedded?: boolean }) {
   const app = getLearningApp(appSlug);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [favorites, setFavorites] = useState<string[]>([]);
-  const [showFavorites, setShowFavorites] = useState(false);
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(BATCH_FAVORITES_KEY);
-      if (saved) setFavorites(JSON.parse(saved) as string[]);
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed)) setFavorites(parsed.filter((item): item is string => typeof item === 'string'));
+      }
     } catch {
       setFavorites([]);
     }
   }, []);
 
-  const batches = useMemo(() => learningBatches.filter((batch) => batch.appSlug === appSlug && batch.active), [appSlug]);
-  const categories = ['All', ...Array.from(new Set(batches.map((batch) => batch.category)))];
+  const batches = useMemo(
+    () => learningBatches.filter((batch) => batch.appSlug === appSlug && batch.active),
+    [appSlug],
+  );
+
+  const categories = useMemo(() => {
+    const appCategories = Array.from(new Set(
+      batches
+        .map((batch) => batch.category.trim())
+        .filter((item) => item && item.toLowerCase() !== FAVORITES_FILTER.toLowerCase()),
+    )).sort((a, b) => a.localeCompare(b));
+
+    return ['All', FAVORITES_FILTER, ...appCategories];
+  }, [batches]);
+
   const filtered = batches.filter((batch) => {
     const favoriteKey = `${appSlug}:${batch.id}`;
-    const matchesCategory = category === 'All' || batch.category === category;
-    const matchesFavorite = !showFavorites || favorites.includes(favoriteKey);
+    const isFavorite = favorites.includes(favoriteKey);
+    const matchesCategory = category === 'All' || (category === FAVORITES_FILTER ? isFavorite : batch.category === category);
     const searchText = [batch.name, batch.category, batch.id].join(' ').toLowerCase();
-    return matchesCategory && matchesFavorite && searchText.includes(query.trim().toLowerCase());
+    return matchesCategory && searchText.includes(query.trim().toLowerCase());
   });
 
   function toggleFavorite(batchId: string) {
@@ -47,37 +63,91 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
     });
   }
 
+  function clearFilters() {
+    setQuery('');
+    setCategory('All');
+  }
+
   if (!app) return <main className="site-shell"><p>App not found.</p><Link href="/">Back to directory</Link></main>;
 
+  const favoriteCount = batches.filter((batch) => favorites.includes(`${appSlug}:${batch.id}`)).length;
+
   const directorySection = (
-      <section className={`app-batches batch-directory${embedded ? ' embedded-batch-directory' : ''}`}>
-        <div className="section-heading"><div><span className="section-kicker">{embedded ? 'BATCHES & COURSES' : app.name.toUpperCase()}</span><h1>{embedded ? 'Available ' : 'Explore '}<span>batches.</span></h1><p>Search and filter batches by category, then open a batch to view its details.</p></div></div>
-        <label className="search-bar"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search batches" aria-label="Search batches" /></label>
-        <div className="directory-filters">
-          <button className={!showFavorites ? 'filter-chip selected' : 'filter-chip'} onClick={() => setShowFavorites(false)}>All batches</button>
-          <button className={showFavorites ? 'filter-chip selected' : 'filter-chip'} onClick={() => setShowFavorites(true)}><Heart size={13} /> Favorites ({batches.filter((batch) => favorites.includes(`${appSlug}:${batch.id}`)).length})</button>
-          {categories.slice(1).map((item) => <button key={item} className={category === item ? 'filter-chip selected' : 'filter-chip'} onClick={() => setCategory(category === item ? 'All' : item)}>{item}</button>)}
+    <section className={`app-batches batch-directory${embedded ? ' embedded-batch-directory' : ''}`}>
+      <div className="section-heading">
+        <div>
+          <span className="section-kicker">{embedded ? 'BATCHES & COURSES' : app.name.toUpperCase()}</span>
+          <h1>{embedded ? 'Available ' : 'Explore '}<span>batches.</span></h1>
+          <p>Search batches or choose a category.</p>
         </div>
-        {filtered.length ? (
-          <div className="batch-grid">
-            {filtered.map((batch) => (
+      </div>
+
+      <label className="search-bar">
+        <Search size={18} />
+        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search batches" aria-label="Search batches" />
+      </label>
+
+      <div className="directory-filters" aria-label="Batch categories">
+        {categories.map((item) => (
+          <button
+            key={item}
+            className={category === item ? 'filter-chip selected' : 'filter-chip'}
+            onClick={() => setCategory(item)}
+            aria-pressed={category === item}
+          >
+            {item === FAVORITES_FILTER ? <><Heart size={13} /> Favorites ({favoriteCount})</> : item}
+          </button>
+        ))}
+      </div>
+
+      {filtered.length ? (
+        <div className="batch-grid">
+          {filtered.map((batch) => {
+            const favoriteKey = `${appSlug}:${batch.id}`;
+            const isFavorite = favorites.includes(favoriteKey);
+            return (
               <article className="batch-card" key={batch.id}>
                 <Link className="batch-card-main" href={`/apps/${app.slug}/batches/${batch.id}`}>
-                  <div className="batch-thumbnail">{batch.thumbnail ? <img src={batch.thumbnail} alt="" /> : <BookOpen size={30} />}<span>#{batch.id.slice(0, 8)}</span></div>
+                  <div className="batch-thumbnail">
+                    {batch.thumbnail ? <img src={batch.thumbnail} alt="" loading="lazy" /> : <BookOpen size={30} />}
+                    <span>#{batch.id.slice(0, 8)}</span>
+                  </div>
                   <div className="batch-card-info">
                     <h2>{batch.name}</h2>
-                    <div className="batch-price">{batch.discountedPrice !== undefined ? <><strong>₹{batch.discountedPrice}</strong>{batch.originalPrice !== undefined && batch.originalPrice > batch.discountedPrice && <del>₹{batch.originalPrice}</del>}</> : batch.originalPrice !== undefined ? <strong>₹{batch.originalPrice}</strong> : <strong>Free</strong>}</div>
+                    <div className="batch-price">
+                      {batch.discountedPrice !== undefined ? (
+                        <>
+                          <strong>₹{batch.discountedPrice.toLocaleString('en-IN')}</strong>
+                          {batch.originalPrice !== undefined && batch.originalPrice > batch.discountedPrice && <del>₹{batch.originalPrice.toLocaleString('en-IN')}</del>}
+                        </>
+                      ) : batch.originalPrice !== undefined ? (
+                        <strong>₹{batch.originalPrice.toLocaleString('en-IN')}</strong>
+                      ) : <strong>Free</strong>}
+                    </div>
                     <span className="batch-access">Access Batch <ChevronRight size={16} /></span>
                   </div>
                 </Link>
-                <button className={favorites.includes(`${appSlug}:${batch.id}`) ? 'batch-favorite saved' : 'batch-favorite'} aria-label={favorites.includes(`${appSlug}:${batch.id}`) ? 'Remove from favorites' : 'Add to favorites'} aria-pressed={favorites.includes(`${appSlug}:${batch.id}`)} onClick={() => toggleFavorite(batch.id)}><Heart size={15} fill={favorites.includes(`${appSlug}:${batch.id}`) ? 'currentColor' : 'none'} /></button>
+                <button
+                  className={isFavorite ? 'batch-favorite saved' : 'batch-favorite'}
+                  aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                  aria-pressed={isFavorite}
+                  onClick={() => toggleFavorite(batch.id)}
+                >
+                  <Heart size={15} fill={isFavorite ? 'currentColor' : 'none'} />
+                </button>
               </article>
-            ))}
-          </div>
-        ) : (
-          <div className="app-empty-state"><div className="empty-book"><BookOpen size={25} /></div><h2>{query ? 'No matching batches' : showFavorites ? 'No favorite batches yet' : 'Batches will appear here'}</h2><p>{query ? 'Try a different search term.' : `No published batches have been added to ${app.name} yet.`}</p>{(query || showFavorites || category !== 'All') && <button className="back-home-cta" onClick={() => { setQuery(''); setCategory('All'); setShowFavorites(false); }}>Clear filters</button>}</div>
-        )}
-      </section>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="app-empty-state">
+          <div className="empty-book"><BookOpen size={25} /></div>
+          <h2>{query ? 'No matching batches' : category === FAVORITES_FILTER ? 'No favorite batches yet' : 'Batches will appear here'}</h2>
+          <p>{query ? 'Try a different search term.' : category === FAVORITES_FILTER ? 'Tap the heart on a batch to add it to Favorites.' : `Published batches added to ${app.name} will appear here.`}</p>
+          {(query || category !== 'All') && <button className="back-home-cta" onClick={clearFilters}>Clear filters</button>}
+        </div>
+      )}
+    </section>
   );
 
   if (embedded) return directorySection;
@@ -85,7 +155,10 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   return (
     <main className="site-shell app-site">
       <header className="topbar app-topbar">
-        <Link className="brand" href="/"><span className="brand-symbol"><BookOpen size={20} /></span><span className="brand-name">BEAT <b>VERSE</b><small>YOUR LEARNING UNIVERSE</small></span></Link>
+        <Link className="brand" href="/">
+          <span className="brand-symbol"><BookOpen size={20} /></span>
+          <span className="brand-name">BEAT <b>VERSE</b><small>YOUR LEARNING UNIVERSE</small></span>
+        </Link>
         <Link className="back-link" href={`/apps/${app.slug}`}><ArrowLeft size={16} /> {app.name}</Link>
       </header>
       {directorySection}
