@@ -639,3 +639,21 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
  .studybee-home .studybee-logo-card-title h3{font-size:16px;line-height:1.25}
  .studybee-home .owner-panel-entry{margin-top:20px}
 }
+
+
+/* Study Bee-style Telegram community card */
+.studybee-home .studybee-telegram-card{display:flex;align-items:center;gap:15px;margin:18px 0 25px;min-height:94px;padding:16px 20px;border:1px solid rgba(217,183,107,.2);border-radius:22px;background:linear-gradient(110deg,#211d16,#171614);color:#f4eee3;text-decoration:none;box-shadow:0 9px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .2s ease,transform .2s ease}
+.studybee-home .studybee-telegram-card:hover{border-color:rgba(217,183,107,.42);transform:translateY(-1px)}
+.studybee-home .studybee-telegram-icon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#08090d;color:#aaaebc;display:grid;place-items:center}
+.studybee-home .studybee-telegram-copy{display:grid;gap:7px;flex:1;min-width:0}
+.studybee-home .studybee-telegram-copy strong{font-size:18px;font-weight:700;letter-spacing:.1px;color:#f5f1eb}
+.studybee-home .studybee-telegram-copy small{display:flex;align-items:center;gap:9px;color:#aaa49a;font-size:11px;letter-spacing:2.3px}
+.studybee-home .studybee-telegram-copy small i{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#20c878;box-shadow:0 0 12px rgba(32,200,120,.55)}
+.studybee-home .studybee-telegram-arrow{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:50%;background:#292a30;color:#b7b5b0}
+@media(max-width:600px){
+ .studybee-home .studybee-telegram-card{min-height:84px;margin:17px 0 22px;padding:14px 15px;gap:13px;border-radius:19px}
+ .studybee-home .studybee-telegram-icon{width:52px;height:52px;flex-basis:52px}
+ .studybee-home .studybee-telegram-copy strong{font-size:16px}
+ .studybee-home .studybee-telegram-copy small{font-size:10px;letter-spacing:1.8px}
+ .studybee-home .studybee-telegram-arrow{width:42px;height:42px;flex-basis:42px}
+}
