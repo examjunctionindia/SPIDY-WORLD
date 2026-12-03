@@ -3,9 +3,11 @@
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
+import OwnerContentEditor from './ContentEditor';
 
 type AppItem = { id:string; slug:string; name:string; tag:string; description:string; intro:string; mark:string; tone:string; active:number };
-type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string };
+type BatchContent = {teachers:Array<{id:string;name:string;subjects:Array<{id:string;title:string;chapters:Array<{id:string;title:string;lessons:Array<{id:string;title:string;videoUrl:string;notes:unknown[]}>}>;sheets:Array<{id:string;title:string;url:string}>}>}>;
+type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:BatchContent };
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
 async function api<T>(path:string, init:RequestInit = {}):Promise<T> {
@@ -20,6 +22,7 @@ export default function OwnerPanelPage(){
   const [apps,setApps]=useState<AppItem[]>([]);
   const [batches,setBatches]=useState<BatchItem[]>([]);
   const [selectedApp,setSelectedApp]=useState('');
+  const [selectedBatch,setSelectedBatch]=useState('');
   const [loading,setLoading]=useState(true);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
@@ -35,7 +38,7 @@ export default function OwnerPanelPage(){
   }
   async function loadBatches(appId:string){
     if(!appId){setBatches([]);return;}
-    try{const result=await api<{batches:BatchItem[]}>(`/api/owner/apps/${appId}/batches`);setBatches(result.batches);}
+    try{const result=await api<{batches:BatchItem[]}>(`/api/owner/apps/${appId}/batches`);setBatches(result.batches);setSelectedBatch(current=>result.batches.some(batch=>batch.id===current)?current:result.batches[0]?.id||'');}
     catch(e){setErrorText(e instanceof Error?e.message:'Could not load batches.');}
   }
   useEffect(()=>{void loadApps();},[]);
@@ -79,5 +82,6 @@ export default function OwnerPanelPage(){
         <div className="owner-batch-list"><h3>Existing batches</h3>{batches.length?batches.map(batch=><div className="owner-batch-item" key={batch.id}><div><strong>{batch.name}</strong><small>{batch.id.slice(0,8)} · {batch.category} · {batch.active?'Active':'Hidden'}</small></div><button className="owner-delete" aria-label={`Delete ${batch.name}`} disabled={busy} onClick={()=>void deleteBatch(batch.id)}><Trash2 size={15}/></button></div>):<p className="owner-muted">No batches created for this app yet.</p>}</div></>}
       </section>
     </div>
+    {selectedBatch&&batches.find(batch=>batch.id===selectedBatch)&&<OwnerContentEditor key={selectedBatch} batchId={selectedBatch} batchName={batches.find(batch=>batch.id===selectedBatch)!.name} initialContent={batches.find(batch=>batch.id===selectedBatch)!.content||{teachers:[]}} onSaved={()=>void loadBatches(selectedApp)}/>}
   </main>;
 }
