@@ -657,3 +657,24 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
  .studybee-home .studybee-telegram-copy small{font-size:10px;letter-spacing:1.8px}
  .studybee-home .studybee-telegram-arrow{width:42px;height:42px;flex-basis:42px}
 }
+
+
+/* Study Bee-style Limited Offer pill */
+.studybee-home .studybee-limited-offer{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:max-content;max-width:calc(100% - 32px);min-width:220px;
+  min-height:58px;margin:30px auto 28px;padding:13px 30px;
+  border:1.5px solid #d99b18;border-radius:999px;
+  background:linear-gradient(110deg,rgba(41,29,10,.96),rgba(27,21,12,.96));
+  color:#f5c94e;text-decoration:none;font-size:18px;font-weight:700;
+  letter-spacing:.1px;box-shadow:0 0 18px rgba(224,159,25,.18),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+.studybee-home .studybee-limited-offer:hover{
+  transform:translateY(-2px);border-color:#f2c34a;
+  box-shadow:0 0 25px rgba(224,159,25,.3),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.studybee-home .studybee-limited-offer span{font-size:21px;line-height:1}
+@media(max-width:600px){
+ .studybee-home .studybee-limited-offer{min-height:54px;margin:25px auto 23px;padding:12px 26px;font-size:17px}
+}
