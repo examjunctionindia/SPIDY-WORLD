@@ -6,7 +6,27 @@ import { getLearningBatch, learningBatches } from '@/data/batches';
 
 
 export const dynamicParams = false;
-export function generateStaticParams() { return [...learningBatches.flatMap(batch => batch.teachers.flatMap(teacher => teacher.subjects.flatMap(subject => subject.chapters.flatMap(chapter => chapter.lessons.map(lesson => ({ appSlug: batch.appSlug, batchId: batch.id, lessonId: lesson.id }))))), ...learningApps.map(app => ({ appSlug: app.slug, batchId: '__empty__', lessonId: '__empty__' }))]; }
+export function generateStaticParams() {
+  const lessonParams = learningBatches.flatMap((batch) =>
+    batch.teachers.flatMap((teacher) =>
+      teacher.subjects.flatMap((subject) =>
+        subject.chapters.flatMap((chapter) =>
+          chapter.lessons.map((lesson) => ({
+            appSlug: batch.appSlug,
+            batchId: batch.id,
+            lessonId: lesson.id,
+          })),
+        ),
+      ),
+    ),
+  );
+  const emptyParams = learningApps.map((app) => ({
+    appSlug: app.slug,
+    batchId: '__empty__',
+    lessonId: '__empty__',
+  }));
+  return [...lessonParams, ...emptyParams];
+}
 
 function youtubeEmbed(url: string) {
   try {
