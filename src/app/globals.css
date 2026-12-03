@@ -420,3 +420,43 @@ html[data-theme="system"]{color-scheme:light dark}
   box-shadow:inset 1px 1px 0 rgba(255,239,190,.2),3px 4px 0 -1px #8b692f,7px 9px 15px rgba(0,0,0,.45),0 0 20px rgba(217,183,107,.12);
 }
 @media(prefers-reduced-motion:reduce){.studybee-app-card .app-mark{transition:none}}
+
+
+/* Study Bee-style native app logo artwork — no external image URLs required */
+.studybee-logo-frame{
+  width:116px;height:116px;flex:0 0 116px;display:grid;place-items:center;
+  padding:8px;border:1px solid rgba(160,151,176,.34);border-radius:29px;
+  background:linear-gradient(145deg,#17171b,#080809);
+  box-shadow:0 0 0 5px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045),0 9px 22px rgba(0,0,0,.35);
+}
+.studybee-built-in-logo{
+  position:relative;width:94px;height:94px;display:grid;place-items:center;overflow:hidden;
+  border-radius:23px;border:1px solid rgba(255,221,146,.55);
+  color:#4a3216;background:radial-gradient(circle at 30% 20%,#ffe9a9,#d9a647 55%,#8a5b1d 100%);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.42),inset 0 -5px 9px rgba(83,46,8,.32),0 0 13px rgba(226,173,71,.2);
+}
+.built-in-logo-glow{position:absolute;inset:9px;border:1px solid rgba(255,247,213,.35);border-radius:16px}
+.built-in-logo-icon{position:relative;z-index:1;color:#3d2a18;filter:drop-shadow(0 2px 1px rgba(255,255,255,.28))}
+.built-in-logo-mark{position:absolute;bottom:5px;right:7px;z-index:2;font-size:10px;font-weight:900;letter-spacing:-.4px;color:#3a2410;text-shadow:0 1px rgba(255,255,255,.35)}
+.built-in-logo-spark{position:absolute;top:5px;right:7px;z-index:2;color:#fff0bf;font-size:18px;text-shadow:0 0 5px #fff}
+.studybee-built-in-logo.logo-selectionway{background:radial-gradient(circle at 30% 20%,#c9f4ff,#159bc5 52%,#064765)}
+.studybee-built-in-logo.logo-selectionway .built-in-logo-icon{color:#062c40}
+.studybee-built-in-logo.logo-physics-wallah{background:radial-gradient(circle at 30% 20%,#f9f7f3,#c8c5c1 55%,#5a5550)}
+.studybee-built-in-logo.logo-physics-wallah .built-in-logo-icon{color:#141414}
+.studybee-built-in-logo.logo-master-sahab{background:linear-gradient(145deg,#fdfdfd,#d8dce4)}
+.studybee-built-in-logo.logo-master-sahab .built-in-logo-icon{color:#273f69}
+.studybee-built-in-logo.logo-bee-books{background:radial-gradient(circle at 30% 20%,#ffeeb9,#c28b37 58%,#63411b)}
+.studybee-built-in-logo.logo-next-topper{background:radial-gradient(circle at 30% 20%,#fff4d0,#e9a54a 55%,#8b4d1b)}
+.studybee-built-in-logo.logo-mission-jeet{background:radial-gradient(circle at 30% 20%,#fff1bf,#d99a35 58%,#6c3d16)}
+.studybee-built-in-logo.logo-unc,.studybee-built-in-logo.logo-futurekul{background:radial-gradient(circle at 30% 20%,#ffe7a0,#d6a342 58%,#6d471b)}
+.studybee-logo-card{min-height:255px!important;align-items:center!important;justify-content:center!important;gap:23px!important;padding:25px 14px!important}
+.studybee-logo-card-title{position:relative;z-index:1;text-align:center;width:100%;min-height:38px;display:flex;align-items:center;justify-content:center}
+.studybee-logo-card .app-info h3,.studybee-logo-card-title h3{margin:0;color:#f3eee4;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;line-height:1.35;text-align:center}
+.studybee-logo-card .studybee-logo-frame{margin-top:1px}
+@media(max-width:600px){
+ .studybee-logo-card{min-height:238px!important;padding:22px 10px!important;gap:20px!important}
+ .studybee-logo-frame{width:106px;height:106px;flex-basis:106px;border-radius:27px}
+ .studybee-built-in-logo{width:86px;height:86px;border-radius:20px}
+ .built-in-logo-icon{width:39px;height:39px}
+ .studybee-logo-card-title h3{font-size:17px}
+}
