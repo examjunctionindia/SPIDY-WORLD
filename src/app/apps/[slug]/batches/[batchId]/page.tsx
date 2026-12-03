@@ -6,15 +6,18 @@ import { learningBatches, getLearningBatch } from '@/data/batches';
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return learningBatches.filter(batch => batch.active).map(batch => ({ slug: batch.appSlug, batchId: batch.id }));
+export function generateStaticParams({ params }: { params: { slug: string } }) {
+  const appBatches = learningBatches.filter(batch => batch.appSlug === params.slug && batch.active).map(batch => ({ batchId: batch.id }));
+  // A placeholder route keeps static export valid before real batches are added.
+  return [...appBatches, { batchId: '__empty__' }];
 }
 
 export default async function BatchDetailsPage({ params }: { params: Promise<{ slug: string; batchId: string }> }) {
   const { slug, batchId } = await params;
   const app = getLearningApp(slug);
   const batch = getLearningBatch(slug, batchId);
-  if (!app || !batch) notFound();
+  if (!app) notFound();
+  if (!batch) return <main className="site-shell app-site"><header className="topbar app-topbar"><Link className="back-link" href={`/apps/${slug}`}><ArrowLeft size={16}/> Back to batches</Link></header><section className="app-empty-state"><div className="empty-book"><BookOpen size={24}/></div><h1>Batch content coming soon.</h1><p>Published batch details and learning materials will appear here.</p><Link className="back-home-cta" href={`/apps/${slug}`}>Return to app home</Link></section></main>;
 
   return <main className="site-shell app-site">
     <header className="topbar app-topbar">
