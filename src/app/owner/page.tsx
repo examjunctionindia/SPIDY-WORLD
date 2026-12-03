@@ -27,6 +27,14 @@ async function api<T>(path:string, init:RequestInit = {}):Promise<T> {
   if(method==='GET'&&path==='/api/owner/apps') return {apps:data.apps} as T;
   const appBatchMatch=path.match(/^\/api\/owner\/apps\/([^/]+)\/batches$/);
   if(method==='GET'&&appBatchMatch) return {batches:data.batches.filter(batch=>batch.appId===appBatchMatch[1])} as T;
+  const appIdMatch=path.match(/^\/api\/owner\/apps\/([^/]+)$/);
+  if(appIdMatch&&method==='PATCH'){
+    const app=data.apps.find(item=>item.id===appIdMatch[1]);if(!app)throw new Error('App not found.');
+    Object.assign(app,body);demoWrite(data);return {ok:true} as T;
+  }
+  if(appIdMatch&&method==='DELETE'){
+    data.apps=data.apps.filter(item=>item.id!==appIdMatch[1]);data.batches=data.batches.filter(item=>item.appId!==appIdMatch[1]);demoWrite(data);return {ok:true} as T;
+  }
   if(method==='POST'&&path==='/api/owner/apps'){
     const app:AppItem={id:crypto.randomUUID(),slug:body.slug,name:body.name,tag:body.tag||'',description:body.description||'',intro:'',mark:body.mark||'',tone:body.tone||'gold',active:1};
     if(data.apps.some(item=>item.slug===app.slug)) throw new Error('This app slug already exists.');
@@ -101,7 +109,7 @@ export default function OwnerPanelPage(){
     <div className="owner-toolbar"><strong>{apps.length} learning apps</strong><button className="owner-secondary" onClick={()=>{void loadApps();if(selectedApp)void loadBatches(selectedApp);}} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
     <div className="owner-layout">
       <section className="owner-panel"><div className="owner-panel-title"><h2>App directory</h2><span>{apps.length}</span></div>
-        {loading?<p className="owner-muted">Loading protected data…</p>:apps.length?apps.map(app=><button key={app.id} className={selectedApp===app.id?'owner-app-choice selected':'owner-app-choice'} onClick={()=>setSelectedApp(app.id)}><span className="owner-app-mark">{app.mark||app.name.slice(0,2)}</span><span><strong>{app.name}</strong><small>/{app.slug}</small></span><span className={app.active?'owner-status active':'owner-status'}>{app.active?'Active':'Hidden'}</span></button>):<p className="owner-muted">No apps in the database yet.</p>}
+        {loading?<p className="owner-muted">Loading protected data…</p>:apps.length?apps.map(app=><div key={app.id} className={selectedApp===app.id?'owner-app-choice selected':'owner-app-choice'}><button className="owner-app-main" onClick={()=>setSelectedApp(app.id)}><span className="owner-app-mark">{app.mark||app.name.slice(0,2)}</span><span><strong>{app.name}</strong><small>/{app.slug}</small></span><span className={app.active?'owner-status active':'owner-status'}>{app.active?'Active':'Hidden'}</span></button><button className="owner-status-toggle" disabled={busy} onClick={async()=>{setBusy(true);try{await api('/api/owner/apps/'+app.id,{method:'PATCH',body:JSON.stringify({active:app.active?0:1})});setMessage(app.active?'App hidden.':'App published.');await loadApps();}catch(e){setErrorText(e instanceof Error?e.message:'App status update failed.');}finally{setBusy(false);}}}>{app.active?'Hide':'Publish'}</button></div>):<p className="owner-muted">No apps in the database yet.</p>}
         <form className="owner-form" onSubmit={createApp}><h3><Plus size={16}/> Add app</h3><label>App name<input required maxLength={120} value={appForm.name} onChange={e=>setAppForm({...appForm,name:e.target.value,slug:e.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')})}/></label><label>Slug<input required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={80} value={appForm.slug} onChange={e=>setAppForm({...appForm,slug:e.target.value})}/></label><label>Category / tag<input maxLength={120} value={appForm.tag} onChange={e=>setAppForm({...appForm,tag:e.target.value})}/></label><label>Description<textarea maxLength={1000} value={appForm.description} onChange={e=>setAppForm({...appForm,description:e.target.value})}/></label><button className="owner-primary" disabled={busy}>Create app</button></form>
       </section>
       <section className="owner-panel owner-batch-panel"><div className="owner-panel-title"><h2>Batch management</h2><span>{batches.length}</span></div>
