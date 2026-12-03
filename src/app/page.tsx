@@ -6,10 +6,11 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight, Heart } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
+const NOTIFICATION_LIKES_KEY = 'beat-verse-notification-liked-v1';
 type MainNotification = { id:string; title:string; body:string; active:boolean; created_at?:string; published_at?:string; likes?:number; likes_count?:number };
 type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; limitedOfferUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: MainNotification[] };
 type MotionMode = 'smooth' | 'balanced' | 'lite';
@@ -39,6 +40,7 @@ export default function HomePage() {
   const [showLimitedOffer, setShowLimitedOffer] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
+  const [likedNotificationIds, setLikedNotificationIds] = useState<string[]>([]);
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
   const visibleApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
@@ -53,6 +55,22 @@ export default function HomePage() {
     if (Number.isNaN(date.getTime())) return 'Date unavailable';
     return new Intl.DateTimeFormat('en-IN', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit', hour12:true }).format(date);
   };
+
+  useEffect(() => {
+    try {
+      const savedLikes = window.localStorage.getItem(NOTIFICATION_LIKES_KEY);
+      if (savedLikes) setLikedNotificationIds(JSON.parse(savedLikes) as string[]);
+    } catch { /* likes remain available for this visit */ }
+  }, []);
+
+  function likeNotification(id: string) {
+    setLikedNotificationIds(current => {
+      if (current.includes(id)) return current;
+      const next = [...current, id];
+      try { window.localStorage.setItem(NOTIFICATION_LIKES_KEY, JSON.stringify(next)); } catch { /* keep one-time state for this visit */ }
+      return next;
+    });
+  }
 
   useEffect(() => {
     dbRequest<{telegram_url:string;notifications:{id:string;title:string;body:string;active:boolean}[];app_visibility:Record<string,boolean>}[]>('beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true')
@@ -108,7 +126,7 @@ export default function HomePage() {
             {displayNotifications.map((item, index) => <article className="studybee-notification-card" key={item.id}>
               <div className="studybee-notification-meta"><span className="studybee-notification-avatar" aria-hidden="true"><LibraryBig size={17} strokeWidth={2} /></span><span><strong>BEAT VERSE ADMIN</strong><small>{formatNotificationDate(item)}</small></span></div>
               {item.id !== 'study-check-in' && <h3>{item.title}</h3>}<p>{item.id === 'study-check-in' ? <><strong className="study-check-in-emphasis">Kaisa hai mere bachcha</strong><br />Padhai achhi chal rahi hai na, baby 💋🤭</> : item.body}</p>
-              <div className="studybee-notification-likes" aria-label={`${(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')} likes`}><span aria-hidden="true">♡</span><strong>{(item.likes_count ?? item.likes ?? 0).toLocaleString('en-IN')}</strong><span>Likes</span></div>
+              <div className="studybee-notification-likes"><button type="button" className={`studybee-like-button${likedNotificationIds.includes(item.id) ? ' is-liked' : ''}`} onClick={() => likeNotification(item.id)} disabled={likedNotificationIds.includes(item.id)} aria-label={likedNotificationIds.includes(item.id) ? 'Liked' : 'Like notification'} aria-pressed={likedNotificationIds.includes(item.id)}><Heart size={27} strokeWidth={2.1} fill={likedNotificationIds.includes(item.id) ? 'currentColor' : 'none'} /></button><strong>{((item.likes_count ?? item.likes ?? 0) + (likedNotificationIds.includes(item.id) ? 1 : 0)).toLocaleString('en-IN')}</strong><span>Likes</span></div>
             </article>)}
           </div>
         </section>}
