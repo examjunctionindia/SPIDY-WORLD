@@ -11,6 +11,7 @@
 - [x] Add lint/build verification workflow
 - [x] Create responsive dark/gold design foundation
 - [x] Build public home and app directory cards
+- [x] Add Owner Panel bottom-sheet launcher directly below app cards
 - [x] Add individual app routes
 - [x] Motion selector exists on public Home (local preference)
 - [x] Owner website settings preview page added (Main Website and per-App Website settings; browser-local only)
@@ -62,10 +63,12 @@
 - `feature/finalized-app-home`
 - Changes are isolated from `main`.
 - Owner website settings page and Owner Panel link added to this branch.
+- Main Website now has a bottom-sheet Owner Panel launcher beneath the app-card grid, with Website Management and App & Content Management routes.
 - Content editor expanded for CRUD actions, link detection/manual type, visibility and order fields.
 - PR #1 body updated with current scope and limitations.
 - Settings currently use browser localStorage only; not secure, shared, or production-live.
 - Build/lint and browser/UI verification have not been run in this session.
+- CI workflow runs have not yet appeared for the latest commits; verify before merge.
 - Review via draft pull request before merge; do not deploy until verification.
 
 ## Pending / future scope
