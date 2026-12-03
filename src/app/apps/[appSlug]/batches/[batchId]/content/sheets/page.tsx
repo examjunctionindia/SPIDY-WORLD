@@ -4,7 +4,11 @@ import { ArrowLeft, BookOpen, FileText, ExternalLink } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
 import { getLearningBatch, learningBatches } from '@/data/batches';
 
-export function generateStaticParams() { return learningBatches.map((batch) => ({ appSlug: batch.appSlug, batchId: batch.id })); }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+  return learningBatches.map((batch) => ({ appSlug: batch.appSlug, batchId: batch.id }));
+}
 
 export default async function BatchSheetsPage({ params }: { params: Promise<{ appSlug: string; batchId: string }> }) {
   const { appSlug, batchId } = await params;
