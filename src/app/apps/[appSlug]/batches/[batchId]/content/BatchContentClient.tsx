@@ -25,7 +25,7 @@ export default function BatchContentClient({ appSlug, batch }: Props) {
   return (
     <div className="batch-content-flow">
       <div className="content-flow-label"><BookOpen size={15} /> Teachers</div>
-      {batch.teachers.length ? batch.teachers.map((teacher) => {
+      {batch.teachers.filter(teacher => teacher.active !== false).length ? batch.teachers.filter(teacher => teacher.active !== false).slice().sort((a,b)=>(a.order??0)-(b.order??0)).map((teacher) => {
         const isTeacherOpen = teacherOpen === teacher.id;
         return (
           <section className="flow-card" key={teacher.id}>
@@ -37,10 +37,10 @@ export default function BatchContentClient({ appSlug, batch }: Props) {
             {isTeacherOpen && (
               <div className="flow-children">
                 <div className="content-flow-label">Subjects</div>
-                {teacher.subjects.map((subject) => {
+                {teacher.subjects.filter(subject => subject.active !== false).slice().sort((a,b)=>(a.order??0)-(b.order??0)).map((subject) => {
                   const subjectKey = `${teacher.id}:${subject.id}`;
                   const isSubjectOpen = subjectOpen === subjectKey;
-                  const noteResources = subject.chapters.flatMap((chapter) => chapter.lessons.flatMap((lesson) => lesson.notes || []));
+                  const noteResources = [...(subject.notes || []), ...subject.chapters.filter(chapter => chapter.active !== false).flatMap((chapter) => chapter.lessons.filter(lesson => lesson.active !== false).flatMap((lesson) => lesson.notes || []))].filter(note => note.active !== false).sort((a,b)=>(a.order??0)-(b.order??0));
                   return (
                     <section className="flow-subject" key={subject.id}>
                       <button className="flow-row subject-flow-row" type="button" aria-expanded={isSubjectOpen} onClick={() => { setSubjectOpen(isSubjectOpen ? null : subjectKey); setSelectedClass(null); }}>
@@ -55,10 +55,10 @@ export default function BatchContentClient({ appSlug, batch }: Props) {
                             ))}
                           </div>
                           {resourceTab === 'Classes' ? (
-                            subject.chapters.length ? subject.chapters.map((chapter) => (
+                            subject.chapters.filter(chapter => chapter.active !== false).length ? subject.chapters.filter(chapter => chapter.active !== false).slice().sort((a,b)=>(a.order??0)-(b.order??0)).map((chapter) => (
                               <details className="chapter-item" key={chapter.id}>
                                 <summary>{chapter.title}<span>{chapter.lessons.length} classes</span></summary>
-                                {chapter.lessons.map((lesson) => {
+                                {chapter.lessons.filter(lesson => lesson.active !== false).slice().sort((a,b)=>(a.order??0)-(b.order??0)).map((lesson) => {
                                   const isSelected = selectedClass === lesson.id;
                                   return (
                                     <div className="class-list-item" key={lesson.id}>
@@ -76,7 +76,7 @@ export default function BatchContentClient({ appSlug, batch }: Props) {
                               </details>
                             )) : <div className="content-empty">Classes will appear here when added.</div>
                           ) : resourceTab === 'Sheets' ? (
-                            subject.sheets.length ? subject.sheets.map((sheet) => <div className="resource-row" key={sheet.id}><span>{sheet.title}</span><ResourceActions resource={sheet} /></div>) : <div className="content-empty">Sheets will appear here when added.</div>
+                            subject.sheets.filter(sheet => sheet.active !== false).length ? subject.sheets.filter(sheet => sheet.active !== false).slice().sort((a,b)=>(a.order??0)-(b.order??0)).map((sheet) => <div className="resource-row" key={sheet.id}><span>{sheet.title}</span><ResourceActions resource={sheet} /></div>) : <div className="content-empty">Sheets will appear here when added.</div>
                           ) : (
                             noteResources.length ? noteResources.map((note) => <div className="resource-row" key={note.id}><span>{note.title}</span><ResourceActions resource={note} /></div>) : <div className="content-empty">Notes will appear here when added.</div>
                           )}
