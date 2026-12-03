@@ -356,3 +356,20 @@ html[data-theme="system"]{color-scheme:light dark}
 .notification-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);border-radius:999px;background:#e53935;color:#fff;font-size:10px;line-height:1;font-weight:800;letter-spacing:-.2px;box-shadow:0 2px 8px rgba(229,57,53,.35)}
 @keyframes notification-bell-sway{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(12deg)}80%{transform:rotate(-10deg)}84%{transform:rotate(7deg)}88%{transform:rotate(-4deg)}92%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.notification-bell-icon{animation:none}}
+
+/* Study Bee-inspired learning app cards */
+.studybee-apps .app-grid{gap:15px}
+.studybee-app-card{min-height:150px;position:relative;display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:17px 18px;border:1px solid rgba(217,183,107,.13);border-radius:15px;background:radial-gradient(ellipse at 100% 0%,rgba(217,183,107,.09),transparent 45%),linear-gradient(145deg,#191815,#11110f 75%);overflow:hidden;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease}
+.studybee-app-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.025),transparent 45%);opacity:.8}
+.studybee-app-card:hover{transform:translateY(-4px);border-color:rgba(217,183,107,.42);box-shadow:0 12px 28px rgba(0,0,0,.24),0 0 22px rgba(217,183,107,.045);background:radial-gradient(ellipse at 100% 0%,rgba(217,183,107,.14),transparent 48%),linear-gradient(145deg,#201d17,#12110f 75%)}
+.studybee-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.studybee-app-card .app-mark{flex:0 0 45px;width:45px;height:45px;border:1px solid rgba(255,255,255,.055);border-radius:13px;font-size:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.studybee-card-arrow{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(217,183,107,.16);border-radius:50%;color:#a69a7d;background:rgba(255,255,255,.018);transition:transform .22s ease,color .22s ease,border-color .22s ease}
+.studybee-app-card:hover .studybee-card-arrow{transform:translate(2px,-2px);color:var(--gold-bright);border-color:rgba(217,183,107,.45)}
+.studybee-card-info{position:relative;z-index:1;padding:0!important;min-width:0}
+.studybee-card-tag{display:block;margin-bottom:5px;color:#a69a7d;font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.studybee-app-card .app-info h3{margin:0 0 6px;font-size:15px;font-weight:700;letter-spacing:.1px;color:#f3eee4}
+.studybee-app-card .app-info p{margin:0;color:#89857c;font-size:10px;line-height:1.55;max-width:260px}
+.studybee-app-card .app-card-link:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-4px;border-radius:15px}
+@media(max-width:600px){.studybee-apps .app-grid{gap:10px}.studybee-app-card{min-height:139px;padding:13px;border-radius:13px;gap:11px}.studybee-app-card .app-mark{flex-basis:39px;width:39px;height:39px;border-radius:11px}.studybee-card-arrow{width:28px;height:28px}.studybee-card-tag{font-size:8px;letter-spacing:.75px}.studybee-app-card .app-info h3{font-size:13px}.studybee-app-card .app-info p{font-size:9px;line-height:1.45}}
+@media(prefers-reduced-motion:reduce){.studybee-app-card,.studybee-card-arrow{transition:none}}
