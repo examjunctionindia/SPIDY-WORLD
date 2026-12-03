@@ -13,7 +13,7 @@ export default function HomePage() {
   const [search, setSearch] = useState('');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [showFavorites, setShowFavorites] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);\n  const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
   const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
 
   useEffect(() => {
@@ -101,7 +101,8 @@ export default function HomePage() {
         </div>
         {filteredApps.length === 0 && <div className="empty-results"><strong>No apps found</strong><p>Try another search or view all apps.</p><button onClick={() => { setSearch(''); setShowFavorites(false); }}>Clear filters</button></div>}
       </section>
-      {telegramUrl && <a className="telegram-join-banner" href={telegramUrl} target="_blank" rel="noreferrer"><span className="telegram-join-icon">✈</span><span><strong>Join our Telegram community</strong><small>Get updates and learning announcements.</small></span><ArrowUpRight size={18} /></a>}\n      <section className="join-banner" id="about"><div className="join-icon"><GraduationCap size={25} /></div><div><h3>Your learning journey, all in one place.</h3><p>Choose an app and start exploring.</p></div><span className="banner-spark">✦</span></section>
+      {telegramUrl && <a className="telegram-join-banner" href={telegramUrl} target="_blank" rel="noreferrer"><span className="telegram-join-icon">✈</span><span><strong>Join our Telegram community</strong><small>Get updates and learning announcements.</small></span><ArrowUpRight size={18} /></a>}
+      <section className="join-banner" id="about"><div className="join-icon"><GraduationCap size={25} /></div><div><h3>Your learning journey, all in one place.</h3><p>Choose an app and start exploring.</p></div><span className="banner-spark">✦</span></section>
     </main>
   );
 }
