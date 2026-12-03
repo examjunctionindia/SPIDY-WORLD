@@ -122,6 +122,7 @@ export default function OwnerPanelPage(){
 
   return <main className="site-shell owner-site">
     <header className="topbar app-topbar"><Link className="brand" href="/"><span className="brand-symbol"><BookOpen size={20}/></span><span className="brand-name">BEAT <b>VERSE</b><small>OWNER MANAGEMENT</small></span></Link><Link className="back-link" href="/"><ArrowLeft size={16}/> Public site</Link></header>
+    <div className="owner-toolbar"><Link className="owner-secondary" href="/owner/website">Main Website & App Website Settings →</Link></div>
     <section className="owner-heading"><span className="section-kicker"><ShieldCheck size={14}/> OWNER ONLY</span><h1>Control <span>center.</span></h1><p>Manage learning apps and batches. Database is not connected yet; this preview saves data only in this browser.</p></section><div className="owner-alert demo-notice">Preview mode · Local browser storage · Not secure for real/private content. Do not add credentials or private materials.</div>
     {errorText&&<div className="owner-alert error" role="alert">{errorText}</div>}
     {message&&<div className="owner-alert success" role="status">{message}</div>}
