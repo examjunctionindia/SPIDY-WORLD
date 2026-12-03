@@ -678,3 +678,79 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
 @media(max-width:600px){
  .studybee-home .studybee-limited-offer{min-height:54px;margin:25px auto 23px;padding:12px 26px;font-size:17px}
 }
+
+
+/* Responsive directory polish — mobile + desktop */
+.studybee-home .studybee-apps .app-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  gap:14px;
+  align-items:stretch;
+}
+.studybee-home .studybee-logo-card{
+  box-sizing:border-box;
+  height:100%;
+  min-height:190px!important;
+  padding:19px 10px!important;
+  gap:15px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:16px!important;
+  background:#16161a!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 8px 22px rgba(0,0,0,.18);
+}
+.studybee-home .studybee-logo-card-title{
+  width:100%;
+  min-height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.studybee-home .studybee-logo-card-title h3{
+  width:100%;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.studybee-home .studybee-logo-frame{flex-shrink:0}
+.studybee-home .studybee-limited-offer{
+  position:fixed!important;
+  right:max(16px,env(safe-area-inset-right));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:75;
+  margin:0!important;
+  min-height:50px!important;
+  min-width:0!important;
+  max-width:calc(100vw - 32px)!important;
+  padding:11px 20px!important;
+  font-size:15px!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.48),0 0 18px rgba(224,159,25,.2)!important;
+}
+.studybee-home .notification-bell-button{z-index:76}
+@media(min-width:601px){
+  .studybee-home .studybee-apps .app-grid{gap:14px}
+}
+@media(max-width:600px){
+  .studybee-home .studybee-apps .app-grid{gap:14px}
+  .studybee-home .studybee-logo-card{
+    min-height:156px!important;
+    padding:15px 8px!important;
+    gap:12px!important;
+    border-radius:16px!important;
+  }
+  .studybee-home .studybee-logo-card-title{min-height:29px}
+  .studybee-home .studybee-logo-card-title h3{font-size:16px;line-height:1.25}
+  .studybee-home .studybee-limited-offer{
+    right:max(12px,env(safe-area-inset-right));
+    bottom:max(14px,env(safe-area-inset-bottom));
+    min-height:46px!important;
+    padding:10px 16px!important;
+    font-size:14px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .studybee-home .studybee-logo-card,
+  .studybee-home .studybee-limited-offer{transition:none!important}
+}
