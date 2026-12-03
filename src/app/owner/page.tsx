@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2, Save } from 'lucide-react';
 import OwnerContentEditor from './ContentEditor';
 
 type AppItem = { id:string; slug:string; name:string; tag:string; description:string; intro:string; mark:string; tone:string; active:number };
@@ -64,6 +64,7 @@ export default function OwnerPanelPage(){
   const [errorText,setErrorText]=useState('');
   const [appForm,setAppForm]=useState({name:'',slug:'',tag:'',description:''});
   const [batchForm,setBatchForm]=useState({name:'',category:'General',description:'',thumbnail:'',originalPrice:'',discountedPrice:''});
+  const [overviewForm,setOverviewForm]=useState({name:'',category:'',description:'',thumbnail:'',originalPrice:'',discountedPrice:''});
 
   async function loadApps(){
     setLoading(true);setErrorText('');
@@ -78,6 +79,7 @@ export default function OwnerPanelPage(){
   }
   useEffect(()=>{void loadApps();},[]);
   useEffect(()=>{void loadBatches(selectedApp);},[selectedApp]);
+  useEffect(()=>{const batch=batches.find(item=>item.id===selectedBatch);if(batch)setOverviewForm({name:batch.name,category:batch.category||'',description:batch.description||'',thumbnail:batch.thumbnail||'',originalPrice:batch.originalPrice==null?'':String(batch.originalPrice),discountedPrice:batch.discountedPrice==null?'':String(batch.discountedPrice)});},[selectedBatch,batches]);
 
   function exportPreviewData(){
     const data=demoRead();
@@ -101,6 +103,15 @@ export default function OwnerPanelPage(){
     catch(e){setErrorText(e instanceof Error?e.message:'Could not create batch.');}
     finally{setBusy(false);}
   }
+  async function saveBatchOverview(event:FormEvent){
+    event.preventDefault();if(!selectedBatch)return;setBusy(true);setErrorText('');setMessage('');
+    const originalPrice=overviewForm.originalPrice===''?null:Number(overviewForm.originalPrice);
+    const discountedPrice=overviewForm.discountedPrice===''?null:Number(overviewForm.discountedPrice);
+    if(discountedPrice!==null&&originalPrice!==null&&discountedPrice>originalPrice){setErrorText('Discounted price cannot be higher than original price.');setBusy(false);return;}
+    try{await api(`/api/owner/batches/${selectedBatch}`,{method:'PATCH',body:JSON.stringify({...overviewForm,originalPrice,discountedPrice})});setMessage('Batch overview saved.');await loadBatches(selectedApp);}
+    catch(e){setErrorText(e instanceof Error?e.message:'Could not save batch overview.');}
+    finally{setBusy(false);}
+  }
   async function deleteBatch(id:string){
     if(!window.confirm('Delete this batch and its content permanently?'))return;
     setBusy(true);setErrorText('');
@@ -122,9 +133,10 @@ export default function OwnerPanelPage(){
       </section>
       <section className="owner-panel owner-batch-panel"><div className="owner-panel-title"><h2>Batch management</h2><span>{batches.length}</span></div>
         {!selectedApp?<p className="owner-muted">Select an app first.</p>:<><p className="owner-muted">New batches are created Hidden by default.</p><form className="owner-form" onSubmit={createBatch}><label>Batch name<input required maxLength={180} value={batchForm.name} onChange={e=>setBatchForm({...batchForm,name:e.target.value})}/></label><label>Category<input maxLength={120} value={batchForm.category} onChange={e=>setBatchForm({...batchForm,category:e.target.value})}/></label><label>Thumbnail URL<input type="url" maxLength={2000} value={batchForm.thumbnail} onChange={e=>setBatchForm({...batchForm,thumbnail:e.target.value})}/></label><label>Description<textarea maxLength={5000} value={batchForm.description} onChange={e=>setBatchForm({...batchForm,description:e.target.value})}/></label><div className="owner-form-row"><label>Original price<input type="number" min="0" max="10000000" value={batchForm.originalPrice} onChange={e=>setBatchForm({...batchForm,originalPrice:e.target.value})}/></label><label>Discounted price<input type="number" min="0" max="10000000" value={batchForm.discountedPrice} onChange={e=>setBatchForm({...batchForm,discountedPrice:e.target.value})}/></label></div><button className="owner-primary" disabled={busy}>Create hidden batch</button></form>
-        <div className="owner-batch-list"><h3>Existing batches</h3>{batches.length?batches.map(batch=><div className={selectedBatch===batch.id?'owner-batch-item selected':'owner-batch-item'} key={batch.id}><button className="owner-batch-select" onClick={()=>setSelectedBatch(batch.id)}><strong>{batch.name}</strong><small>{batch.id.slice(0,8)} · {batch.category} · {batch.active?'Active':'Hidden'}</small></button><button className="owner-status-toggle" disabled={busy} onClick={async()=>{setBusy(true);try{await api(`/api/owner/batches/${batch.id}`,{method:'PATCH',body:JSON.stringify({active:!batch.active})});setMessage(batch.active?'Batch hidden.':'Batch published.');await loadBatches(selectedApp);}catch(e){setErrorText(e instanceof Error?e.message:'Status update failed.');}finally{setBusy(false);}}}>{batch.active?'Hide':'Publish'}</button><button className="owner-delete" aria-label={`Delete ${batch.name}`} disabled={busy} onClick={()=>void deleteBatch(batch.id)}><Trash2 size={15}/></button></div>):<p className="owner-muted">No batches created for this app yet.</p>}</div></>}
+        <div className="owner-batch-list"><h3>Existing batches</h3>{batches.length?batches.map(batch=><div className={selectedBatch===batch.id?'owner-batch-item selected':'owner-batch-item'} key={batch.id}><button className="owner-batch-select" onClick={()=>setSelectedBatch(batch.id)}><strong>{batch.name}</strong><small>Full ID: {batch.id}</small><small>{batch.category} · {batch.active?'Active':'Hidden'}</small></button><button className="owner-status-toggle" disabled={busy} onClick={async()=>{setBusy(true);try{await api(`/api/owner/batches/${batch.id}`,{method:'PATCH',body:JSON.stringify({active:!batch.active})});setMessage(batch.active?'Batch hidden.':'Batch published.');await loadBatches(selectedApp);}catch(e){setErrorText(e instanceof Error?e.message:'Status update failed.');}finally{setBusy(false);}}}>{batch.active?'Hide':'Publish'}</button><button className="owner-delete" aria-label={`Delete ${batch.name}`} disabled={busy} onClick={()=>void deleteBatch(batch.id)}><Trash2 size={15}/></button></div>):<p className="owner-muted">No batches created for this app yet.</p>}</div></>}
       </section>
     </div>
+    {selectedBatch&&batches.find(batch=>batch.id===selectedBatch)&&<section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Batch Overview</h2><span>Full ID: {selectedBatch}</span></div><p className="owner-muted">Student side par sirf Batch ID ke first 8 characters show honge. Yahan full unique ID admin ke liye hai.</p><form className="owner-form" onSubmit={saveBatchOverview}><label>Batch name<input required maxLength={180} value={overviewForm.name} onChange={e=>setOverviewForm({...overviewForm,name:e.target.value})}/></label><label>Category<input maxLength={120} value={overviewForm.category} onChange={e=>setOverviewForm({...overviewForm,category:e.target.value})}/></label><label>Thumbnail URL<input type="url" maxLength={2000} value={overviewForm.thumbnail} onChange={e=>setOverviewForm({...overviewForm,thumbnail:e.target.value})}/></label><label>Description<textarea maxLength={5000} value={overviewForm.description} onChange={e=>setOverviewForm({...overviewForm,description:e.target.value})}/></label><div className="owner-form-row"><label>Original price<input type="number" min="0" max="10000000" value={overviewForm.originalPrice} onChange={e=>setOverviewForm({...overviewForm,originalPrice:e.target.value})}/></label><label>Discounted price<input type="number" min="0" max="10000000" value={overviewForm.discountedPrice} onChange={e=>setOverviewForm({...overviewForm,discountedPrice:e.target.value})}/></label></div><button className="owner-primary" disabled={busy}><Save size={15}/> Save overview</button></form></section>}
     {selectedBatch&&batches.find(batch=>batch.id===selectedBatch)&&<OwnerContentEditor key={selectedBatch} batchId={selectedBatch} batchName={batches.find(batch=>batch.id===selectedBatch)!.name} initialContent={batches.find(batch=>batch.id===selectedBatch)!.content||{teachers:[]}} onSaved={()=>void loadBatches(selectedApp)}/>}
   </main>;
 }
