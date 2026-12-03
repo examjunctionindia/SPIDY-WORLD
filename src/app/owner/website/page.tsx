@@ -15,6 +15,7 @@ type AppSettings = {
   sections: { id: string; title: string; visible: boolean; order:number }[];
   navigation: { id:string; title:string; url:string; visible:boolean; order:number }[];
   footerLinks: { id:string; title:string; url:string; visible:boolean; order:number }[];
+  menuOpenMode:'drawer'|'page';
   officialLinks: { id: string; title: string; url: string }[];
 };
 const MAIN_KEY = 'beat-verse-main-website-settings-v1';
@@ -29,6 +30,7 @@ const DEFAULT_APP: AppSettings = {
   sections: [{ id: 'batches', title: 'Batches', visible: true, order:1 }],
   navigation: [{id:'home',title:'Home',url:'/',visible:true,order:1}],
   footerLinks: [{id:'privacy',title:'Privacy Policy',url:'/privacy',visible:true,order:1},{id:'terms',title:'Terms & Conditions',url:'/terms',visible:true,order:2}],
+  menuOpenMode:'drawer',
   officialLinks: []
 };
 const uid = () => crypto.randomUUID();
@@ -124,6 +126,7 @@ export default function WebsiteManagementPage() {
         <label className="owner-form">Select App<select value={selected} onChange={e => setSelected(e.target.value)}>{apps.map(app => <option key={app.id} value={app.id}>{app.name}</option>)}</select></label>
         <form className="owner-form" onSubmit={e => { e.preventDefault(); saveApp(); }}>
           <label>App name (managed in App Directory)<input value={apps.find(a => a.id === selected)?.name || ''} readOnly /></label>
+          <label>Menu behavior<select value={activeApp.menuOpenMode} onChange={e=>updateApp({menuOpenMode:e.target.value as AppSettings['menuOpenMode']})}><option value="drawer">Open side drawer</option><option value="page">Open menu page</option></select></label>
           <label>App logo URL<input type="url" value={activeApp.logoUrl} onChange={e => updateApp({ logoUrl: e.target.value })} /></label>
           <label>App banner URL<input type="url" value={activeApp.bannerUrl} onChange={e => updateApp({ bannerUrl: e.target.value })} /></label>
           <label>Tagline<input value={activeApp.tagline} onChange={e => updateApp({ tagline: e.target.value })} /></label>
