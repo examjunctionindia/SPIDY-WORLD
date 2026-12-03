@@ -128,7 +128,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
             const isFavorite = favorites.includes(favoriteKey);
             return (
               <article className="batch-card" key={batch.id}>
-                {managedBatchIds.has(batch.id) ? <button type="button" className="batch-card-main" onClick={() => { setSelectedManagedBatch(batch); setManagedTab('details'); }}> : <Link className="batch-card-main" href={`/apps/${app.slug}/batches/${batch.id}`}>
+                <a className="batch-card-main" href={managedBatchIds.has(batch.id) ? '#managed-batch' : `/apps/${app.slug}/batches/${batch.id}`} onClick={event => { if(managedBatchIds.has(batch.id)){event.preventDefault();setSelectedManagedBatch(batch);setManagedTab('details');} }}>
                   <div className="batch-thumbnail">
                     {batch.thumbnail ? <img src={batch.thumbnail} alt="" loading="lazy" /> : <BookOpen size={30} />}
                     <span>#{batch.id.slice(0, 8)}</span>
@@ -147,7 +147,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
                     </div>
                     <span className="batch-access">Access Batch <ChevronRight size={16} /></span>
                   </div>
-                </Link>}
+                </a>
                 <button
                   className={isFavorite ? 'batch-favorite saved' : 'batch-favorite'}
                   aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
