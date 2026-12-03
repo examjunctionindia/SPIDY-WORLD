@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { learningApps } from '@/data/apps';
 
 type App = { id: string; name: string; slug: string; logoUrl?: string; bannerUrl?: string; openingLink?: string; active?: number; cardOrder?: number; tag?: string; description?: string; intro?: string; mark?: string; tone?: string };
 type MainSettings = {
@@ -39,8 +40,6 @@ export default function WebsiteManagementPage() {
   const [selected, setSelected] = useState('');
   const [tab, setTab] = useState<'main' | 'app'>('main');
   const [notice, setNotice] = useState('');
-  const [editingApp, setEditingApp] = useState('new');
-  const [appForm, setAppForm] = useState({ name: '', logoUrl: '', bannerUrl: '', openingLink: '', active: true, cardOrder: 1 });
 
   useEffect(() => {
     try {
@@ -55,50 +54,6 @@ export default function WebsiteManagementPage() {
     } catch { setNotice('Could not load browser preview settings.'); }
   }, []);
 
-  function saveAppDirectory() {
-    const name = appForm.name.trim();
-    if (!name) { setNotice('App name is required.'); return; }
-    const slug = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    if (!slug) { setNotice('Please enter a valid app name.'); return; }
-    try {
-      const raw = JSON.parse(localStorage.getItem('beat-verse-owner-demo-v1') || '{"apps":[],"batches":[]}');
-      const list: App[] = Array.isArray(raw.apps) ? raw.apps : [];
-      if (editingApp === 'new') {
-        if (list.some(a => a.slug === slug)) { setNotice('An app with this name/slug already exists.'); return; }
-        const item: App = { id: crypto.randomUUID(), slug, name, logoUrl: appForm.logoUrl.trim(), bannerUrl: appForm.bannerUrl.trim(), openingLink: appForm.openingLink.trim() || '/' + slug, active: appForm.active ? 1 : 0, cardOrder: Math.max(1, Number(appForm.cardOrder) || list.length + 1), tag: '', description: '', intro: '', mark: name.slice(0,2).toUpperCase(), tone: 'gold' };
-        raw.apps = [...list, item];
-        setApps(raw.apps);
-        setEditingApp(item.id);
-        setAppForm({ name: item.name, logoUrl: item.logoUrl || '', bannerUrl: item.bannerUrl || '', openingLink: item.openingLink || '', active: !!item.active, cardOrder: item.cardOrder || 1 });
-        setNotice('App added to this browser preview.');
-      } else {
-        const existing = list.find(a => a.id === editingApp);
-        if (!existing) { setNotice('App not found.'); return; }
-        const updated = { ...existing, name, logoUrl: appForm.logoUrl.trim(), bannerUrl: appForm.bannerUrl.trim(), openingLink: appForm.openingLink.trim() || '/' + existing.slug, active: appForm.active ? 1 : 0, cardOrder: Math.max(1, Number(appForm.cardOrder) || 1) };
-        raw.apps = list.map(a => a.id === editingApp ? updated : a);
-        setApps(raw.apps);
-        setNotice('App details updated in this browser preview.');
-      }
-      localStorage.setItem('beat-verse-owner-demo-v1', JSON.stringify(raw));
-    } catch { setNotice('Could not save App Management in this browser.'); }
-  }
-  function chooseAppToEdit(id: string) {
-    setEditingApp(id);
-    const item = apps.find(a => a.id === id);
-    if (item) setAppForm({ name: item.name || '', logoUrl: item.logoUrl || '', bannerUrl: item.bannerUrl || '', openingLink: item.openingLink || '/' + item.slug, active: item.active !== 0, cardOrder: item.cardOrder || 1 });
-    else setAppForm({ name: '', logoUrl: '', bannerUrl: '', openingLink: '', active: true, cardOrder: apps.length + 1 });
-  }
-  function deleteManagedApp() {
-    const item = apps.find(a => a.id === editingApp);
-    if (!item || !window.confirm('Delete this app from the browser preview?')) return;
-    try {
-      const raw = JSON.parse(localStorage.getItem('beat-verse-owner-demo-v1') || '{"apps":[],"batches":[]}');
-      raw.apps = (Array.isArray(raw.apps) ? raw.apps : []).filter((a: App) => a.id !== editingApp);
-      raw.batches = (Array.isArray(raw.batches) ? raw.batches : []).filter((b: { appId: string }) => b.appId !== editingApp);
-      localStorage.setItem('beat-verse-owner-demo-v1', JSON.stringify(raw));
-      setApps(raw.apps); chooseAppToEdit('new'); setNotice('App deleted from this browser preview.');
-    } catch { setNotice('Could not delete app.'); }
-  }
   function saveMain() {
     localStorage.setItem(MAIN_KEY, JSON.stringify(main));
     setNotice('Main Website Management saved in this browser preview.');
@@ -142,20 +97,9 @@ export default function WebsiteManagementPage() {
     <div className="owner-toolbar"><div className="motion-options"><button className={tab === 'main' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('main'); setNotice(''); }}>Main Website</button><button className={tab === 'app' ? 'motion-option selected' : 'motion-option'} onClick={() => { setTab('app'); setNotice(''); }}>App Website</button></div></div>
     {tab === 'main' ? <section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Main Website Management</h2><span>App Management · Telegram · Notices</span></div>
       <section className="owner-form">
-        <div className="owner-panel-title"><h3>App Management</h3><button type="button" className="owner-secondary" onClick={() => chooseAppToEdit('new')}>+ Add app</button></div>
-        <p className="owner-muted">Add aur Edit ke liye same form. App card par tap configured Opening Link par jayega. Categories yahan nahi hain; woh App Content Management mein rahengi.</p>
-        <label>Select app to edit<select value={editingApp} onChange={e => chooseAppToEdit(e.target.value)}><option value="new">＋ New app</option>{apps.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
-        <form className="owner-form" onSubmit={e => { e.preventDefault(); saveAppDirectory(); }}>
-          <label>App Name<input required maxLength={120} value={appForm.name} onChange={e => setAppForm({...appForm,name:e.target.value})} /></label>
-          <label>App Logo URL<input type="url" placeholder="https://..." value={appForm.logoUrl} onChange={e => setAppForm({...appForm,logoUrl:e.target.value})} /></label>
-          <label>App Banner URL<input type="url" placeholder="https://..." value={appForm.bannerUrl} onChange={e => setAppForm({...appForm,bannerUrl:e.target.value})} /></label>
-          <label>App Opening Link<input required placeholder="/app-home or https://official-site..." value={appForm.openingLink} onChange={e => setAppForm({...appForm,openingLink:e.target.value})} /></label>
-          <label><input type="checkbox" checked={appForm.active} onChange={e => setAppForm({...appForm,active:e.target.checked})} /> Show app on Main Website</label>
-          <label>App Card Order<input type="number" min="1" value={appForm.cardOrder} onChange={e => setAppForm({...appForm,cardOrder:Number(e.target.value)})} /></label>
-          <button className="owner-primary">{editingApp === 'new' ? 'Add App' : 'Save App Changes'}</button>
-          {editingApp !== 'new' && <button type="button" className="owner-delete" onClick={deleteManagedApp}>Delete App</button>}
-        </form>
-        <div className="owner-muted">Current apps: {apps.slice().sort((a,b)=>(a.cardOrder||999)-(b.cardOrder||999)).map(a => `${a.cardOrder||'—'}. ${a.name} · ${a.active===0?'Hidden':'Shown'}`).join(' | ') || 'None'}</div>
+        <div className="owner-panel-title"><h3>Static App Directory</h3><span>Manual updates</span></div>
+        <p className="owner-muted">App cards static hain. Is list ko Owner Panel se live edit nahi kiya ja sakta. App add, rename, hide/show, logo/mark ya order change karne ke liye GitHub par <code>src/data/apps.ts</code> manually edit karein, phir build/deploy karein. Deploy hone ke baad hi public Home par changes dikhenge.</p>
+        <div className="owner-muted">Current static apps: {learningApps.map((app, index) => `${index + 1}. ${app.name} (${app.slug})`).join(' · ')}</div>
       </section>
       <form className="owner-form" onSubmit={e => { e.preventDefault(); saveMain(); }}>
         <div className="owner-panel-title"><h3>Telegram Join Management</h3></div>
