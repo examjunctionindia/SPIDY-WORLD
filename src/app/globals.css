@@ -757,3 +757,56 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   .studybee-home .studybee-logo-card,
   .studybee-home .studybee-limited-offer{transition:none!important}
 }
+
+
+/* Telegram community card — charcoal default, blue interactive state. */
+.studybee-home .studybee-telegram-card{
+  background:#161618!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  color:#fff!important;
+  transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s ease;
+}
+.studybee-home .studybee-telegram-icon{
+  background:#101114!important;
+  border:1px solid rgba(255,255,255,.08);
+  color:#aeb4bf!important;
+  transition:background-color .24s ease,border-color .24s ease,color .24s ease,box-shadow .24s ease;
+}
+.studybee-home .studybee-telegram-copy strong{color:#fff!important;transition:color .24s ease}
+.studybee-home .studybee-telegram-copy small i{background:#22c55e!important;box-shadow:0 0 10px rgba(34,197,94,.4)!important}
+.studybee-home .studybee-telegram-arrow{
+  background:#292a30!important;
+  color:#c4c7ce!important;
+  transition:background-color .24s ease,color .24s ease,transform .24s ease;
+}
+.studybee-home .studybee-telegram-card:hover,
+.studybee-home .studybee-telegram-card:focus-visible,
+.studybee-home .studybee-telegram-card:active{
+  background:#121d2b!important;
+  border-color:rgba(56,189,248,.35)!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.24),0 0 18px rgba(41,151,255,.07);
+}
+.studybee-home .studybee-telegram-card:hover .studybee-telegram-icon,
+.studybee-home .studybee-telegram-card:focus-visible .studybee-telegram-icon,
+.studybee-home .studybee-telegram-card:active .studybee-telegram-icon{
+  background:rgba(41,151,255,.10)!important;
+  border-color:rgba(41,151,255,.38);
+  color:#2997ff!important;
+  box-shadow:0 0 0 4px rgba(41,151,255,.06);
+}
+.studybee-home .studybee-telegram-card:hover .studybee-telegram-copy strong,
+.studybee-home .studybee-telegram-card:focus-visible .studybee-telegram-copy strong,
+.studybee-home .studybee-telegram-card:active .studybee-telegram-copy strong{color:#2997ff!important}
+.studybee-home .studybee-telegram-card:hover .studybee-telegram-arrow,
+.studybee-home .studybee-telegram-card:focus-visible .studybee-telegram-arrow,
+.studybee-home .studybee-telegram-card:active .studybee-telegram-arrow{
+  background:#2997ff!important;
+  color:#fff!important;
+  transform:translateX(2px);
+}
+@media(prefers-reduced-motion:reduce){
+  .studybee-home .studybee-telegram-card,
+  .studybee-home .studybee-telegram-icon,
+  .studybee-home .studybee-telegram-copy strong,
+  .studybee-home .studybee-telegram-arrow{transition:none!important}
+}
