@@ -4,6 +4,8 @@ import { ArrowLeft, BookOpen, FileText, ExternalLink } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
 import { getLearningBatch, learningBatches } from '@/data/batches';
 
+
+export const dynamicParams = false;
 export function generateStaticParams() { return learningBatches.flatMap(batch => batch.teachers.flatMap(teacher => teacher.subjects.flatMap(subject => subject.chapters.flatMap(chapter => chapter.lessons.map(lesson => ({ appSlug: batch.appSlug, batchId: batch.id, lessonId: lesson.id })))))); }
 
 function youtubeEmbed(url: string) {
