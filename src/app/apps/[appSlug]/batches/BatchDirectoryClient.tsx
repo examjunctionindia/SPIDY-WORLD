@@ -14,6 +14,14 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [managedCategories, setManagedCategories] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const savedCategories = JSON.parse(window.localStorage.getItem('beat-verse-app-categories-v1') || '{}') as Record<string, string[]>;
+      setManagedCategories(Array.isArray(savedCategories[appSlug]) ? savedCategories[appSlug] : []);
+    } catch { setManagedCategories([]); }
+  }, [appSlug]);
 
   useEffect(() => {
     try {
@@ -40,7 +48,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
     )).sort((a, b) => a.localeCompare(b));
 
     return ['All', FAVORITES_FILTER, ...appCategories];
-  }, [batches]);
+  }, [batches, managedCategories]);
 
   const filtered = batches.filter((batch) => {
     const favoriteKey = `${appSlug}:${batch.id}`;
