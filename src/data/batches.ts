@@ -1,8 +1,8 @@
-export type SheetResource = { id: string; title: string; url: string };
-export type Lesson = { id: string; title: string; videoUrl: string; notes?: SheetResource[] };
-export type Chapter = { id: string; title: string; lessons: Lesson[] };
-export type Subject = { id: string; title: string; chapters: Chapter[]; sheets: SheetResource[] };
-export type BatchTeacher = { id: string; name: string; subjects: Subject[] };
+export type SheetResource = { id: string; title: string; url: string; active?: boolean; order?: number };
+export type Lesson = { id: string; title: string; videoUrl: string; active?: boolean; order?: number; linkType?: 'youtube' | 'vimeo' | 'google-drive' | 'external' | 'other'; notes?: SheetResource[] };
+export type Chapter = { id: string; title: string; lessons: Lesson[]; active?: boolean; order?: number };
+export type Subject = { id: string; title: string; chapters: Chapter[]; sheets: SheetResource[]; notes?: SheetResource[]; active?: boolean; order?: number };
+export type BatchTeacher = { id: string; name: string; subjects: Subject[]; active?: boolean; order?: number };
 export type LearningBatch = {
   id: string;
   appSlug: string;
