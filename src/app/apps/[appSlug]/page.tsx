@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, BookOpen, ChevronRight, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChevronRight, GraduationCap } from 'lucide-react';
 import { getLearningApp, learningApps } from '@/data/apps';
 import { notFound } from 'next/navigation';
 
@@ -21,7 +21,6 @@ export default async function LearningAppPage({ params }: { params: Promise<{ ap
           <span className="brand-symbol"><BookOpen size={20} /></span>
           <span className="brand-name">BEAT <b>VERSE</b><small>YOUR LEARNING UNIVERSE</small></span>
         </Link>
-        <Link className="back-link" href="/"><ArrowLeft size={16} /> Directory</Link>
       </header>
 
       <section className="app-hero">
