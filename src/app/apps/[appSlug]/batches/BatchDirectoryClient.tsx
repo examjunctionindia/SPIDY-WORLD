@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronRight, Heart, Search } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
-import { learningBatches, type LearningBatch } from '@/data/batches';
+import { learningBatches, type LearningBatch, type BatchTeacher } from '@/data/batches';
 import BatchContentClient from '../[batchId]/content/BatchContentClient';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
@@ -30,7 +30,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
 
   useEffect(() => {
     try {
-      const ownerData = JSON.parse(window.localStorage.getItem('beat-verse-owner-demo-v1') || '{"batches":[]}') as { batches?: { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:{teachers:any[]} }[] };
+      const ownerData = JSON.parse(window.localStorage.getItem('beat-verse-owner-demo-v1') || '{"batches":[]}') as { batches?: { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:{teachers:BatchTeacher[]} }[] };
       const items = (ownerData.batches || []).filter(item => item.appId === appSlug && item.active).map(item => ({ id:item.id, appSlug, name:item.name, thumbnail:item.thumbnail || undefined, description:item.description || '', category:item.category || 'General', originalPrice:item.originalPrice ?? undefined, discountedPrice:item.discountedPrice ?? undefined, active:true, teachers:item.content?.teachers || [] } as LearningBatch));
       setManagedBatches(items);
     } catch { setManagedBatches([]); }
@@ -65,10 +65,10 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
       batches
         .map((batch) => batch.category.trim())
         .filter((item) => item && item.toLowerCase() !== FAVORITES_FILTER.toLowerCase()),
-    )).sort((a, b) => a.localeCompare(b));
+    )).concat(managedCategories.filter(item => item.trim() && item.toLowerCase() !== FAVORITES_FILTER.toLowerCase())).filter((item,index,array)=>array.findIndex(value=>value.toLowerCase()===item.toLowerCase())===index).sort((a, b) => a.localeCompare(b));
 
     return ['All', FAVORITES_FILTER, ...appCategories];
-  }, [batches, managedCategories]);
+  }, [batches]);
 
   const filtered = batches.filter((batch) => {
     const favoriteKey = `${appSlug}:${batch.id}`;
