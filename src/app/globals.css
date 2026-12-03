@@ -856,3 +856,92 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   .studybee-home .studybee-telegram-arrow{transform:none!important;will-change:auto!important}
 }
 
+
+
+/* Notification cards — circular brand avatar, timestamp and like count. */
+.studybee-home .studybee-notification-card{
+  padding:17px 17px 14px;
+  border:1px solid rgba(255,255,255,.085);
+  border-radius:17px;
+  background:linear-gradient(145deg,#191a1e,#111216);
+  box-shadow:0 9px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.025);
+}
+.studybee-home .studybee-notification-meta{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:16px;
+}
+.studybee-home .studybee-notification-avatar{
+  width:39px;
+  height:39px;
+  flex:0 0 39px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(217,183,107,.38);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 20%,#3b3321,#17150f 72%);
+  color:#e5c77f;
+  box-shadow:0 0 0 3px rgba(217,183,107,.055);
+}
+.studybee-home .studybee-notification-meta>span:last-child{
+  min-width:0;
+  display:grid;
+  gap:4px;
+}
+.studybee-home .studybee-notification-meta strong{
+  color:#f5f3ee;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.05px;
+}
+.studybee-home .studybee-notification-meta small{
+  color:#858995;
+  font-size:10px;
+  line-height:1.3;
+  letter-spacing:.15px;
+}
+.studybee-home .studybee-notification-card h3{
+  margin:0 0 8px;
+  color:#f7f7f5;
+  font-family:Inter,Roboto,system-ui,-apple-system,sans-serif;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.45;
+}
+.studybee-home .studybee-notification-card p{
+  margin:0;
+  color:#e1e2e5;
+  font-family:Inter,Roboto,system-ui,-apple-system,sans-serif;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.studybee-home .studybee-notification-likes{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-top:16px;
+  padding-top:11px;
+  border-top:1px solid rgba(255,255,255,.065);
+  color:#9ca0aa;
+  font-size:11px;
+}
+.studybee-home .studybee-notification-likes>span:first-child{
+  color:#f08a9b;
+  font-size:19px;
+  line-height:1;
+}
+.studybee-home .studybee-notification-likes strong{
+  color:#d9dbe0;
+  font-size:11px;
+  font-weight:700;
+}
+@media(max-width:600px){
+  .studybee-home .studybee-notification-card{padding:15px 14px 12px;border-radius:15px}
+  .studybee-home .studybee-notification-avatar{width:36px;height:36px;flex-basis:36px}
+  .studybee-home .studybee-notification-card h3{font-size:14px}
+  .studybee-home .studybee-notification-card p{font-size:13px;line-height:1.65}
+}
