@@ -44,7 +44,7 @@ export default function HomePage() {
   const visibleApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
   const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
   const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
-  const displayNotifications: MainNotification[] = visibleNotifications.length ? visibleNotifications : [{ id: 'welcome-update', title: 'Welcome to Beat Verse', body: 'Your learning universe is ready. Explore your apps and discover learning resources in one place.', active: true }];
+  const displayNotifications: MainNotification[] = [...visibleNotifications, { id: 'study-check-in', title: 'A little check-in', body: 'Kaise ho? Padhai achhi chal rahi hai na? 😊🤭', active: true }];
   const formatNotificationDate = (item: MainNotification) => {
     const value = item.published_at || item.created_at;
     if (!value) return 'Date unavailable';
