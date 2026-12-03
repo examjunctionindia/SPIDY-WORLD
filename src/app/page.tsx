@@ -60,7 +60,6 @@ export default function HomePage() {
           <div className="eyebrow"><Sparkles size={14} /> ONE PLACE. MANY POSSIBILITIES.</div>
           <h1>Your next chapter<br /><span>starts here.</span></h1>
           <p>Discover learning apps, courses and study resources—<br className="desktop-break" />all gathered in one learning universe.</p>
-          <a className="hero-cta" href="#apps">Explore learning apps <ArrowUpRight size={17} /></a>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
@@ -78,7 +77,6 @@ export default function HomePage() {
               <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
               <div className={`app-mark ${app.tone}`}>{app.mark}</div>
               <div className="app-info"><h3>{app.name}</h3><span className="app-tag">{app.tag}</span></div>
-              <span className="card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
             </article>
           ))}
         </div>
