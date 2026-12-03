@@ -962,3 +962,18 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
 .studybee-home .studybee-notification-likes>span:last-child{margin-left:1px}
 .studybee-home .studybee-notification-likes>span:first-child{display:none}
 @media(prefers-reduced-motion:reduce){.studybee-home .studybee-like-button{transition:none}}
+
+
+/* Decorative heart interaction + automatic local display counter. */
+.studybee-home .studybee-like-button.is-liked svg{
+  animation:beatverse-heart-pop .28s cubic-bezier(.2,.8,.25,1);
+}
+@keyframes beatverse-heart-pop{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.28)}
+  75%{transform:scale(.92)}
+  100%{transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .studybee-home .studybee-like-button.is-liked svg{animation:none!important}
+}
