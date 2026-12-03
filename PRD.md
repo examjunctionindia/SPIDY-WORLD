@@ -16,8 +16,7 @@ Beat Verse is a public education-app directory and learning portal. The Main Web
 - Main-site notification bell and notification view.
 - Owner-configurable Telegram join card and destination link.
 - Owner Panel entry button is placed directly below the Main Website app-card grid.
-- Tapping Owner Panel opens a bottom sheet from the bottom; it contains links to Website Management and App & Content Management, plus a close control.
-- Bottom sheet closes by tapping the backdrop or pressing Escape; background scrolling is locked while open.
+- Tapping Owner Panel opens the full Owner Panel page at `/owner` (not a bottom sheet or drawer).
 - Theme and Appearance (Light / Dark / System) belongs to Main Website Management only.
 - No Main Website footer in the current design.
 
@@ -82,13 +81,15 @@ Beat Verse is a public education-app directory and learning portal. The Main Web
 - One Owner account in Phase 1; secure Owner authentication is required before management actions.
 - Main Website Management is separate from App Website Management and App Content Management.
 - Main Website Management includes main Home, app directory/cards/order, main theme/appearance, notifications, and Telegram link.
-- App Website Management includes app name/logo, app home, app sections, navigation, official links, and app menu/footer settings.
+- App Website Management includes app name/logo, app home/banner/intro, app sections, navigation, official links, and app menu/footer settings. Menu/footer settings must have functional public destinations.
 - App Content Management includes Category, Batch, Teacher, Subject, Chapter, Class, Sheet, and Note management.
 - Batch fields: name, generated ID, thumbnail, description, category, original price, discounted price, Active/Hidden.
 - Teacher/Subject/Chapter/Class/Sheet/Note management must remain app- and batch-scoped.
 - Class link is pasted; link type is auto-detected and can be edited in Admin Panel.
 - No duplicate records: duplicate creation should be prevented or surfaced with an Edit option.
+- Owner Panel button appears directly below Main Website app cards and opens the full panel page.
 - Owner management implementation and database design require a reviewed schema and authorization plan.
+- Until secure backend is connected, management screens are preview-only and must clearly disclose local browser storage.
 
 ## Motion and performance
 - Motion modes: Full Smooth, Balanced, Lite.
