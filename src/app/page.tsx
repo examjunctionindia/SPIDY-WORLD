@@ -20,11 +20,11 @@ export default function HomePage() {
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
-  const orderedApps = fallbackApps;
+  const orderedApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
 
   useEffect(() => {
-    dbRequest<{telegram_url:string;notifications:{id:string;title:string;body:string;active:boolean}[] }[]>('beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true')
-      .then(rows => { const row=rows[0]; if(row) setMainSettings(current=>({...current,telegramUrl:row.telegram_url,notifications:row.notifications||[]})); })
+    dbRequest<{telegram_url:string;notifications:{id:string;title:string;body:string;active:boolean}[];app_visibility:Record<string,boolean>}[]>('beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true')
+      .then(rows => { const row=rows[0]; if(row) setMainSettings(current=>({...current,telegramUrl:row.telegram_url,notifications:row.notifications||[],appVisibility:row.app_visibility||{}})); })
       .catch(() => {});
     try {
       const savedMain = window.localStorage.getItem(MAIN_SETTINGS_KEY);
