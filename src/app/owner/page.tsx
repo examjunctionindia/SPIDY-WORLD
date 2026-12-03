@@ -6,7 +6,7 @@ import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2 } from 'lucid
 import OwnerContentEditor from './ContentEditor';
 
 type AppItem = { id:string; slug:string; name:string; tag:string; description:string; intro:string; mark:string; tone:string; active:number };
-type BatchContent = {teachers:Array<{id:string;name:string;subjects:Array<{id:string;title:string;chapters:Array<{id:string;title:string;lessons:Array<{id:string;title:string;videoUrl:string;notes:unknown[]}>}>;sheets:Array<{id:string;title:string;url:string}>}>}>;
+type BatchContent = { teachers: any[] };
 type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:BatchContent };
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
