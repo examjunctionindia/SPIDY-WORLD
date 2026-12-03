@@ -373,3 +373,50 @@ html[data-theme="system"]{color-scheme:light dark}
 .studybee-app-card .app-card-link:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-4px;border-radius:15px}
 @media(max-width:600px){.studybee-apps .app-grid{gap:10px}.studybee-app-card{min-height:139px;padding:13px;border-radius:13px;gap:11px}.studybee-app-card .app-mark{flex-basis:39px;width:39px;height:39px;border-radius:11px}.studybee-card-arrow{width:28px;height:28px}.studybee-card-tag{font-size:8px;letter-spacing:.75px}.studybee-app-card .app-info h3{font-size:13px}.studybee-app-card .app-info p{font-size:9px;line-height:1.45}}
 @media(prefers-reduced-motion:reduce){.studybee-app-card,.studybee-card-arrow{transition:none}}
+
+
+/* Consistent Study Bee-inspired 3D logo treatment for every app card */
+.studybee-app-card .app-mark{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  color:#f3d68e!important;
+  background:linear-gradient(145deg,#302718 0%,#17140f 58%,#0e0e0c 100%)!important;
+  border:1px solid rgba(232,196,117,.42)!important;
+  border-radius:13px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,239,190,.16),
+    inset -2px -3px 0 rgba(0,0,0,.42),
+    3px 4px 0 -1px #6f5126,
+    5px 6px 10px rgba(0,0,0,.42),
+    0 0 16px rgba(217,183,107,.055);
+  text-shadow:0 1px 0 #5b401a,0 0 9px rgba(240,209,138,.22);
+  transform:perspective(260px) rotateY(-8deg) rotateX(3deg);
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.studybee-app-card .app-mark::before{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(240,209,138,.13);
+  border-radius:9px;
+  pointer-events:none;
+}
+.studybee-app-card .app-mark::after{
+  content:"";
+  position:absolute;
+  right:-4px;
+  top:5px;
+  bottom:5px;
+  width:3px;
+  border-radius:0 2px 2px 0;
+  background:linear-gradient(90deg,#80602d,#f0d18a,#a27b39);
+  transform:skewY(-9deg);
+  pointer-events:none;
+}
+.studybee-app-card:hover .app-mark{
+  transform:perspective(260px) rotateY(-2deg) rotateX(1deg) translateY(-2px);
+  border-color:rgba(240,209,138,.7)!important;
+  box-shadow:inset 1px 1px 0 rgba(255,239,190,.2),3px 4px 0 -1px #8b692f,7px 9px 15px rgba(0,0,0,.45),0 0 20px rgba(217,183,107,.12);
+}
+@media(prefers-reduced-motion:reduce){.studybee-app-card .app-mark{transition:none}}
