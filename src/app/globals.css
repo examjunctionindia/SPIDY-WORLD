@@ -116,3 +116,10 @@ button{cursor:pointer;font:inherit}
 .sheet-row{border:1px solid var(--line);border-radius:8px;margin:8px 0}
 @media(max-width:850px){.batch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.batch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.batch-thumbnail{height:105px}.batch-card-info{padding:11px}.batch-card-info h2{font-size:12px}.batch-access{font-size:10px;margin-top:12px;padding-top:10px}.batch-detail-art{height:175px}.batch-detail-hero{padding:30px 0}.teacher-content-card{padding:13px}.chapter-item summary{font-size:11px}}
+
+.telegram-join-banner{display:flex;align-items:center;gap:13px;margin:0 0 14px;padding:16px 19px;border:1px solid rgba(217,183,107,.2);border-radius:11px;background:linear-gradient(100deg,#1a1711,#11110f);color:#e9dfca}
+.telegram-join-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#282215;color:var(--gold-bright);font-size:18px}
+.telegram-join-banner>span:nth-child(2){display:grid;gap:5px;flex:1}
+.telegram-join-banner strong{font-size:12px}
+.telegram-join-banner small{font-size:10px;color:#9e988b}
+.telegram-join-banner>svg{color:var(--gold-bright)}
