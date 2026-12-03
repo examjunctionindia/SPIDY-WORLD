@@ -855,3 +855,60 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   .studybee-home .studybee-telegram-copy,
   .studybee-home .studybee-telegram-arrow{transform:none!important;will-change:auto!important}
 }
+
+
+/* Spidy Junction-inspired 4-card homepage demo */
+.sj-demo-card{
+  min-height:164px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  padding:20px 12px!important;
+  border:1px solid rgba(255,255,255,.07)!important;
+  border-radius:18px!important;
+  background:#121214!important;
+  text-align:center;
+}
+.sj-demo-card:hover{
+  border-color:rgba(255,255,255,.16)!important;
+  background:#161618!important;
+  transform:translateY(-2px);
+}
+.sj-demo-card .studybee-logo-frame{
+  position:relative;
+  width:68px;height:68px;flex:0 0 68px;
+  padding:0;border:0;border-radius:16px;
+  overflow:visible;
+  background:#1a1a1f;
+  box-shadow:none;
+}
+.sj-demo-card .studybee-built-in-logo{
+  width:68px;height:68px;border-radius:16px;
+  border:0;overflow:hidden;
+  box-shadow:none;
+}
+.sj-demo-card .built-in-logo-glow,
+.sj-demo-card .built-in-logo-spark{display:none}
+.sj-demo-card .built-in-logo-icon{width:31px;height:31px}
+.sj-demo-card .built-in-logo-mark{font-size:9px;bottom:4px;right:5px}
+.sj-corner-mark{
+  position:absolute;top:-5px;right:-5px;z-index:4;
+  width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.9));
+  pointer-events:none;
+}
+.sj-demo-card .studybee-logo-card-title{
+  min-height:0;width:100%;
+}
+.sj-demo-card .studybee-logo-card-title h3{
+  color:#f4f4f5;font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;font-weight:500;line-height:1.3;
+}
+@media(max-width:600px){
+  .sj-demo-card{min-height:145px!important;padding:18px 10px!important;gap:12px!important}
+  .sj-demo-card .studybee-logo-frame,
+  .sj-demo-card .studybee-built-in-logo{width:68px;height:68px;flex-basis:68px}
+  .sj-demo-card .studybee-logo-card-title h3{font-size:14px}
+}
