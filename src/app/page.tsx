@@ -31,11 +31,14 @@ function BuiltInAppLogo({ slug, mark }: { slug: string; mark: string }) {
 
 export default function HomePage() {
   const [showMotionSettings, setShowMotionSettings] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
   const orderedApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
+  const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
+  const displayNotifications = visibleNotifications.length ? visibleNotifications : [{ id: 'welcome-update', title: 'Welcome to Beat Verse', body: 'Your learning universe is ready. Explore your apps and discover learning resources in one place.', active: true }];
 
   useEffect(() => {
     dbRequest<{telegram_url:string;notifications:{id:string;title:string;body:string;active:boolean}[];app_visibility:Record<string,boolean>}[]>('beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true')
@@ -79,9 +82,22 @@ export default function HomePage() {
         <nav className="top-actions" aria-label="Main navigation">
           <a className="nav-link" href="#about">About</a>
           <button className="icon-button" aria-label="Animation settings" aria-expanded={showMotionSettings} onClick={() => setShowMotionSettings((open) => !open)}><SlidersHorizontal size={17} /></button>
-          <button className="notification-bell-button" type="button" aria-label="3 unread notifications"><Bell className="notification-bell-icon" size={19} strokeWidth={2.1} /><span className="notification-count" aria-hidden="true">3</span></button>
+          <button className="notification-bell-button" type="button" aria-label="Open notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications(open => !open)}><Bell className="notification-bell-icon" size={19} strokeWidth={2.1} /><span className="notification-count" aria-hidden="true">{displayNotifications.length}</span></button>
         </nav>
         {showMotionSettings && <div className="motion-popover"><div className="popover-heading"><strong>Motion settings</strong><button aria-label="Close motion settings" onClick={() => setShowMotionSettings(false)}><X size={15} /></button></div><p>Choose animation intensity.</p><div className="motion-options">{(['smooth', 'balanced', 'lite'] as MotionMode[]).map((mode) => <button key={mode} className={motionMode === mode ? 'motion-option selected' : 'motion-option'} onClick={() => changeMotionMode(mode)}>{mode === 'smooth' ? 'Full Smooth' : mode === 'balanced' ? 'Balanced' : 'Lite'}</button>)}</div><small>System reduced-motion preference is always respected.</small></div>}
+        {showNotifications && <section className="studybee-notification-panel" aria-label="Beat Verse updates">
+          <div className="studybee-notification-heading">
+            <span className="studybee-notification-brand"><span className="studybee-notification-logo"><BookOpen size={17} /></span><strong>Beat Verse Updates</strong></span>
+            <button type="button" aria-label="Close notifications" onClick={() => setShowNotifications(false)}><X size={19} /></button>
+          </div>
+          <div className="studybee-notification-list">
+            {displayNotifications.map((item, index) => <article className="studybee-notification-card" key={item.id}>
+              <div className="studybee-notification-meta"><span className="studybee-notification-avatar"><BookOpen size={16} /></span><span><strong>BEAT VERSE ADMIN</strong><small>{index === 0 ? 'Just now' : 'Update'}</small></span></div>
+              <h3>{item.title}</h3><p>{item.body}</p>
+              <div className="studybee-notification-likes"><span>♡</span> Official update</div>
+            </article>)}
+          </div>
+        </section>}
       </header>
 
       {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
