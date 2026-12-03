@@ -132,6 +132,14 @@ export default {
         return json({ id, slug, name }, 201, cors);
       }
 
+      const ownerAppBatches = url.pathname.match(/^\/api\/owner\/apps\/([A-Za-z0-9_-]+)\/batches$/);
+      if (ownerAppBatches && request.method === 'GET') {
+        const app = await env.DB.prepare('SELECT id FROM apps WHERE id=?').bind(ownerAppBatches[1]).first<{id:string}>();
+        if (!app) return error('App not found',404);
+        const { results } = await env.DB.prepare('SELECT * FROM batches WHERE app_id=? ORDER BY created_at DESC').bind(app.id).all<BatchRow>();
+        return json({ batches: results.map(mapBatch) },200,cors);
+      }
+
       const appIdMatch = url.pathname.match(/^\/api\/owner\/apps\/([A-Za-z0-9_-]+)$/);
       if (appIdMatch && request.method === 'PATCH') {
         const body = await readBody(request); if (!body) return error('Invalid JSON body');
