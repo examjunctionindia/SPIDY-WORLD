@@ -3,18 +3,38 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as apps } from '@/data/apps';
-import { ArrowUpRight, Bell, BookOpen, ChevronRight, GraduationCap, Heart, Search, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Bell, BookOpen, ChevronRight, GraduationCap, Heart, Search, Sparkles, X, SlidersHorizontal } from 'lucide-react';
 
 
 
 const FAVORITES_KEY = 'beat-verse-favorite-apps';
+const MOTION_KEY = 'beat-verse-motion-mode';
+type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 export default function HomePage() {
   const [search, setSearch] = useState('');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showMotionSettings, setShowMotionSettings] = useState(false);
+  const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
+
+  useEffect(() => {
+    try {
+      const savedMotion = window.localStorage.getItem(MOTION_KEY) as MotionMode | null;
+      if (savedMotion === 'smooth' || savedMotion === 'balanced' || savedMotion === 'lite') {
+        setMotionMode(savedMotion);
+        document.documentElement.dataset.motion = savedMotion;
+      }
+    } catch { /* use balanced motion by default */ }
+  }, []);
+
+  function changeMotionMode(mode: MotionMode) {
+    setMotionMode(mode);
+    document.documentElement.dataset.motion = mode;
+    try { window.localStorage.setItem(MOTION_KEY, mode); } catch { /* setting applies for this visit */ }
+  }
 
   useEffect(() => {
     try {
@@ -56,8 +76,9 @@ export default function HomePage() {
         <nav className="top-actions" aria-label="Main navigation">
           <a className="nav-link active" href="#apps">Explore</a>
           <a className="nav-link" href="#about">About</a>
-          <button className="icon-button" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((open) => !open)}><Bell size={18} /></button>
+          <button className="icon-button" aria-label="Animation settings" aria-expanded={showMotionSettings} onClick={() => setShowMotionSettings((open) => !open)}><SlidersHorizontal size={17} /></button><button className="icon-button" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((open) => !open)}><Bell size={18} /></button>
         </nav>
+        {showMotionSettings && <div className="motion-popover"><div className="popover-heading"><strong>Motion settings</strong><button aria-label="Close motion settings" onClick={() => setShowMotionSettings(false)}><X size={15} /></button></div><p>Choose animation intensity.</p><div className="motion-options">{(['smooth', 'balanced', 'lite'] as MotionMode[]).map((mode) => <button key={mode} className={motionMode === mode ? 'motion-option selected' : 'motion-option'} onClick={() => changeMotionMode(mode)}>{mode === 'smooth' ? 'Full Smooth' : mode === 'balanced' ? 'Balanced' : 'Lite'}</button>)}</div><small>System reduced-motion preference is always respected.</small></div>}
         {showNotifications && (
           <div className="notification-popover" role="status">
             <div className="popover-heading"><strong>Notifications</strong><button aria-label="Close notifications" onClick={() => setShowNotifications(false)}><X size={15} /></button></div>
