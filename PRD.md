@@ -15,6 +15,9 @@ Beat Verse is a public education-app directory and learning portal. The Main Web
 - Tapping an app card opens that app's Home Page.
 - Main-site notification bell and notification view.
 - Owner-configurable Telegram join card and destination link.
+- Owner Panel entry button is placed directly below the Main Website app-card grid.
+- Tapping Owner Panel opens a bottom sheet from the bottom; it contains links to Website Management and App & Content Management, plus a close control.
+- Bottom sheet closes by tapping the backdrop or pressing Escape; background scrolling is locked while open.
 - Theme and Appearance (Light / Dark / System) belongs to Main Website Management only.
 - No Main Website footer in the current design.
 
