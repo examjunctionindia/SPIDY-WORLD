@@ -6,7 +6,7 @@ import Link from 'next/link';
 type App = { id: string; name: string; slug: string };
 type MainSettings = {
   siteName: string; tagline: string; theme: 'light' | 'dark' | 'system';
-  telegramUrl: string; appOrder: string[]; notifications: { id: string; title: string; body: string; active: boolean }[];
+  telegramUrl: string; appOrder: string[]; appVisibility: Record<string,boolean>; appCardMarks: Record<string,string>; notifications: { id: string; title: string; body: string; active: boolean }[];
 };
 type AppSettings = {
   logoUrl: string; bannerUrl: string; tagline: string; intro: string;
@@ -19,7 +19,7 @@ const MAIN_KEY = 'beat-verse-main-website-settings-v1';
 const APP_KEY = 'beat-verse-app-website-settings-v1';
 const DEFAULT_MAIN: MainSettings = {
   siteName: 'BEAT VERSE', tagline: 'YOUR LEARNING UNIVERSE', theme: 'dark',
-  telegramUrl: '', appOrder: [], notifications: []
+  telegramUrl: '', appOrder: [], appVisibility: {}, appCardMarks: {}, notifications: []
 };
 const DEFAULT_APP: AppSettings = {
   logoUrl: '', bannerUrl: '', tagline: '', intro: '',
@@ -98,8 +98,12 @@ export default function WebsiteManagementPage() {
         <label>Tagline<input value={main.tagline} onChange={e => setMain({ ...main, tagline: e.target.value })} /></label>
         <label>Theme & Appearance<select value={main.theme} onChange={e => setMain({ ...main, theme: e.target.value as MainSettings['theme'] })}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System default</option></select></label>
         <label>Telegram join link<input type="url" placeholder="https://t.me/..." value={main.telegramUrl} onChange={e => setMain({ ...main, telegramUrl: e.target.value })} /></label>
-        <div className="owner-panel-title"><h3>App card order</h3><span>Lower number = earlier</span></div>
-        {apps.map((app, index) => <label key={app.id}>{app.name}<input type="number" min="1" value={main.appOrder.indexOf(app.id) < 0 ? index + 1 : main.appOrder.indexOf(app.id) + 1} onChange={e => { const order = [...apps].sort((a, b) => { const av = a.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(a.id) < 0 ? apps.indexOf(a) + 1 : main.appOrder.indexOf(a.id) + 1); const bv = b.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(b.id) < 0 ? apps.indexOf(b) + 1 : main.appOrder.indexOf(b.id) + 1); return av - bv; }).map(x => x.id); setMain({ ...main, appOrder: order }); }} /></label>)}
+        <div className="owner-panel-title"><h3>App cards</h3><span>Visibility, icon/mark and order</span></div>
+        {apps.map((app, index) => <div className="owner-form-row" key={app.id}>
+          <label>{app.name} card order<input type="number" min="1" value={main.appOrder.indexOf(app.id) < 0 ? index + 1 : main.appOrder.indexOf(app.id) + 1} onChange={e => { const order = [...apps].sort((a, b) => { const av = a.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(a.id) < 0 ? apps.indexOf(a) + 1 : main.appOrder.indexOf(a.id) + 1); const bv = b.id === app.id ? Number(e.target.value) : (main.appOrder.indexOf(b.id) < 0 ? apps.indexOf(b) + 1 : main.appOrder.indexOf(b.id) + 1); return av - bv; }).map(x => x.id); setMain({ ...main, appOrder: order }); }} /></label>
+          <label>Card mark<input maxLength={5} value={main.appCardMarks[app.slug] ?? app.name.slice(0,2).toUpperCase()} onChange={e=>setMain({...main,appCardMarks:{...main.appCardMarks,[app.slug]:e.target.value}})}/></label>
+          <label><input type="checkbox" checked={main.appVisibility[app.slug] !== false} onChange={e=>setMain({...main,appVisibility:{...main.appVisibility,[app.slug]:e.target.checked}})}/> Show app card</label>
+        </div>)}
         <div className="owner-panel-title"><h3>Main website notifications</h3><button type="button" className="owner-secondary" onClick={addNotification}>+ Add notice</button></div>
         {main.notifications.map(n => <div className="owner-form" key={n.id}><label>Title<input value={n.title} onChange={e => updateNotification(n.id, { title: e.target.value })} /></label><label>Message<textarea value={n.body} onChange={e => updateNotification(n.id, { body: e.target.value })} /></label><label><input type="checkbox" checked={n.active} onChange={e => updateNotification(n.id, { active: e.target.checked })} /> Published</label><button type="button" className="owner-delete" onClick={() => setMain({ ...main, notifications: main.notifications.filter(x => x.id !== n.id) })}>Remove</button></div>)}
         <button className="owner-primary">Save Main Website settings</button>
