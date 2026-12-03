@@ -13,7 +13,7 @@ export default function HomePage() {
   const [search, setSearch] = useState('');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [showFavorites, setShowFavorites] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);\n  const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
+  const [showNotifications, setShowNotifications] = useState(false);
   const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
 
   useEffect(() => {
