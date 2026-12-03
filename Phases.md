@@ -36,9 +36,13 @@
 - [x] Main Website Management preview UI (name, tagline, theme, Telegram, app order, notices; browser-local only)
 - [x] App Website Management preview UI (logo/banner, intro, sections, official links; browser-local only)
 - [ ] Persist settings through secure Owner API/database
-- [ ] Complete App Content Management (Category, Batch, Teacher, Subject, Chapter, Class, Sheet, Note) and CRUD/ordering/visibility
+- [x] Batch CRUD/visibility and overview editing in Owner Panel local preview
+- [x] Teacher/Subject/Chapter/Class/Sheet/Note add/edit/delete and visibility/order fields in content editor local preview
+- [ ] Category CRUD with persistent category records
+- [ ] Dynamic public-site rendering from Owner-managed data
 - [ ] Class link paste and auto-detect behavior in Admin Panel
-- [ ] Validate authorization and app data isolation
+- [ ] Secure Owner authentication and server-side authorization
+- [ ] Validate app data isolation
 
 ## Phase 4: Data and production readiness
 - [ ] Confirm free database/API design and current provider limits
@@ -58,6 +62,8 @@
 - `feature/finalized-app-home`
 - Changes are isolated from `main`.
 - Owner website settings page and Owner Panel link added to this branch.
+- Content editor expanded for CRUD actions, link detection/manual type, visibility and order fields.
+- PR #1 body updated with current scope and limitations.
 - Settings currently use browser localStorage only; not secure, shared, or production-live.
 - Build/lint and browser/UI verification have not been run in this session.
 - Review via draft pull request before merge; do not deploy until verification.
