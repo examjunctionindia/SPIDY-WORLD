@@ -19,6 +19,10 @@ The user has explicitly decided: **do not connect or create the database yet.**
 
 The Cloudflare Worker + D1 API code and schema are preparatory files only. They are not deployed, configured, or connected to the website. Owner API integration will be completed after the database setup is approved.
 
+## Hosting
+
+Cloudflare Pages project `beat-verse` is connected to this GitHub repository, using the `main` branch. The build command is `npm run build` and the output directory is `out`. D1 Database and R2 File Storage are not enabled in this phase.
+
 ## Phase 1 scope
 
 - Public education-app directory with configurable app cards.
@@ -51,7 +55,7 @@ The Cloudflare Worker + D1 API code and schema are preparatory files only. They 
 
 ## Build validation
 
-The GitHub Actions production build passed on December 3, 2026. Cloudflare Pages deployment is still awaiting confirmation.
+GitHub Actions production build passed on December 3, 2026. Cloudflare Pages is connected; the first deployment will be checked separately.
 
 ## Development
 
