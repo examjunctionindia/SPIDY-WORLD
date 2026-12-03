@@ -14,7 +14,6 @@ type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 export default function HomePage() {
-  const [showNotifications, setShowNotifications] = useState(false);
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const [mainSettings, setMainSettings] = useState<MainPreviewSettings>({});
@@ -63,10 +62,9 @@ export default function HomePage() {
         <nav className="top-actions" aria-label="Main navigation">
           <a className="nav-link" href="#about">About</a>
           <button className="icon-button" aria-label="Animation settings" aria-expanded={showMotionSettings} onClick={() => setShowMotionSettings((open) => !open)}><SlidersHorizontal size={17} /></button>
-          <button className="icon-button" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((open) => !open)}><Bell size={18} /></button>
+          <button className="notification-bell-button" type="button" aria-label="3 unread notifications"><Bell className="notification-bell-icon" size={19} strokeWidth={2.1} /><span className="notification-count" aria-hidden="true">3</span></button>
         </nav>
         {showMotionSettings && <div className="motion-popover"><div className="popover-heading"><strong>Motion settings</strong><button aria-label="Close motion settings" onClick={() => setShowMotionSettings(false)}><X size={15} /></button></div><p>Choose animation intensity.</p><div className="motion-options">{(['smooth', 'balanced', 'lite'] as MotionMode[]).map((mode) => <button key={mode} className={motionMode === mode ? 'motion-option selected' : 'motion-option'} onClick={() => changeMotionMode(mode)}>{mode === 'smooth' ? 'Full Smooth' : mode === 'balanced' ? 'Balanced' : 'Lite'}</button>)}</div><small>System reduced-motion preference is always respected.</small></div>}
-        {showNotifications && <div className="notification-popover" role="status"><div className="popover-heading"><strong>Notifications</strong><button aria-label="Close notifications" onClick={() => setShowNotifications(false)}><X size={15} /></button></div>{(mainSettings.notifications || []).filter(item => item.active).length ? (mainSettings.notifications || []).filter(item => item.active).map(item => <article className="main-notification-item" key={item.id}><strong>{item.title}</strong><p>{item.body}</p></article>) : <p>No new notifications yet.</p>}</div>}
       </header>
 
       {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
