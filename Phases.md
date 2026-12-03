@@ -18,15 +18,16 @@
 ## Phase 2: Public app and batch experience
 - [x] App card routes to the app website
 - [x] Batch listing/search/category filter structure exists
-- [x] Batch overview/content routes exist
-- [x] Teacher/subject/chapter/class route structure exists
-- [x] Sheets and class video route structure exists
-- [x] Update Favorites to be a Category Filter option on the implementation branch
-- [ ] Align Batch Details tab to remain empty
-- [ ] Align class list behavior: tap class row reveals Watch; Watch opens video
-- [ ] Add Notes as a subject section with View/Download actions
-- [ ] Align Player controls and remove all download/subtitle options
-- [ ] QA app-specific categories, favorites, navigation, and content isolation
+- [x] Favorites moved into the category-filter row on the implementation branch
+- [x] App header uses app logo/name and menu trigger
+- [x] Batch Details route now presents an empty Details tab and separate Content tab
+- [x] Batch Content client flow: Teacher → Subject → Classes / Sheets / Notes
+- [x] Class row expands in place and reveals Watch action
+- [x] Sheets and Notes show View/Download actions
+- [x] Duplicate legacy dynamic app and batch-detail routes removed
+- [ ] Verify menu item destinations and complete About/Contact/Help/legal content
+- [ ] Complete approved video-player controls and source compatibility
+- [ ] QA category/favorite isolation, route generation, and responsive UI
 
 ## Phase 3: Owner management
 - [ ] Secure single Owner authentication
@@ -44,7 +45,7 @@
 - [ ] Health checks, error handling, backups, and deployment workflow
 
 ## Phase 5: QA and release
-- [ ] Fix all build/type/lint errors
+- [ ] Run build, type/lint checks, and resolve all errors
 - [ ] Test mobile, tablet, desktop, and accessibility
 - [ ] Test reduced motion, empty states, broken links, and video embeds
 - [ ] Verify Phase 1 exclusions and pending features
@@ -52,9 +53,9 @@
 
 ## Current implementation branch
 - `feature/finalized-app-home`
-- Favorites category-filter change and updated requirements are being prepared here.
-- Build/lint and UI verification are not yet recorded as complete.
-- Do not merge or deploy until reviewed and verified.
+- Changes are isolated from `main`.
+- Build/lint and browser/UI verification have not been run in this session.
+- Review via draft pull request before merge; do not deploy until verification.
 
 ## Pending / future scope
 Student Profile, Lesson Management, student accounts, app-specific notifications, multiple admins, payment workflows, and other unapproved features require separate approval.
