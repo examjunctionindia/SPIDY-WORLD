@@ -9,7 +9,9 @@
       "ES2022",
       "WebWorker"
     ],
-    "types": [],
+    "types": [
+      "@cloudflare/workers-types"
+    ],
     "skipLibCheck": true
   },
   "include": [
