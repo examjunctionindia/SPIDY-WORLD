@@ -49,6 +49,10 @@ The Cloudflare Worker + D1 API code and schema are preparatory files only. They 
 - `PROJECT_STRUCTURE.md` — folder structure
 - `Memory.md` — project progress and decisions
 
+## Build validation
+
+The GitHub Actions production build passed on December 3, 2026. Cloudflare Pages deployment is still awaiting confirmation.
+
 ## Development
 
 Next.js, React, TypeScript, Tailwind CSS, and Lucide icons. The project uses free-plan services only unless the user explicitly approves a paid option.
