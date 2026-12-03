@@ -945,3 +945,20 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   .studybee-home .studybee-notification-card h3{font-size:14px}
   .studybee-home .studybee-notification-card p{font-size:13px;line-height:1.65}
 }
+
+
+/* One-tap notification like control */
+.studybee-home .studybee-notification-likes{gap:4px}
+.studybee-home .studybee-like-button{
+  width:31px;height:31px;flex:0 0 31px;padding:0;margin:0 2px 0 0;
+  display:grid;place-items:center;border:0;background:transparent;
+  color:#f08a9b;cursor:pointer;transition:transform .16s ease,color .16s ease;
+}
+.studybee-home .studybee-like-button:not(:disabled):active{transform:scale(.9)}
+.studybee-home .studybee-like-button.is-liked{color:#ff405d;cursor:default}
+.studybee-home .studybee-like-button:disabled{opacity:1}
+.studybee-home .studybee-notification-likes>strong,
+.studybee-home .studybee-notification-likes>span:last-child{font-size:10px}
+.studybee-home .studybee-notification-likes>span:last-child{margin-left:1px}
+.studybee-home .studybee-notification-likes>span:first-child{display:none}
+@media(prefers-reduced-motion:reduce){.studybee-home .studybee-like-button{transition:none}}
