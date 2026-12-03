@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronRight, Heart, Search } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
 import { learningBatches, type LearningBatch, type BatchTeacher } from '@/data/batches';
-import BatchContentClient from '../[batchId]/content/BatchContentClient';
+import BatchContentClient from './[batchId]/content/BatchContentClient';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
 const FAVORITES_FILTER = 'Favorites';
