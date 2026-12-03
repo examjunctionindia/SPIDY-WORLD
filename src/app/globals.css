@@ -513,7 +513,7 @@ body{
   background:radial-gradient(circle at 30% 20%,#292116,#11100d 72%);
   box-shadow:0 0 0 4px rgba(0,0,0,.28),0 5px 16px rgba(0,0,0,.38),0 0 18px rgba(217,183,107,.09);
 }
-.notification-bell-icon{width:25px!important;height:25px!important;filter:drop-shadow(0 0 7px rgba(240,209,138,.3))}
+.notification-bell-icon{width:22px!important;height:22px!important;filter:drop-shadow(0 0 7px rgba(240,209,138,.3))}
 .notification-count{min-width:21px;height:21px;font-size:11px;top:-5px;right:-5px}
 .studybee-logo-card{
   border-color:rgba(217,183,107,.18);
@@ -528,6 +528,6 @@ body{
 }
 @media(max-width:600px){
   .notification-bell-button{width:46px;height:46px;flex-basis:46px}
-  .notification-bell-icon{width:24px!important;height:24px!important}
+  .notification-bell-icon{width:22px!important;height:22px!important}
   .top-actions{gap:12px}
 }
