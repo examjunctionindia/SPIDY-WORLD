@@ -2,40 +2,53 @@
 
 A configurable education-app directory and learning portal.
 
-## Project status
+## Current development status
 
-Planning and repository setup. Phase 1 focuses on a public, mobile-first education apps portal. Student login and registration are intentionally out of scope for this phase.
+The public website scaffold, app directory, batch browsing/content pages, and an Owner management preview are in development.
 
-## Phase 1 overview
+The Owner page at `/owner` currently supports a browser-local preview:
+- Create learning apps and batches.
+- Build Teacher → Subject → Chapter → Class / Sheets content.
+- Save content, hide/publish batches, and delete batches.
 
-- Main public home page with configurable education app cards.
+**Important:** The local preview saves data only in the current browser's local storage. It is not authentication, not a database, and not safe for private student information or protected materials. Clearing browser data can erase the preview content. Do not use this preview for real production administration.
+
+## Database intentionally deferred
+
+The user has explicitly decided: **do not connect or create the database yet.**
+
+The Cloudflare Worker + D1 API code and schema are preparatory files only. They are not deployed, configured, or connected to the website. Owner API integration will be completed after the database setup is approved.
+
+## Phase 1 scope
+
+- Public education-app directory with configurable app cards.
 - Individual app pages with independent home sections, navigation, design settings, official links, and batch listings.
-- Search, All, Favorites, and admin-configurable categories for batches.
-- Batch overview and batch content views.
-- Default learning content flow: Teacher → Subject → Classes / Sheets.
+- Search, All, Favorites, and configurable batch categories.
+- Batch overview and content views.
+- Default content flow: Teacher → Subject → Classes / Sheets.
 - Owner-managed website and content configuration.
 - Main website notification area and configurable Telegram join link.
-- Responsive Android, tablet, and desktop layouts.
-- Animation modes: Full Smooth, Balanced, and Lite, with reduced-motion support.
+- Responsive mobile, tablet, and desktop layouts.
+- Full Smooth, Balanced, and Lite animation modes with reduced-motion support.
 
-## Planned documentation
+## Scope rules
+
+- No student login or registration in Phase 1.
+- Each app's settings and content remain independent.
+- No app-specific notifications in Phase 1.
+- Batch cards remain compact and show only the agreed fields.
+- No paid service or upgrade without the user's explicit permission.
+
+## Documentation
 
 - `PRD.md` — product requirements
 - `ARCHITECTURE.md` — system architecture
 - `Design.md` — visual and interaction design
 - `Rules.md` — project rules and coding conventions
 - `Phases.md` — development roadmap
-- `PROJECT_STRUCTURE.md` — planned folder structure
-- `Memory.md` — implementation progress notes, created after coding begins
-
-## Important scope rules
-
-- No student login or registration in Phase 1.
-- Each app's settings and content must remain independent.
-- No app-specific notifications in Phase 1.
-- Batch cards remain compact and show only the agreed fields.
-- Do not add features or alter finalized requirements without discussing them first.
+- `PROJECT_STRUCTURE.md` — folder structure
+- `Memory.md` — project progress and decisions
 
 ## Development
 
-The exact implementation stack and initial scaffold will be confirmed before coding begins.
+Next.js, React, TypeScript, Tailwind CSS, and Lucide icons. The project uses free-plan services only unless the user explicitly approves a paid option.
