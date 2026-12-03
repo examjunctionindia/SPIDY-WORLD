@@ -5,13 +5,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as apps } from '@/data/apps';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, ChevronRight } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 export default function HomePage() {
-  const [showNotifications, setShowNotifications] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);\n  const [showOwnerPanel, setShowOwnerPanel] = useState(false);
   const [showMotionSettings, setShowMotionSettings] = useState(false);
   const [motionMode, setMotionMode] = useState<MotionMode>('balanced');
   const telegramUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
@@ -74,7 +74,23 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+        <div className="owner-panel-entry">
+          <button type="button" className="owner-panel-open-button" onClick={() => setShowOwnerPanel(true)} aria-haspopup="dialog" aria-expanded={showOwnerPanel}>
+            <ShieldCheck size={16} /><span>Owner Panel</span><ChevronRight size={16} />
+          </button>
+        </div>
       </section>
+
+      {showOwnerPanel && <div className="owner-sheet-backdrop" onClick={() => setShowOwnerPanel(false)}>
+        <section className="owner-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="owner-sheet-title" onClick={event => event.stopPropagation()}>
+          <div className="owner-sheet-grabber" aria-hidden="true" />
+          <div className="owner-sheet-header"><div><span className="section-kicker">BEAT VERSE MANAGEMENT</span><h2 id="owner-sheet-title">Owner Panel</h2></div><button type="button" className="owner-sheet-close" aria-label="Close Owner Panel" onClick={() => setShowOwnerPanel(false)}><X size={18} /></button></div>
+          <p className="owner-sheet-description">Manage the Main Website, individual App Websites, and learning content.</p>
+          <Link className="owner-sheet-link" href="/owner/website" onClick={() => setShowOwnerPanel(false)}><span className="owner-sheet-link-icon"><SlidersHorizontal size={17} /></span><span><strong>Website Management</strong><small>Main Website and App Website settings</small></span><ChevronRight size={17} /></Link>
+          <Link className="owner-sheet-link" href="/owner" onClick={() => setShowOwnerPanel(false)}><span className="owner-sheet-link-icon"><BookOpen size={17} /></span><span><strong>App & Content Management</strong><small>Apps, batches, categories, teachers and learning content</small></span><ChevronRight size={17} /></Link>
+          <div className="owner-sheet-note"><ShieldCheck size={14} /><span>Management currently runs in browser preview mode. Secure Owner sign-in and shared database saving are not connected.</span></div>
+        </section>
+      </div>}
 
       <section className="join-banner studybee-about" id="about"><div className="join-icon"><BookOpen size={23} /></div><div><h3>One place. Many possibilities.</h3><p>Find your learning space with Beat Verse.</p></div><span className="banner-spark">✦</span></section>
     </main>
