@@ -9,7 +9,7 @@ import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck } from 'luc
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
-type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
+type MainPreviewSettings = { siteName?: string; tagline?: string; theme?: 'light'|'dark'|'system'; telegramUrl?: string; heroVisible?: boolean; heroTitle?: string; heroDescription?: string; heroBannerUrl?: string; aboutVisible?: boolean; aboutTitle?: string; aboutDescription?: string; appOrder?: string[]; appVisibility?:Record<string,boolean>; appCardMarks?:Record<string,string>; notifications?: {id:string;title:string;body:string;active:boolean}[] };
 type MotionMode = 'smooth' | 'balanced' | 'lite';
 
 export default function HomePage() {
