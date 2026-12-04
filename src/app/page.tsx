@@ -47,7 +47,8 @@ export default function HomePage() {
   const countedNotificationIds = useRef<Set<string>>(new Set());
   const telegramUrl = mainSettings.telegramUrl;
   // App directory is a static source asset. Visitors never fetch app cards from Supabase.
-  const visibleApps = fallbackApps.filter(app => mainSettings.appVisibility?.[app.slug] !== false);
+  const activeAppSlugs = ['selectionway', 'carrierwill', 'vidyagram', 'parmar-ssc'];
+  const visibleApps = fallbackApps.filter(app => activeAppSlugs.includes(app.slug) && mainSettings.appVisibility?.[app.slug] !== false);
   const visibleNotifications = (mainSettings.notifications || []).filter(item => item.active);
   const offerNotifications = visibleNotifications.filter(item => /offer|limited|discount|admission/i.test(`${item.title} ${item.body}`));
   const displayNotifications: MainNotification[] = [...visibleNotifications, { id: 'study-check-in', title: 'A little check-in', body: 'Kaisa hai mere bachcha? Padhai achhi chal rahi hai na, baby? 💋🤭', active: true }];
@@ -215,7 +216,7 @@ export default function HomePage() {
         <div className="app-grid studybee-logo-grid">
           {visibleApps.map((app) => (
             <article className="app-card studybee-app-card studybee-logo-card" key={app.name}>
-              <Link className="app-card-link" href={`/apps/${app.slug}`} aria-label={`Open ${app.name}`} />
+              <Link className="app-card-link" href={`/${app.slug}/`} aria-label={`Open ${app.name}`} />
               <div className="studybee-logo-frame">
                 <BuiltInAppLogo slug={app.slug} mark={mainSettings.appCardMarks?.[app.slug] || app.mark} />
 
