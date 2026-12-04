@@ -153,7 +153,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
                 <a className="batch-card-main" href={managedBatchIds.has(batch.id) ? '#managed-batch' : `/apps/${app.slug}/batches/${batch.id}`} onClick={event => { if(managedBatchIds.has(batch.id)){event.preventDefault();setSelectedManagedBatch(batch);setManagedTab('details');} }}>
                   <div className="batch-thumbnail">
                     {batch.thumbnail ? <img src={batch.thumbnail} alt="" loading="lazy" /> : <BookOpen size={30} />}
-                    <span>#{batch.batchCode || batch.id.slice(0, 8)}</span>
+                    <span>#{batch.batchCode ? batch.batchCode.replace(/^SWB-/i,'').replace(/-/g,'').slice(0,8).toUpperCase() : batch.id.slice(0,8).toUpperCase()}</span>
                   </div>
                   <div className="batch-card-info">
                     <h2>{batch.name}</h2>
