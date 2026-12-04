@@ -1129,3 +1129,60 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
     padding:8px 12px;
   }
 }
+
+
+/* Compact Book Zone badge: clean icon, tighter proportions, no text overlap. */
+.studybee-home .book-zone-pill{
+  position:relative!important;
+  z-index:10!important;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:fit-content;
+  max-width:175px;
+  padding:6px 14px;
+  background:rgba(28,12,36,.96);
+  isolation:isolate;
+}
+.studybee-home .book-zone-icon{
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#e58ade;
+}
+.studybee-home .book-zone-icon svg{
+  width:17px;
+  height:17px;
+  display:block;
+}
+.studybee-home .book-zone-copy{
+  min-width:0;
+  gap:3px;
+  line-height:1.1;
+}
+.studybee-home .book-zone-label{
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.studybee-home .book-zone-copy strong{
+  font-size:12px;
+  font-weight:600;
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{
+    gap:8px;
+    padding:6px 14px;
+    max-width:175px;
+  }
+  .studybee-home .book-zone-icon{width:18px;height:18px;flex-basis:18px}
+  .studybee-home .book-zone-copy strong{font-size:11.5px}
+}
