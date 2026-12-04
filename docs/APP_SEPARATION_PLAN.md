@@ -33,3 +33,11 @@ The main BEAT VERSE app card can then link to the independent app URL. The origi
 
 ## Important implementation note
 This document records the agreed architecture. It does not itself create a database, move existing browser-local data, or make the apps independent. Those require separate implementation and testing when the shared database/content-management phase is built.
+
+## App-specific management access
+- Each active app has its own independent management area and its own separate password/access credential. SelectionWay, CarrierWill, Vidyagram and Parmar SSC credentials must not be shared by default.
+- Opening an app's full Website Management or Content Management requires that app's credential. After successful authentication, the session and every read/write operation are restricted to that app's stable `app_id`.
+- The main Owner Panel remains the central overview: show each app's status and useful summary, and provide only agreed essential quick actions (for example app show/hide, status and visitor preview). It is not a replacement for the app-specific management login.
+- Main Panel quick actions must not bypass the app's access control for full settings or content edits. Any master-owner recovery/reset flow must be authenticated and auditable.
+- Passwords must never be stored in plain text, localStorage, or public app settings. Use server-side authentication, secure password hashing/session handling, and server/database authorization checks. Hiding a route or button alone is not security.
+- Keep the app-specific management credential/configuration separate by `app_id`, so an app can later move to its own website without sharing another app's access.
