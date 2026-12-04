@@ -36,7 +36,11 @@ This document records the agreed architecture. It does not itself create a datab
 
 ## App-specific management access
 - Each active app has its own independent management area and its own separate password/access credential. SelectionWay, CarrierWill, Vidyagram and Parmar SSC credentials must not be shared by default.
-- Opening an app's full Website Management or Content Management requires that app's credential. After successful authentication, the session and every read/write operation are restricted to that app's stable `app_id`.
+- There are exactly two agreed entry paths to an app's management:
+  1. **Main Owner Panel:** select an app, enter that app's password, then open its management.
+  2. **That app's Visitor Home:** use the Owner-only Management option, enter the same app password, then open its management.
+- There will be **no direct Management URL entry path**. The app's Visitor Home is the second entry point.
+- Both entry paths lead to the same app-specific management and use the same app password/session. After authentication, every read/write operation must be restricted to that app's stable `app_id`.
 - The main Owner Panel remains the central overview: show each app's status and useful summary, and provide only agreed essential quick actions (for example app show/hide, status and visitor preview). It is not a replacement for the app-specific management login.
 - Main Panel quick actions must not bypass the app's access control for full settings or content edits. Any master-owner recovery/reset flow must be authenticated and auditable.
 - Passwords must never be stored in plain text, localStorage, or public app settings. Use server-side authentication, secure password hashing/session handling, and server/database authorization checks. Hiding a route or button alone is not security.
