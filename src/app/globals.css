@@ -1023,3 +1023,6 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
   .studybee-home .studybee-chill-zone::before,
   .studybee-home .chill-zone-spark{animation:none!important}
 }
+
+/* Book Zone occupies the former brand/logo position in the top bar. */
+.studybee-home .book-zone-header{margin:0!important;flex:0 0 auto}
