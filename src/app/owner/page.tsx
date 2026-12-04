@@ -208,42 +208,7 @@ export default function OwnerPanelPage(){
             <button className={appTab==='content'?'motion-option selected':'motion-option'} onClick={()=>{setAppTab('content');setMessage('');}}>App Content Management</button>
           </div>
         </section>
-        {appTab==='website'?<AppWebsiteManagement appId={currentApp.id} appName={currentApp.name}/>:<>
-          <section className="owner-panel">
-            <div className="owner-panel-title"><h2>Categories</h2><span>{appCategories.length}</span></div>
-            <form className="owner-form" onSubmit={e=>{e.preventDefault();addCategory();}}><label>New category<input value={newCategory} onChange={e=>setNewCategory(e.target.value)} placeholder="SSC, Railway, Police…" maxLength={120}/></label><button className="owner-primary" disabled={!newCategory.trim()}><Plus size={14}/> Add category</button></form>
-            <div className="owner-category-list">{appCategories.map(category=><div className="owner-category-chip" key={category}><span>{category}</span><button className="owner-delete" type="button" onClick={()=>{if(window.confirm('Remove this category?'))saveCategories(appCategories.filter(x=>x!==category));}}><Trash2 size={13}/></button></div>)}</div>
-          </section>
-          <section className="owner-panel owner-batch-panel">
-            <div className="owner-panel-title"><h2>Batch Management</h2><span>{batches.length}</span></div><p className="owner-muted">New batches are Hidden by default. Add content before publishing.</p>
-            <form className="owner-form" onSubmit={createBatch}>
-              <label>Batch name<input required maxLength={180} value={batchForm.name} onChange={e=>setBatchForm({...batchForm,name:e.target.value})}/></label>
-              <label>Category<select value={batchForm.category} onChange={e=>setBatchForm({...batchForm,category:e.target.value})}><option value="General">General</option>{appCategories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
-              <label>Thumbnail URL<input type="url" value={batchForm.thumbnail} onChange={e=>setBatchForm({...batchForm,thumbnail:e.target.value})}/></label>
-              <label>Description<textarea value={batchForm.description} onChange={e=>setBatchForm({...batchForm,description:e.target.value})}/></label>
-              <div className="owner-form-row"><label>Original price<input type="number" min="0" value={batchForm.originalPrice} onChange={e=>setBatchForm({...batchForm,originalPrice:e.target.value})}/></label><label>Discounted price<input type="number" min="0" value={batchForm.discountedPrice} onChange={e=>setBatchForm({...batchForm,discountedPrice:e.target.value})}/></label></div>
-              <button className="owner-primary" disabled={busy}>Create hidden batch</button>
-            </form>
-            <div className="owner-batch-list"><h3>Existing Batches</h3>{batches.map(batch=><div className={selectedBatch===batch.id?'owner-batch-item selected':'owner-batch-item'} key={batch.id}>
-              <button className="owner-batch-select" onClick={()=>setSelectedBatch(batch.id)}><strong>{batch.name}</strong><small>{batch.category} · {batch.active?'Published':'Hidden'}</small></button>
-              <button className="owner-status-toggle" disabled={busy} onClick={async()=>{setBusy(true);try{await api('/api/owner/batches/'+batch.id,{method:'PATCH',body:JSON.stringify({active:!batch.active})});setMessage(batch.active?'Batch hidden.':'Batch published.');await loadBatches(selectedApp);}catch(e){setErrorText(e instanceof Error?e.message:'Batch visibility update failed.');}finally{setBusy(false);}}}>{batch.active?'Hide':'Publish'}</button>
-              <button className="owner-delete" disabled={busy} aria-label={'Delete '+batch.name} onClick={()=>void deleteBatch(batch.id)}><Trash2 size={14}/></button>
-            </div>)}</div>
-          </section>
-          {currentBatch&&<section className="owner-panel owner-overview-editor"><div className="owner-panel-title"><h2>Batch Overview</h2><span>Selected batch</span></div>
-            <form className="owner-form" onSubmit={saveBatchOverview}>
-              <label>Batch name<input required value={overviewForm.name} onChange={e=>setOverviewForm({...overviewForm,name:e.target.value})}/></label>
-              <label>Category<select value={overviewForm.category} onChange={e=>setOverviewForm({...overviewForm,category:e.target.value})}><option value="General">General</option>{appCategories.map(c=><option key={c} value={c}>{c}</option>)}</select></label>
-              <label>Thumbnail URL<input type="url" value={overviewForm.thumbnail} onChange={e=>setOverviewForm({...overviewForm,thumbnail:e.target.value})}/></label>
-              <label>Description<textarea value={overviewForm.description} onChange={e=>setOverviewForm({...overviewForm,description:e.target.value})}/></label>
-              <div className="owner-form-row"><label>Original price<input type="number" min="0" value={overviewForm.originalPrice} onChange={e=>setOverviewForm({...overviewForm,originalPrice:e.target.value})}/></label><label>Discounted price<input type="number" min="0" value={overviewForm.discountedPrice} onChange={e=>setOverviewForm({...overviewForm,discountedPrice:e.target.value})}/></label></div>
-              <button className="owner-primary" disabled={busy}><Save size={14}/> Save Batch Overview</button>
-            </form>
-          </section>}
-          <section className="owner-panel owner-content-management"><div className="owner-panel-title"><h2>Study Content</h2><span>{currentBatch?.name||'Select a batch'}</span></div>
-            {!currentBatch?<div className="owner-alert">Select a batch above to manage Teachers, Subjects, Chapters, Classes, Sheets, Notes and links.</div>:<OwnerContentEditor key={currentBatch.id} batchId={currentBatch.id} batchName={currentBatch.name} initialContent={currentBatch.content||{teachers:[]}} onSaved={()=>void loadBatches(selectedApp)}/>}
-          </section>
-        </>}
+        {appTab==='website'?<AppWebsiteManagement appId={currentApp.id} appName={currentApp.name}/>:<section className="owner-panel owner-content-management"><div className="owner-panel-title"><h2>Content Management</h2><span>App Content</span></div><p className="owner-muted">Content Management ka section tayyar hai. Iske andar ke modules aur fields baad mein final karke add kiye jayenge.</p></section>}
       </>}
     </>}
   </main>;
