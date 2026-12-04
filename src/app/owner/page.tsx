@@ -6,6 +6,7 @@ import { ArrowLeft, BookOpen, Plus, RefreshCw, ShieldCheck, Trash2, Save } from 
 import OwnerContentEditor from './ContentEditor';
 import AppWebsiteManagement from './AppWebsiteManagement';
 import { dbRequest, readSession } from '@/lib/beatverse-db';
+import { readAppScopedJSON, writeAppScopedJSON } from '@/lib/app-scoped-storage';
 import { learningApps } from '@/data/apps';
 import type { BatchTeacher } from '@/data/batches';
 
@@ -98,11 +99,11 @@ export default function OwnerPanelPage(){
     try{const saved=JSON.parse(localStorage.getItem('beat-verse-main-website-settings-v1')||'null');if(saved)setMain({telegramUrl:saved.telegramUrl||'',notifications:Array.isArray(saved.notifications)?saved.notifications:[],appVisibility:saved.appVisibility||{}});}catch{}
     const session=readSession();if(session?.access_token)dbRequest<Array<{telegram_url:string|null;notifications:MainNotice[];app_visibility:Record<string,boolean>}>>('beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true').then(rows=>{if(rows[0]){const appVisibility=rows[0].app_visibility||{};setMain({telegramUrl:rows[0].telegram_url||'',notifications:rows[0].notifications||[],appVisibility});setApps(current=>current.map(app=>({...app,active:appVisibility[app.slug]===false?0:1})));}}).catch(()=>{});
   },[]);
-  useEffect(()=>{if(!selectedApp)return;try{const all=JSON.parse(localStorage.getItem('beat-verse-app-categories-v1')||'{}') as Record<string,string[]>;setAppCategories(Array.isArray(all[selectedApp])?all[selectedApp]:[]);}catch{setAppCategories([]);}},[selectedApp]);
+  useEffect(()=>{if(!selectedApp)return;setAppCategories(readAppScopedJSON<string[]>(selectedApp,'categories',[], 'beat-verse-app-categories-v1'));},[selectedApp]);
   useEffect(()=>{void loadBatches(selectedApp);},[selectedApp]);
   useEffect(()=>{const batch=batches.find(item=>item.id===selectedBatch);if(batch)setOverviewForm({name:batch.name,category:batch.category||'',description:batch.description||'',thumbnail:batch.thumbnail||'',originalPrice:batch.originalPrice==null?'':String(batch.originalPrice),discountedPrice:batch.discountedPrice==null?'':String(batch.discountedPrice)});},[selectedBatch,batches]);
 
-  function saveCategories(next:string[]){setAppCategories(next);try{const all=JSON.parse(localStorage.getItem('beat-verse-app-categories-v1')||'{}') as Record<string,string[]>;all[selectedApp]=next;localStorage.setItem('beat-verse-app-categories-v1',JSON.stringify(all));}catch{setErrorText('Could not save categories in this browser.');}}
+  function saveCategories(next:string[]){setAppCategories(next);try{writeAppScopedJSON(selectedApp,'categories',next);}catch{setErrorText('Could not save categories in this browser.');}}
   function addCategory(){const value=newCategory.trim();if(!value)return;if(appCategories.some(item=>item.toLowerCase()===value.toLowerCase())){setErrorText('Category already exists for this app.');return;}saveCategories([...appCategories,value]);setNewCategory('');setMessage('App category added (browser preview).');}
   function deleteCategory(value:string){if(!window.confirm('Remove this category? Existing batches using it will be moved to General.'))return;saveCategories(appCategories.filter(item=>item!==value));const data=demoRead();data.batches=data.batches.map(batch=>batch.appId===selectedApp&&batch.category===value?{...batch,category:'General'}:batch);demoWrite(data);setBatches(current=>current.map(batch=>batch.category===value?{...batch,category:'General'}:batch));setOverviewForm(current=>current.category===value?{...current,category:'General'}:current);setBatchForm(current=>current.category===value?{...current,category:'General'}:current);}
 
