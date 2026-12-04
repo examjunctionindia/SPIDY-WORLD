@@ -1081,3 +1081,19 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
 @media(prefers-reduced-motion:reduce){
   .studybee-home .book-zone-pill{transition:none!important}
 }
+
+
+/* BEAT VERSE gold welcome theme */
+body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(190,139,42,.13),transparent 42%),radial-gradient(ellipse at 8% 35%,rgba(130,91,25,.055),transparent 34%);background-attachment:fixed}
+.studybee-home{background:transparent}
+.studybee-home .topbar{border-bottom-color:rgba(245,185,66,.13)}
+.studybee-home .notification-bell-button{width:42px;height:42px;flex-basis:42px;border-color:rgba(245,185,66,.28);background:linear-gradient(145deg,#201b11,#11100d);color:#f5b942;box-shadow:0 0 13px rgba(245,185,66,.08)}
+.studybee-home .studybee-hero{background:radial-gradient(ellipse at 50% 5%,rgba(245,185,66,.12),transparent 58%)}
+.studybee-home .hero-logo-wrap{margin-bottom:24px}
+.studybee-home .hero-logo-book{width:94px;height:94px;border-radius:50%;border:2px solid #e0a836;background:radial-gradient(circle at 32% 20%,#ffe7a0,#d59b35 58%,#704619);color:#34220c;box-shadow:0 0 0 6px rgba(0,0,0,.38),0 0 28px rgba(245,185,66,.25),inset 0 2px 7px rgba(255,255,255,.32)}
+.studybee-home .studybee-hero h1{display:flex;flex-direction:column;gap:3px;margin:0 auto 14px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,7vw,62px);line-height:1.08;letter-spacing:-1.4px;font-weight:700}
+.studybee-home .studybee-hero h1 .hero-welcome-line{color:#fff}
+.studybee-home .studybee-hero h1 .hero-brand-line{color:#f5b942}
+.studybee-home .studybee-hero p.hero-free-tagline{font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:.2px;color:#b9b5ac}
+.studybee-home .hero-free-tagline strong{color:#f5b942;font-weight:800}
+@media(max-width:600px){.studybee-home .hero-logo-book{width:86px;height:86px}.studybee-home .studybee-hero h1{font-size:43px;line-height:1.12}.studybee-home .studybee-hero p.hero-free-tagline{font-size:13px}}
