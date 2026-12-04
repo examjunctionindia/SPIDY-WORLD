@@ -1192,7 +1192,7 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
 }
 
 
-/* Book Zone — compact CHILL ZONE-style fixed corner pill. */
+/* Book Zone — extra-compact fixed corner pill. */
 .studybee-home .book-zone-pill{
   position:fixed!important;
   top:max(14px,env(safe-area-inset-top));
@@ -1201,20 +1201,20 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
   box-sizing:border-box;
   display:inline-flex;
   align-items:center;
+  gap:6px;
   width:fit-content;
-  max-width:calc(100vw - 90px);
-  gap:7px;
-  padding:5px 12px;
+  max-width:calc(100vw - 84px);
+  padding:4px 10px;
   border:1.5px solid #a8329e;
   border-radius:999px;
-  background:rgba(36,14,46,.94);
-  box-shadow:0 0 12px rgba(168,50,158,.45);
+  background:rgba(34,12,44,.94);
+  box-shadow:0 0 10px rgba(168,50,158,.45);
   isolation:isolate;
 }
 .studybee-home .book-zone-icon{
-  width:16px;
-  height:16px;
-  flex:0 0 16px;
+  width:15px;
+  height:15px;
+  flex:0 0 15px;
   display:grid;
   place-items:center;
   padding:0;
@@ -1224,8 +1224,8 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
   color:#e58ade;
 }
 .studybee-home .book-zone-icon svg{
-  width:16px;
-  height:16px;
+  width:15px;
+  height:15px;
   display:block;
 }
 .studybee-home .book-zone-copy{
@@ -1233,17 +1233,18 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
   display:flex;
   flex-direction:column;
   gap:2px;
-  line-height:1.08;
+  line-height:1.05;
 }
 .studybee-home .book-zone-label{
-  font-size:8.75px;
-  font-weight:800;
-  letter-spacing:.85px;
-  line-height:1.1;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.5px;
+  line-height:1.05;
+  text-transform:uppercase;
   color:#e58ade;
 }
 .studybee-home .book-zone-copy strong{
-  font-size:11.25px;
+  font-size:10.5px;
   font-weight:600;
   line-height:1.1;
   color:#fff;
@@ -1253,15 +1254,15 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
   .studybee-home .book-zone-pill{
     top:max(12px,env(safe-area-inset-top));
     left:max(12px,env(safe-area-inset-left));
-    gap:7px;
-    padding:5px 12px;
+    gap:6px;
+    padding:4px 10px;
     max-width:calc(100vw - 84px);
   }
   .studybee-home .book-zone-icon,
   .studybee-home .book-zone-icon svg{
-    width:16px;
-    height:16px;
+    width:15px;
+    height:15px;
   }
-  .studybee-home .book-zone-icon{flex-basis:16px}
-  .studybee-home .book-zone-copy strong{font-size:11px}
+  .studybee-home .book-zone-icon{flex-basis:15px}
+  .studybee-home .book-zone-copy strong{font-size:10.5px}
 }
