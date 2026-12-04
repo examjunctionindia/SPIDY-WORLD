@@ -165,7 +165,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
                           {batch.originalPrice !== undefined && batch.originalPrice > batch.discountedPrice && <del>₹{batch.originalPrice.toLocaleString('en-IN')}</del>}
                         </>
                       ) : batch.originalPrice !== undefined ? (
-                        <strong>₹{batch.originalPrice.toLocaleString('en-IN')}</strong>
+                        <strong>{batch.originalPrice===0?'Free':`₹${batch.originalPrice.toLocaleString('en-IN')}`}</strong>
                       ) : <strong>Free</strong>}
                     </div>
                     <span className="batch-access">Access Batch <ChevronRight size={16} /></span>
