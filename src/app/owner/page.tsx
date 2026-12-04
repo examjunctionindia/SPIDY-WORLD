@@ -86,7 +86,7 @@ export default function OwnerPanelPage(){
   async function loadApps(){
     setLoading(true);setErrorText('');
     try{const result=await api<{apps:AppItem[]}>('/api/owner/apps');const source=Array.isArray(result.apps)&&result.apps.length?result.apps:defaultOwnerApps();const list=source.map(app=>({...app,active:main.appVisibility?.[app.slug]===false?0:1}));setApps(list);setSelectedApp(current=>list.some(app=>app.id===current)?current:list[0]?.id||'');}
-    catch(e){setErrorText(e instanceof Error?e.message:'Could not load Owner data. Check Cloudflare Access and API setup.');}
+    catch(e){const fallback=defaultOwnerApps().map(app=>({...app,active:main.appVisibility?.[app.slug]===false?0:1}));setApps(fallback);setSelectedApp(current=>fallback.some(app=>app.id===current)?current:fallback[0]?.id||'');setErrorText('App List is using built-in app entries because the app API could not be reached. Show/Hide is saved through Main Website Settings.');}
     finally{setLoading(false);}
   }
   async function loadBatches(appId:string){
