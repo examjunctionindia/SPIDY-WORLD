@@ -6,6 +6,7 @@ import { ArrowLeft, BookOpen, ChevronRight, Heart, Search } from 'lucide-react';
 import { getLearningApp } from '@/data/apps';
 import { learningBatches, type LearningBatch, type BatchTeacher } from '@/data/batches';
 import BatchContentClient from './[batchId]/content/BatchContentClient';
+import { readAppScopedJSON } from '@/lib/app-scoped-storage';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
 const FAVORITES_FILTER = 'Favorites';
@@ -23,8 +24,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
 
   useEffect(() => {
     try {
-      const appSettings = JSON.parse(window.localStorage.getItem('beat-verse-app-website-settings-v1') || '{}') as Record<string,typeof appWebsiteSettings>;
-      setAppWebsiteSettings(appSettings[appSlug] || {});
+      setAppWebsiteSettings(readAppScopedJSON<typeof appWebsiteSettings>(appSlug,'website-settings',{},'beat-verse-app-website-settings-v1'));
     } catch { setAppWebsiteSettings({}); }
   }, [appSlug]);
 
@@ -38,8 +38,8 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
 
   useEffect(() => {
     try {
-      const savedCategories = JSON.parse(window.localStorage.getItem('beat-verse-app-categories-v1') || '{}') as Record<string, string[]>;
-      setManagedCategories(Array.isArray(savedCategories[appSlug]) ? savedCategories[appSlug] : []);
+      const savedCategories = readAppScopedJSON<string[]>(appSlug,'categories',[],'beat-verse-app-categories-v1');
+      setManagedCategories(Array.isArray(savedCategories) ? savedCategories : []);
     } catch { setManagedCategories([]); }
   }, [appSlug]);
 
@@ -103,9 +103,6 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
 
   const directorySection = (
     <section className={`app-batches batch-directory${embedded ? ' embedded-batch-directory' : ''}`}>
-      {appWebsiteSettings.bannerUrl && <div className="managed-app-banner"><img src={appWebsiteSettings.bannerUrl} alt={app.name} /></div>}
-      {(appWebsiteSettings.tagline || appWebsiteSettings.intro) && <section className="managed-app-intro"><span className="section-kicker">{app.name.toUpperCase()}</span>{appWebsiteSettings.tagline && <h1>{appWebsiteSettings.tagline}</h1>}{appWebsiteSettings.intro && <p>{appWebsiteSettings.intro}</p>}</section>}
-      {appWebsiteSettings.sections?.filter(section=>section.visible&&section.title.trim()).map(section=><section className="managed-app-sections" key={section.id}><h2>{section.title}</h2></section>)}
       <div className="section-heading">
         <div>
           <span className="section-kicker">{embedded ? 'BATCHES & COURSES' : app.name.toUpperCase()}</span>
