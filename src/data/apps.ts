@@ -3,6 +3,7 @@ export type LearningApp = {
   slug: string;
   tag: string;
   mark: string;
+  logo?: string;
   tone: string;
   description: string;
   intro: string;
@@ -12,10 +13,10 @@ export type LearningApp = {
 // Public app directory reconstructed from the supplied Study Bee screenshots.
 // The four currently active apps are kept at the top; remaining apps stay below.
 export const learningApps: LearningApp[] = [
-  { name: 'SelectionWay', slug: 'selectionway', tag: 'Competitive Exams', mark: 'SW', tone: 'violet', description: 'Focused preparation for your next selection.', intro: 'A dedicated learning space for exam preparation and study resources.', highlights: ['Exam-focused learning', 'Batch and course directory', 'Study resources'] },
-  { name: 'CarrierWill', slug: 'carrierwill', tag: 'Career & Exams', mark: 'CW', tone: 'blue', description: 'Explore career guidance and exam preparation resources.', intro: 'A dedicated learning space for career-focused preparation and study resources.', highlights: ['Career guidance', 'Exam preparation', 'Study resources'] },
-  { name: 'Vidyagram', slug: 'vidyagram', tag: 'Education', mark: 'VG', tone: 'green', description: 'Explore educational courses and learning resources.', intro: 'A dedicated space to discover educational content and learning resources.', highlights: ['Educational content', 'Courses and classes', 'Study resources'] },
-  { name: 'Parmar SSC', slug: 'parmar-ssc', tag: 'SSC Preparation', mark: 'PS', tone: 'gold', description: 'Explore SSC exam preparation and study resources.', intro: 'A dedicated learning space for SSC preparation and related study resources.', highlights: ['SSC preparation', 'Courses and batches', 'Study resources'] },
+  { name: 'SelectionWay', slug: 'selectionway', logo: '/app-logos/selectionway.svg', tag: 'Competitive Exams', mark: 'SW', tone: 'violet', description: 'Focused preparation for your next selection.', intro: 'A dedicated learning space for exam preparation and study resources.', highlights: ['Exam-focused learning', 'Batch and course directory', 'Study resources'] },
+  { name: 'CarrierWill', slug: 'carrierwill', logo: '/app-logos/carrierwill.svg', tag: 'Career & Exams', mark: 'CW', tone: 'blue', description: 'Explore career guidance and exam preparation resources.', intro: 'A dedicated learning space for career-focused preparation and study resources.', highlights: ['Career guidance', 'Exam preparation', 'Study resources'] },
+  { name: 'Vidyagram', slug: 'vidyagram', logo: '/app-logos/vidyagram.svg', tag: 'Education', mark: 'VG', tone: 'green', description: 'Explore educational courses and learning resources.', intro: 'A dedicated space to discover educational content and learning resources.', highlights: ['Educational content', 'Courses and classes', 'Study resources'] },
+  { name: 'Parmar SSC', slug: 'parmar-ssc', logo: '/app-logos/parmar-ssc.svg', tag: 'SSC Preparation', mark: 'PS', tone: 'gold', description: 'Explore SSC exam preparation and study resources.', intro: 'A dedicated learning space for SSC preparation and related study resources.', highlights: ['SSC preparation', 'Courses and batches', 'Study resources'] },
   { name: 'Physics Wallah', slug: 'physics-wallah', tag: 'School & Exams', mark: 'PW', tone: 'blue', description: 'Explore classes, batches and study material.', intro: 'Explore learning information and available study resources in one place.', highlights: ['Learning programs', 'Batch directory', 'Study material'] },
   { name: 'Mission Jeet', slug: 'mission-jeet', tag: 'Exam Preparation', mark: 'MJ', tone: 'green', description: 'Structured learning for ambitious students.', intro: 'A learning space organized around preparation, classes and resources.', highlights: ['Exam preparation', 'Classes and lessons', 'Learning resources'] },
   { name: 'Next Topper', slug: 'next-topper', tag: 'School Learning', mark: 'NT', tone: 'orange', description: 'Learn concepts and prepare with confidence.', intro: 'A simple place to discover school learning content and courses.', highlights: ['School learning', 'Course directory', 'Study support'] },
