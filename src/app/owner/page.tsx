@@ -13,7 +13,7 @@ type AppItem = { id:string; slug:string; name:string; tag:string; description:st
 type BatchContent = { teachers: BatchTeacher[] };
 type BatchItem = { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:BatchContent };
 type MainNotice = { id:string; title:string; body:string; active:boolean };
-type MainSettings = { telegramUrl:string; notifications:MainNotice[] };
+type MainSettings = { telegramUrl:string; notifications:MainNotice[]; appVisibility:Record<string,boolean> };
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
 const DEMO_KEY='beat-verse-owner-demo-v1';
@@ -81,11 +81,11 @@ export default function OwnerPanelPage(){
   const [newCategory,setNewCategory]=useState('');
   const [view,setView]=useState<'main'|'app'>('main');
   const [appTab,setAppTab]=useState<'website'|'content'>('website');
-  const [main,setMain]=useState<MainSettings>({telegramUrl:'',notifications:[]});
+  const [main,setMain]=useState<MainSettings>({telegramUrl:'',notifications:[],appVisibility:{}});
 
   async function loadApps(){
     setLoading(true);setErrorText('');
-    try{const result=await api<{apps:AppItem[]}>('/api/owner/apps');setApps(result.apps);setSelectedApp(current=>result.apps.some(app=>app.id===current)?current:result.apps[0]?.id||'');}
+    try{const result=await api<{apps:AppItem[]}>('/api/owner/apps');const source=Array.isArray(result.apps)&&result.apps.length?result.apps:defaultOwnerApps();const list=source.map(app=>({...app,active:main.appVisibility?.[app.slug]===false?0:1}));setApps(list);setSelectedApp(current=>list.some(app=>app.id===current)?current:list[0]?.id||'');}
     catch(e){setErrorText(e instanceof Error?e.message:'Could not load Owner data. Check Cloudflare Access and API setup.');}
     finally{setLoading(false);}
   }
@@ -95,8 +95,8 @@ export default function OwnerPanelPage(){
     catch(e){setErrorText(e instanceof Error?e.message:'Could not load batches.');}
   }
   useEffect(()=>{void loadApps();
-    try{const saved=JSON.parse(localStorage.getItem('beat-verse-main-website-settings-v1')||'null');if(saved)setMain({telegramUrl:saved.telegramUrl||'',notifications:Array.isArray(saved.notifications)?saved.notifications:[]});}catch{}
-    const session=readSession();if(session?.access_token)dbRequest<Array<{telegram_url:string|null;notifications:MainNotice[]}>>('beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true').then(rows=>{if(rows[0])setMain({telegramUrl:rows[0].telegram_url||'',notifications:rows[0].notifications||[]});}).catch(()=>{});
+    try{const saved=JSON.parse(localStorage.getItem('beat-verse-main-website-settings-v1')||'null');if(saved)setMain({telegramUrl:saved.telegramUrl||'',notifications:Array.isArray(saved.notifications)?saved.notifications:[],appVisibility:saved.appVisibility||{}});}catch{}
+    const session=readSession();if(session?.access_token)dbRequest<Array<{telegram_url:string|null;notifications:MainNotice[];app_visibility:Record<string,boolean>}>>('beat_verse_main_settings?select=telegram_url,notifications,app_visibility&singleton=eq.true').then(rows=>{if(rows[0]){const appVisibility=rows[0].app_visibility||{};setMain({telegramUrl:rows[0].telegram_url||'',notifications:rows[0].notifications||[],appVisibility});setApps(current=>current.map(app=>({...app,active:appVisibility[app.slug]===false?0:1})));}}).catch(()=>{});
   },[]);
   useEffect(()=>{if(!selectedApp)return;try{const all=JSON.parse(localStorage.getItem('beat-verse-app-categories-v1')||'{}') as Record<string,string[]>;setAppCategories(Array.isArray(all[selectedApp])?all[selectedApp]:[]);}catch{setAppCategories([]);}},[selectedApp]);
   useEffect(()=>{void loadBatches(selectedApp);},[selectedApp]);
@@ -109,16 +109,25 @@ export default function OwnerPanelPage(){
   async function saveMainSettings(){
     setBusy(true);setMessage('');setErrorText('');
     try{localStorage.setItem('beat-verse-main-website-settings-v1',JSON.stringify(main));const session=readSession();
-      if(session?.access_token){await dbRequest('beat_verse_main_settings?on_conflict=singleton',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({singleton:true,telegram_url:main.telegramUrl.trim()||null,notifications:main.notifications})},session.access_token);setMessage('Main Website Management saved.');}
-      else setMessage('Saved in browser preview only. Owner database session is not connected.');
+      if(session?.access_token){await dbRequest('beat_verse_main_settings?on_conflict=singleton',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({singleton:true,telegram_url:main.telegramUrl.trim()||null,notifications:main.notifications,app_visibility:main.appVisibility})},session.access_token);setMessage('Main Website Management saved.');}
+      else setMessage('Saved in this browser only. Owner database session is not connected.');
     }catch{setErrorText('Save failed. Check Owner permissions and Supabase connection.');}finally{setBusy(false);}
   }
   function addMainNotice(){setMain(current=>({...current,notifications:[...current.notifications,{id:crypto.randomUUID(),title:'',body:'',active:true}]}));}
   function patchMainNotice(id:string,patch:Partial<MainNotice>){setMain(current=>({...current,notifications:current.notifications.map(n=>n.id===id?{...n,...patch}:n)}));}
   async function toggleMainApp(app:AppItem){
     setBusy(true);setErrorText('');setMessage('');
-    try{await api('/api/owner/apps/'+app.id,{method:'PATCH',body:JSON.stringify({active:app.active?0:1})});setMessage(app.active?'App hidden from Main Website.':'App shown on Main Website.');await loadApps();}
-    catch(e){setErrorText(e instanceof Error?e.message:'App visibility update failed.');}finally{setBusy(false);}
+    const nextVisibility={...main.appVisibility,[app.slug]:!Boolean(app.active)};
+    const nextMain={...main,appVisibility:nextVisibility};
+    try{
+      setMain(nextMain);
+      setApps(current=>current.map(item=>item.slug===app.slug?{...item,active:app.active?0:1}:item));
+      localStorage.setItem('beat-verse-main-website-settings-v1',JSON.stringify(nextMain));
+      const session=readSession();
+      if(session?.access_token){await dbRequest('beat_verse_main_settings?on_conflict=singleton',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({singleton:true,telegram_url:main.telegramUrl.trim()||null,notifications:main.notifications,app_visibility:nextVisibility})},session.access_token);setMessage(app.active?'App hidden from Main Website.':'App shown on Main Website.');}
+      else setMessage('Visibility updated in this browser preview only. Owner database session is not connected.');
+    }catch(e){setErrorText(e instanceof Error?e.message:'App visibility update failed.');}
+    finally{setBusy(false);}
   }
   function exportPreviewData(){
     const data=demoRead();
