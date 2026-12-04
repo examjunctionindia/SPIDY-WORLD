@@ -5,6 +5,7 @@ export type Subject = { id: string; title: string; chapters: Chapter[]; sheets: 
 export type BatchTeacher = { id: string; name: string; subjects: Subject[]; active?: boolean; order?: number };
 export type LearningBatch = {
   id: string;
+  batchCode?: string;
   appSlug: string;
   name: string;
   thumbnail?: string;
