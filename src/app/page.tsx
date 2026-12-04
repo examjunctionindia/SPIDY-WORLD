@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, NotebookText, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight, Heart } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, NotebookText, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight, Heart } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
