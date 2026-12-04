@@ -34,3 +34,28 @@ export async function signInOwner(email:string,password:string):Promise<OwnerSes
   if(data.user?.app_metadata?.role!=='owner') throw new Error('This account is not assigned Owner role. Contact the project owner.');
   const session=data as OwnerSession; saveSession(session); return session;
 }
+export async function signInAppManager(email:string,password:string,appSlug:string):Promise<OwnerSession>{
+  const response=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{
+    method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({email,password})
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.msg || data.message || 'Login failed');
+  const role=data.user?.app_metadata?.role;
+  const assignedApp=data.user?.app_metadata?.app_slug;
+  if(role!=='app_manager'||assignedApp!==appSlug){
+    await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${data.access_token}`}});
+    throw new Error('This account is not authorized to manage this app.');
+  }
+  const session=data as OwnerSession; saveSession(session); return session;
+}
+export async function signOutOwner(){
+  const session=readSession();
+  if(session?.access_token){
+    try{await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`}});}catch{}
+  }
+  saveSession(null);
+}
+export function isAppManager(session:OwnerSession|null,appSlug:string){
+  return Boolean(session?.user?.app_metadata?.role==='app_manager'&&session.user.app_metadata.app_slug===appSlug);
+}
