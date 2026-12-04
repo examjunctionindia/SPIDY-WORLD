@@ -161,12 +161,9 @@ export default function HomePage() {
         <div className="studybee-hero-inner">
           <div className="hero-logo-wrap" aria-label="Beat Verse logo">
             <span className="hero-logo-book beatverse-hero-bee"><LibraryBig size={48} strokeWidth={1.7} /></span>
-            <div className="hero-logo-wordmark">{mainSettings.siteName || 'BEAT VERSE'}</div>
-            <span className="hero-logo-tagline">{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</span>
           </div>
-          <div className="eyebrow studybee-welcome"><Sparkles size={13} /> WELCOME TO {mainSettings.siteName || 'BEAT VERSE'}</div>
-          <h1>{mainSettings.heroTitle || 'Welcome to Beat Verse'}</h1>
-          <p>{mainSettings.heroDescription || 'One place. Many possibilities. Learn, grow and achieve—at your own pace.'}</p>
+          <h1><span className="hero-welcome-line">Welcome to</span><span className="hero-brand-line">BEAT VERSE</span></h1>
+          <p className="hero-free-tagline">Education Must Be <strong>Free</strong> For Everyone</p>
         </div>
       </section>}
 
