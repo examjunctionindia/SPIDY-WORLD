@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {ArrowLeft,ExternalLink,Eye,LogOut,ShieldCheck,Target} from 'lucide-react';
 import {signOutAppManager,verifyAppManagerSession} from '@/lib/beatverse-db';
+import SelectionWayContentManager from './SelectionWayContentManager';
 
 export default function SelectionWayManagerDashboard(){
   const router=useRouter();
@@ -22,10 +23,10 @@ export default function SelectionWayManagerDashboard(){
       <div className="owner-website-preview"><iframe title="SelectionWay Visitor Home" src="/selectionway/" loading="lazy" style={{width:'100%',minHeight:'520px',border:'1px solid var(--line,#ddd)',borderRadius:'14px',background:'#fff'}}/></div>
     </section>
     <section className="owner-panel">
-      <div className="owner-panel-title"><h2>Content Management</h2><span>Next secure module</span></div>
-      <p className="owner-muted">Category aur Batch Management ko enable karne se pehle SelectionWay ke liye database-level app scope aur access policies configure karni hain. Isliye abhi editing controls activate nahi kiye gaye.</p>
-      <div className="owner-alert demo-notice">SelectionWay content is not yet connected to this manager account. Other apps are not changed.</div>
+      <div className="owner-panel-title"><h2>Content Management</h2><span>SelectionWay only</span></div>
+      <p className="owner-muted">Manage SelectionWay categories and batches. Newly created batches remain hidden until you choose Show.</p>
     </section>
+    <SelectionWayContentManager/>
     <div className="owner-toolbar"><Link className="owner-secondary" href="/owner/"><ArrowLeft size={14}/> Main Owner Panel</Link></div>
   </main>;
 }
