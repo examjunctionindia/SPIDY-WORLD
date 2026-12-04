@@ -977,3 +977,49 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
 @media(prefers-reduced-motion:reduce){
   .studybee-home .studybee-like-button.is-liked svg{animation:none!important}
 }
+
+
+/* Chill Zone shortcut — upper-left animated pill; destination will be connected later. */
+.studybee-home .studybee-chill-zone{
+  position:relative;
+  z-index:5;
+  width:max-content;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin:14px 0 -44px 0;
+  padding:9px 14px;
+  border:1px solid rgba(116,170,255,.34);
+  border-radius:999px;
+  background:linear-gradient(110deg,rgba(18,31,54,.96),rgba(24,20,43,.96));
+  color:#e7edff;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.35px;
+  box-shadow:0 5px 18px rgba(28,90,180,.13),inset 0 1px 0 rgba(255,255,255,.07);
+  animation:chill-zone-float 3s ease-in-out infinite;
+  overflow:hidden;
+}
+.studybee-home .studybee-chill-zone::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.16) 48%,transparent 70%);
+  transform:translateX(-130%);
+  animation:chill-zone-shimmer 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.studybee-home .chill-zone-spark{color:#8fc2ff;font-size:15px;animation:chill-zone-twinkle 1.8s ease-in-out infinite}
+.studybee-home .chill-zone-arrow{color:#91bfff;font-size:14px;transition:transform .2s ease}
+.studybee-home .studybee-chill-zone:hover .chill-zone-arrow{transform:translate(2px,-2px)}
+@keyframes chill-zone-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes chill-zone-shimmer{0%,65%,100%{transform:translateX(-130%)}82%{transform:translateX(130%)}}
+@keyframes chill-zone-twinkle{0%,100%{opacity:.65;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+@media(max-width:600px){
+  .studybee-home .studybee-chill-zone{margin:12px 0 -42px 0;padding:8px 12px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .studybee-home .studybee-chill-zone,
+  .studybee-home .studybee-chill-zone::before,
+  .studybee-home .chill-zone-spark{animation:none!important}
+}
