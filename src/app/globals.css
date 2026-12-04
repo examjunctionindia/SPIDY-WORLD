@@ -1305,8 +1305,8 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
 }
 
 
-/* Slightly thicker Book Zone pill. */
-.studybee-home .book-zone-pill{padding:6px 11px}
+/* Comfortable Book Zone pill height; preserve horizontal width and styling. */
+.studybee-home .book-zone-pill{padding:7px 11px}
 @media(max-width:600px){
-  .studybee-home .book-zone-pill{padding:6px 11px}
+  .studybee-home .book-zone-pill{padding:7px 11px}
 }
