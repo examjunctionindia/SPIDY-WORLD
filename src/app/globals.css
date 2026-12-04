@@ -1111,3 +1111,21 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
     left:max(12px,env(safe-area-inset-left));
   }
 }
+
+
+/* Refined Book Zone badge spacing and content-sized width. */
+.studybee-home .book-zone-pill{
+  box-sizing:border-box;
+  width:fit-content;
+  max-width:calc(100vw - 92px);
+  gap:12px;
+  padding:8px 16px;
+}
+.studybee-home .book-zone-copy{min-width:0}
+.studybee-home .book-zone-copy strong{white-space:nowrap}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{
+    gap:10px;
+    padding:8px 12px;
+  }
+}
