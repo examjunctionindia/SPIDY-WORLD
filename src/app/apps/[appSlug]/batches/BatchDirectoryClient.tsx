@@ -7,6 +7,7 @@ import { getLearningApp } from '@/data/apps';
 import { learningBatches, type LearningBatch, type BatchTeacher } from '@/data/batches';
 import BatchContentClient from './[batchId]/content/BatchContentClient';
 import { readAppScopedJSON } from '@/lib/app-scoped-storage';
+import { dbRequest } from '@/lib/beatverse-db';
 
 const BATCH_FAVORITES_KEY = 'beat-verse-favorite-batches';
 const FAVORITES_FILTER = 'Favorites';
@@ -29,14 +30,27 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
   }, [appSlug]);
 
   useEffect(() => {
+    let active=true;
+    if(appSlug==='selectionway'){
+      Promise.all([
+        dbRequest<{id:string;name:string;is_visible:boolean}[]>('selectionway_categories?select=id,name,is_visible&is_visible=eq.true&order=display_order.asc,name.asc'),
+        dbRequest<{id:string;batch_code:string;title:string;category_id:string|null;thumbnail_url:string|null;description:string;price:number;is_visible:boolean;display_order:number;category:{name:string}|null}[]>('selectionway_batches?select=id,batch_code,title,category_id,thumbnail_url,description,price,is_visible,display_order,category:selectionway_categories(name)&is_visible=eq.true&order=display_order.asc,created_at.desc')
+      ]).then(([cats,items])=>{
+        if(!active)return;
+        setManagedCategories(cats.map(c=>c.name));
+        setManagedBatches(items.map(item=>({id:item.id,appSlug,name:item.title,thumbnail:item.thumbnail_url||undefined,description:item.description||'',category:item.category?.name||'General',originalPrice:Number(item.price)||0,active:true,teachers:[],batchCode:item.batch_code} as LearningBatch)));
+      }).catch(()=>{if(active){setManagedCategories([]);setManagedBatches([]);}});
+      return ()=>{active=false;};
+    }
     try {
       const ownerData = JSON.parse(window.localStorage.getItem('beat-verse-owner-demo-v1') || '{"batches":[]}') as { batches?: { id:string; appId:string; name:string; category:string; description:string; active:boolean; originalPrice:number|null; discountedPrice:number|null; thumbnail:string; content:{teachers:BatchTeacher[]} }[] };
       const items = (ownerData.batches || []).filter(item => item.appId === appSlug && item.active).map(item => ({ id:item.id, appSlug, name:item.name, thumbnail:item.thumbnail || undefined, description:item.description || '', category:item.category || 'General', originalPrice:item.originalPrice ?? undefined, discountedPrice:item.discountedPrice ?? undefined, active:true, teachers:item.content?.teachers || [] } as LearningBatch));
       setManagedBatches(items);
     } catch { setManagedBatches([]); }
+    return ()=>{active=false;};
   }, [appSlug]);
-
   useEffect(() => {
+    if(appSlug==='selectionway')return;
     try {
       const savedCategories = readAppScopedJSON<string[]>(appSlug,'categories',[],'beat-verse-app-categories-v1');
       setManagedCategories(Array.isArray(savedCategories) ? savedCategories : []);
@@ -139,7 +153,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
                 <a className="batch-card-main" href={managedBatchIds.has(batch.id) ? '#managed-batch' : `/apps/${app.slug}/batches/${batch.id}`} onClick={event => { if(managedBatchIds.has(batch.id)){event.preventDefault();setSelectedManagedBatch(batch);setManagedTab('details');} }}>
                   <div className="batch-thumbnail">
                     {batch.thumbnail ? <img src={batch.thumbnail} alt="" loading="lazy" /> : <BookOpen size={30} />}
-                    <span>#{batch.id.slice(0, 8)}</span>
+                    <span>#{'batchCode' in batch && batch.batchCode ? batch.batchCode : batch.id.slice(0, 8)}</span>
                   </div>
                   <div className="batch-card-info">
                     <h2>{batch.name}</h2>
