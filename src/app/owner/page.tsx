@@ -18,7 +18,8 @@ type MainSettings = { telegramUrl:string; notifications:MainNotice[]; appVisibil
 
 const apiBase = (process.env.NEXT_PUBLIC_BEAT_VERSE_API_URL || '').replace(/\/$/, '');
 const DEMO_KEY='beat-verse-owner-demo-v1';
-function defaultOwnerApps():AppItem[] { return learningApps.map(app=>({id:app.slug,slug:app.slug,name:app.name,tag:app.tag,description:app.description,intro:app.intro,mark:app.mark,tone:app.tone,active:1})); }
+const ACTIVE_APP_SLUGS=['selectionway','carrierwill','vidyagram','parmar-ssc'];
+function defaultOwnerApps():AppItem[] { return learningApps.filter(app=>ACTIVE_APP_SLUGS.includes(app.slug)).map(app=>({id:app.slug,slug:app.slug,name:app.name,tag:app.tag,description:app.description,intro:app.intro,mark:app.mark,tone:app.tone,active:1})); }
 function demoRead():{apps:AppItem[];batches:BatchItem[]} {
   try {
     const saved=localStorage.getItem(DEMO_KEY);
@@ -86,7 +87,7 @@ export default function OwnerPanelPage(){
 
   async function loadApps(){
     setLoading(true);setErrorText('');
-    try{const result=await api<{apps:AppItem[]}>('/api/owner/apps');const source=Array.isArray(result.apps)&&result.apps.length?result.apps:defaultOwnerApps();const list=source.map(app=>({...app,active:main.appVisibility?.[app.slug]===false?0:1}));setApps(list);setSelectedApp(current=>list.some(app=>app.id===current)?current:list[0]?.id||'');}
+    try{const result=await api<{apps:AppItem[]}>('/api/owner/apps');const source=Array.isArray(result.apps)&&result.apps.length?result.apps:defaultOwnerApps();const activeSource=source.filter(app=>ACTIVE_APP_SLUGS.includes(app.slug));const list=(activeSource.length?activeSource:defaultOwnerApps()).map(app=>({...app,active:main.appVisibility?.[app.slug]===false?0:1}));setApps(list);setSelectedApp(current=>list.some(app=>app.id===current)?current:list[0]?.id||'');}
     catch(e){const fallback=defaultOwnerApps().map(app=>({...app,active:main.appVisibility?.[app.slug]===false?0:1}));setApps(fallback);setSelectedApp(current=>fallback.some(app=>app.id===current)?current:fallback[0]?.id||'');setErrorText('App List is using built-in app entries because the app API could not be reached. Show/Hide is saved through Main Website Settings.');}
     finally{setLoading(false);}
   }
@@ -177,26 +178,21 @@ export default function OwnerPanelPage(){
     <div className="owner-alert demo-notice">Owner panel · App Website settings and categories use browser preview storage; permanent saving requires the connected database/API.</div>
     {errorText&&<div className="owner-alert error" role="alert">{errorText}</div>}{message&&<div className="owner-alert success" role="status">{message}</div>}
     {view==='main'?<>
-      <section className="owner-panel owner-overview-editor">
-        <div className="owner-panel-title"><h2>Telegram Link</h2><span>Single link</span></div>
-        <label>Telegram URL<input type="url" placeholder="https://t.me/..." value={main.telegramUrl} onChange={e=>setMain(current=>({...current,telegramUrl:e.target.value}))}/></label>
-        <div className="owner-panel-title"><h2>Notification Management</h2><button type="button" className="owner-secondary" onClick={addMainNotice}><Plus size={14}/> Add notification</button></div>
-        {main.notifications.map(n=><div className="owner-form" key={n.id}>
-          <label>Title<input value={n.title} onChange={e=>patchMainNotice(n.id,{title:e.target.value})}/></label>
-          <label>Message<textarea value={n.body} onChange={e=>patchMainNotice(n.id,{body:e.target.value})}/></label>
-          <label><input type="checkbox" checked={n.active} onChange={e=>patchMainNotice(n.id,{active:e.target.checked})}/> Published</label>
-          <button type="button" className="owner-delete" onClick={()=>setMain(current=>({...current,notifications:current.notifications.filter(x=>x.id!==n.id)}))}><Trash2 size={14}/> Delete</button>
-        </div>)}
-        <button className="owner-primary" disabled={busy} onClick={()=>void saveMainSettings()}><Save size={15}/> Save Main Website Management</button>
-      </section>
       <section className="owner-panel">
         <div className="owner-panel-title"><h2>App List</h2><span>{apps.length} apps</span></div>
-        <p className="owner-muted">Tap an app to open its App Website Management and App Content Management. Show / Hide controls only the app card on the public Main Website.</p>
+        <p className="owner-muted">Main Owner Panel central app launcher hai. Har app ka Visitor Home apne stable path par hai; app-specific settings aur content usi app ke Management mein rahenge.</p>
         {loading?<p className="owner-muted">Loading apps…</p>:apps.map(app=><div className="owner-app-choice" key={app.id}>
-          <button className="owner-app-main" onClick={()=>{setSelectedApp(app.id);setView('app');setAppTab('website');setMessage('');setErrorText('');}}><span className="owner-app-mark">{app.mark||app.name.slice(0,2)}</span><span><strong>{app.name}</strong><small>Tap to manage app</small></span><span aria-hidden="true">›</span></button>
-          <button className="owner-status-toggle" disabled={busy} onClick={()=>void toggleMainApp(app)}>{app.active?'Hide':'Show'}</button>
+          <div className="owner-app-main">
+            <span className="owner-app-mark">{app.slug==='selectionway'?<img src="/app-logos/selectionway.svg" alt="" width="44" height="44"/>:app.slug==='carrierwill'?<img src="/app-logos/carrierwill.svg" alt="" width="44" height="44"/>:app.slug==='vidyagram'?<img src="/app-logos/vidyagram.svg" alt="" width="44" height="44"/>:<img src="/app-logos/parmar-ssc.svg" alt="" width="44" height="44"/>}</span>
+            <span><strong>{app.name}</strong><small>Visitor: /{app.slug}/</small></span>
+          </div>
+          <div className="owner-app-actions">
+            <Link className="owner-secondary" href={`/${app.slug}/`} target="_blank" rel="noreferrer">Visitor Home</Link>
+            <button className="owner-secondary" type="button" disabled title="Secure app-specific password access must be connected server-side before enabling this entry.">Management</button>
+            <button className="owner-status-toggle" disabled={busy} onClick={()=>void toggleMainApp(app)}>{app.active?'Hide':'Show'}</button>
+          </div>
         </div>)}
-        {!loading&&!apps.length&&<p className="owner-muted">No apps available.</p>}
+        {!loading&&!apps.length&&<p className="owner-muted">No active apps available.</p>}
         <div className="owner-toolbar-actions"><button className="owner-secondary" disabled={loading} onClick={()=>void loadApps()}><RefreshCw size={14}/> Refresh App List</button></div>
       </section>
     </>:<>
