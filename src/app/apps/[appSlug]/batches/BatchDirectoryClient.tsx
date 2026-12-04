@@ -143,6 +143,7 @@ export default function BatchDirectoryClient({ appSlug, embedded = false }: { ap
                   </div>
                   <div className="batch-card-info">
                     <h2>{batch.name}</h2>
+                    <span className="batch-category-label">{batch.category || 'General'}</span>
                     <div className="batch-price">
                       {batch.discountedPrice !== undefined ? (
                         <>
