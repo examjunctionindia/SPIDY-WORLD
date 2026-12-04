@@ -68,3 +68,16 @@ export async function signOutOwner(){
 export function isAppManager(session:OwnerSession|null,appSlug:string){
   return Boolean(session?.user?.app_metadata?.role==='app_manager'&&session.user.app_metadata.app_slug===appSlug);
 }
+
+export async function verifyAppManagerSession(appSlug:string):Promise<boolean>{
+  const session=readAppManagerSession();
+  if(!session?.access_token)return false;
+  try{
+    const response=await fetch(`${SUPABASE_URL}/auth/v1/user`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},cache:'no-store'});
+    if(!response.ok){localStorage.removeItem(APP_MANAGER_SESSION_KEY);return false;}
+    const user=await response.json();
+    const valid=user?.app_metadata?.role==='app_manager'&&user?.app_metadata?.app_slug===appSlug;
+    if(!valid)localStorage.removeItem(APP_MANAGER_SESSION_KEY);
+    return valid;
+  }catch{return false;}
+}
