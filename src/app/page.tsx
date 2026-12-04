@@ -26,6 +26,8 @@ function BuiltInAppLogo({ slug, mark }: { slug: string; mark: string }) {
     'vibrant-academy': Mountain, 'sachin-academy': GraduationCap,
   };
   const Icon = iconMap[slug] || GraduationCap;
+  const customLogoMap: Record<string, string> = { selectionway: '/app-logos/selectionway.svg', carrierwill: '/app-logos/carrierwill.svg', vidyagram: '/app-logos/vidyagram.svg', 'parmar-ssc': '/app-logos/parmar-ssc.svg' };
+  if (customLogoMap[slug]) return <span className={`studybee-built-in-logo logo-${slug}`} aria-hidden="true"><img src={customLogoMap[slug]} alt="" width={76} height={76} className="custom-app-logo" style={{ width: '76px', height: '76px', objectFit: 'contain' }} /></span>;
   return <span className={`studybee-built-in-logo logo-${slug}`} aria-hidden="true">
     <span className="built-in-logo-glow" />
     <Icon className="built-in-logo-icon" size={43} strokeWidth={1.8} />
