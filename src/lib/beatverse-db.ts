@@ -44,7 +44,7 @@ export async function signInAppManager(email:string,password:string,appSlug:stri
   if(!response.ok) throw new Error(data.msg || data.message || 'Login failed');
   const role=data.user?.app_metadata?.role;
   const assignedApp=data.user?.app_metadata?.app_slug;
-  if(role!=='app_manager'||assignedApp!==appSlug){
+  if(role!=='owner'&&(role!=='app_manager'||assignedApp!==appSlug)){
     await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${data.access_token}`}});
     throw new Error('This account is not authorized to manage this app.');
   }
@@ -76,7 +76,7 @@ export async function verifyAppManagerSession(appSlug:string):Promise<boolean>{
     const response=await fetch(`${SUPABASE_URL}/auth/v1/user`,{headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`},cache:'no-store'});
     if(!response.ok){localStorage.removeItem(APP_MANAGER_SESSION_KEY);return false;}
     const user=await response.json();
-    const valid=user?.app_metadata?.role==='app_manager'&&user?.app_metadata?.app_slug===appSlug;
+    const valid=user?.app_metadata?.role==='owner'||(user?.app_metadata?.role==='app_manager'&&user?.app_metadata?.app_slug===appSlug);
     if(!valid)localStorage.removeItem(APP_MANAGER_SESSION_KEY);
     return valid;
   }catch{return false;}
