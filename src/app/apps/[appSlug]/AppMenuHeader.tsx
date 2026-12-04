@@ -18,8 +18,8 @@ export default function AppMenuHeader({ app }: { app: LearningApp }) {
   return (
     <header className="topbar app-topbar app-home-header">
       <Link className="app-brand" href="/" aria-label="Back to Beat Verse">
-        <span className={`app-brand-mark app-mark ${app.tone}`}>{settings.logoUrl ? <img src={settings.logoUrl} alt="" /> : app.mark}</span>
-        <span className="app-brand-name">{app.name}<small>BEAT VERSE APP</small></span>
+        <span className={`app-brand-mark app-mark ${app.tone}`}>{settings.logoUrl ? <img src={settings.logoUrl} alt="" /> : app.logo ? <img src={app.logo} alt="" /> : app.mark}</span>
+        <span className="app-brand-name">{app.name}<small>LEARNING APP</small></span>
       </Link>
       <button className="app-menu-trigger" type="button" aria-label={open ? 'Close app menu' : 'Open app menu'} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? <X size={20} /> : <Menu size={20} />}
