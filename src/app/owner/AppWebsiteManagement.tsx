@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Plus, Save, Trash2 } from 'lucide-react';
+import { readAppScopedJSON, writeAppScopedJSON } from '@/lib/app-scoped-storage';
 
 type NavItem = { id:string; title:string; url:string; visible:boolean; order:number };
 type Section = { id:string; title:string; visible:boolean; order:number };
@@ -11,7 +12,7 @@ type AppSettings = {
   navigation:NavItem[]; sections:Section[]; footerLinks:NavItem[];
   officialLinks:{id:string;title:string;url:string}[];
 };
-const KEY='beat-verse-app-website-settings-v1';
+const LEGACY_KEY='beat-verse-app-website-settings-v1';
 const uid=()=>crypto.randomUUID();
 const defaults:AppSettings={
   logoUrl:'',bannerUrl:'',tagline:'',intro:'',menuOpenMode:'drawer',
@@ -26,8 +27,8 @@ export default function AppWebsiteManagement({appId,appName}:{appId:string;appNa
   const [notice,setNotice]=useState('');
   useEffect(()=>{
     try{
-      const all=JSON.parse(localStorage.getItem(KEY)||'{}') as Record<string,AppSettings>;
-      setSettings({...defaults,...(all[appId]||{}),navigation:all[appId]?.navigation||defaults.navigation,sections:all[appId]?.sections||defaults.sections,footerLinks:all[appId]?.footerLinks||defaults.footerLinks,officialLinks:all[appId]?.officialLinks||[]});
+      const stored=readAppScopedJSON<AppSettings>(appId,'website-settings',defaults,LEGACY_KEY);
+      setSettings({...defaults,...stored,navigation:stored.navigation||defaults.navigation,sections:stored.sections||defaults.sections,footerLinks:stored.footerLinks||defaults.footerLinks,officialLinks:stored.officialLinks||[]});
     }catch{setSettings(defaults);}
     setNotice('');
   },[appId]);
@@ -43,7 +44,7 @@ export default function AppWebsiteManagement({appId,appName}:{appId:string;appNa
     patch({sections:[...settings.sections,{id:uid(),title:title.trim(),visible:true,order:settings.sections.length+1}]});
   }
   function save(){
-    try{const all=JSON.parse(localStorage.getItem(KEY)||'{}') as Record<string,AppSettings>;all[appId]=settings;localStorage.setItem(KEY,JSON.stringify(all));setNotice('App Website settings saved in this browser preview.');}
+    try{writeAppScopedJSON(appId,'website-settings',settings);setNotice('App Website settings saved separately for this app in this browser preview.');}
     catch{setNotice('Could not save settings in this browser.');}
   }
   return <section className="owner-panel owner-overview-editor">
