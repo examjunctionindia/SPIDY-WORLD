@@ -1190,3 +1190,78 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
   .studybee-home .book-zone-icon{width:18px;height:18px;flex-basis:18px}
   .studybee-home .book-zone-copy strong{font-size:11.5px}
 }
+
+
+/* Book Zone — compact CHILL ZONE-style fixed corner pill. */
+.studybee-home .book-zone-pill{
+  position:fixed!important;
+  top:max(14px,env(safe-area-inset-top));
+  left:max(18px,calc((100vw - 760px)/2 + 18px));
+  z-index:90!important;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  max-width:calc(100vw - 90px);
+  gap:7px;
+  padding:5px 12px;
+  border:1.5px solid #a8329e;
+  border-radius:999px;
+  background:rgba(36,14,46,.94);
+  box-shadow:0 0 12px rgba(168,50,158,.45);
+  isolation:isolate;
+}
+.studybee-home .book-zone-icon{
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#e58ade;
+}
+.studybee-home .book-zone-icon svg{
+  width:16px;
+  height:16px;
+  display:block;
+}
+.studybee-home .book-zone-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  line-height:1.08;
+}
+.studybee-home .book-zone-label{
+  font-size:8.75px;
+  font-weight:800;
+  letter-spacing:.85px;
+  line-height:1.1;
+  color:#e58ade;
+}
+.studybee-home .book-zone-copy strong{
+  font-size:11.25px;
+  font-weight:600;
+  line-height:1.1;
+  color:#fff;
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{
+    top:max(12px,env(safe-area-inset-top));
+    left:max(12px,env(safe-area-inset-left));
+    gap:7px;
+    padding:5px 12px;
+    max-width:calc(100vw - 84px);
+  }
+  .studybee-home .book-zone-icon,
+  .studybee-home .book-zone-icon svg{
+    width:16px;
+    height:16px;
+  }
+  .studybee-home .book-zone-icon{flex-basis:16px}
+  .studybee-home .book-zone-copy strong{font-size:11px}
+}
