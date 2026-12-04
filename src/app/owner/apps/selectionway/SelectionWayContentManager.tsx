@@ -70,7 +70,7 @@ export default function SelectionWayContentManager(){
     <button className="owner-primary" disabled={busy||!form.title.trim()}>{editingId?<><Save size={14}/> Save Changes</>:<><Plus size={14}/> Create Batch</>}</button>{editingId&&<button className="owner-secondary" type="button" onClick={()=>{setEditingId(null);setForm({title:'',category_id:'',thumbnail_url:'',description:'',price:'0'});}}><X size={14}/> Cancel Edit</button>}
    </form>
    <div className="owner-batch-list"><h3>Existing Batches</h3>{batches.map(b=><div className="owner-batch-item" key={b.id}>
-    <div className="owner-batch-select"><strong>{b.title}</strong><small>{categories.find(c=>c.id===b.category_id)?.name||'General'} · {Number(b.price)===0?'Free':'₹'+Number(b.price).toLocaleString('en-IN')} · {b.is_visible?'Visible':'Hidden'}</small><small>Batch ID: {b.batch_code}</small></div>
+    <div className="owner-batch-select"><strong>{b.title}</strong><small>{categories.find(c=>c.id===b.category_id)?.name||'General'} · {Number(b.price)===0?'Free':'₹'+Number(b.price).toLocaleString('en-IN')} · {b.is_visible?'Visible':'Hidden'}</small><small>Full Batch ID: <code style={{fontSize:'0.78rem',overflowWrap:'anywhere',userSelect:'all'}}>{b.batch_code}</code></small></div>
     <button className="owner-secondary" type="button" disabled={busy} onClick={()=>editBatch(b)}><Pencil size={14}/> Edit</button>
     <button className="owner-status-toggle" type="button" disabled={busy} onClick={()=>void updateBatch(b,{is_visible:!b.is_visible})}>{b.is_visible?<><EyeOff size={14}/> Hide</>:<><Eye size={14}/> Show</>}</button>
     <button className="owner-delete" type="button" disabled={busy} aria-label={'Delete '+b.title} onClick={()=>void deleteBatch(b)}><Trash2 size={14}/></button>
