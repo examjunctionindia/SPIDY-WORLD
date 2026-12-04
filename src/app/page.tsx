@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
-import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight, Heart } from 'lucide-react';
+import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, NotebookText, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight, Heart } from 'lucide-react';
 
 const MOTION_KEY = 'beat-verse-motion-mode';
 const MAIN_SETTINGS_KEY = 'beat-verse-main-website-settings-v1';
@@ -129,8 +129,8 @@ export default function HomePage() {
   return (
     <main className="site-shell studybee-home">
       <header className="topbar">
-        <Link className="book-zone-pill" href="/apps/bee-books" aria-label="Book Zone — Free Notes and PDFs">
-          <span className="book-zone-icon"><LibraryBig size={15} strokeWidth={1.9} /></span>
+        <Link className="book-zone-pill" href="/apps/bee-books" aria-label="Book Zone — BookHub">
+          <span className="book-zone-icon"><NotebookText size={15} strokeWidth={1.9} /></span>
           <span className="book-zone-copy">
             <span className="book-zone-label">BOOK ZONE</span>
             <strong>BookHub</strong>
