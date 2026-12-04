@@ -1097,3 +1097,17 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
 .studybee-home .studybee-hero p.hero-free-tagline{font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:.2px;color:#b9b5ac}
 .studybee-home .hero-free-tagline strong{color:#f5b942;font-weight:800}
 @media(max-width:600px){.studybee-home .hero-logo-book{width:86px;height:86px}.studybee-home .studybee-hero h1{font-size:43px;line-height:1.12}.studybee-home .studybee-hero p.hero-free-tagline{font-size:13px}}
+
+/* Keep Book Zone pinned at the top-left while the homepage scrolls. */
+.studybee-home .book-zone-pill{
+  position:fixed!important;
+  top:max(14px,env(safe-area-inset-top));
+  left:max(18px,calc((100vw - 760px)/2 + 18px));
+  z-index:90;
+}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{
+    top:max(12px,env(safe-area-inset-top));
+    left:max(12px,env(safe-area-inset-left));
+  }
+}
