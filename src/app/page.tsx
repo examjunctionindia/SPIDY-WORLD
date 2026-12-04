@@ -130,7 +130,7 @@ export default function HomePage() {
     <main className="site-shell studybee-home">
       <header className="topbar">
         <Link className="book-zone-pill" href="/apps/bee-books" aria-label="Book Zone — Free Notes and PDFs">
-          <span className="book-zone-icon"><BookOpen size={19} strokeWidth={2} /></span>
+          <span className="book-zone-icon"><LibraryBig size={15} strokeWidth={1.9} /></span>
           <span className="book-zone-copy">
             <span className="book-zone-label">BOOK ZONE</span>
             <strong>BookHub</strong>
