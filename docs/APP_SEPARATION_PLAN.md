@@ -45,3 +45,17 @@ This document records the agreed architecture. It does not itself create a datab
 - Main Panel quick actions must not bypass the app's access control for full settings or content edits. Any master-owner recovery/reset flow must be authenticated and auditable.
 - Passwords must never be stored in plain text, localStorage, or public app settings. Use server-side authentication, secure password hashing/session handling, and server/database authorization checks. Hiding a route or button alone is not security.
 - Keep the app-specific management credential/configuration separate by `app_id`, so an app can later move to its own website without sharing another app's access.
+
+
+## Main Owner Panel — agreed scope (Dec 2026)
+- The Main Owner Panel is a lightweight central app directory, not a Main Website branding editor.
+- Main website name, logo and tagline remain static and are not editable from this panel.
+- The panel shows only the four active app cards, in this order: SelectionWay, CarrierWill, Vidyagram, Parmar SSC. Do not expose inactive/placeholder app entries here.
+- Each app card shows only its app logo and app name, plus these essential actions:
+  - Show / Hide that app's card on the main public home;
+  - Open that app's Visitor Home;
+  - Open that app's Management entry.
+- Opening app management requires that app's own password. The app password must be verified securely on the server; a client-side prompt or browser-only password check is not an authentication implementation.
+- Main panel must not contain per-app Website Settings or Content Management forms. Those remain inside each app's separate management area.
+- Keep the main portal as a launcher only. Each app's routes, settings, content, credentials, media and database records must remain app-scoped, so an app can later be extracted into its own website without redesigning the main portal.
+- The Main Owner Panel must not add unnecessary controls such as main website name/logo/tagline editing, app creation for inactive apps, or shared app content editing unless explicitly approved.
