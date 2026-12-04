@@ -129,11 +129,13 @@ export default function HomePage() {
   return (
     <main className="site-shell studybee-home">
       <header className="topbar">
-        <a className="studybee-chill-zone book-zone-header" href="#book-zone" onClick={(event) => event.preventDefault()} aria-label="Book Zone link will be added soon">
-          <span className="chill-zone-spark" aria-hidden="true">✦</span>
-          <span>Book Zone</span>
-          <span className="chill-zone-arrow" aria-hidden="true">↗</span>
-        </a>
+        <Link className="book-zone-pill" href="/apps/bee-books" aria-label="Book Zone — Free Notes and PDFs">
+          <span className="book-zone-icon"><BookOpen size={19} strokeWidth={2} /></span>
+          <span className="book-zone-copy">
+            <span className="book-zone-label">BOOK ZONE</span>
+            <strong>Free Notes &amp; PDFs</strong>
+          </span>
+        </Link>
         <nav className="top-actions" aria-label="Main navigation">
           <a className="nav-link" href="#about">About</a>
           <button className="icon-button" aria-label="Animation settings" aria-expanded={showMotionSettings} onClick={() => setShowMotionSettings((open) => !open)}><SlidersHorizontal size={17} /></button>
