@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getLearningApp, learningApps } from '@/data/apps';
-import AppMenuHeader from '../apps/AppMenuHeader';
-import AppWebsitePreview from '../apps/AppWebsitePreview';
-import BatchDirectoryClient from '../apps/batches/BatchDirectoryClient';
+import AppMenuHeader from '../apps/[appSlug]/AppMenuHeader';
+import AppWebsitePreview from '../apps/[appSlug]/AppWebsitePreview';
+import BatchDirectoryClient from '../apps/[appSlug]/batches/BatchDirectoryClient';
 
 const activeAppSlugs = ['selectionway', 'carrierwill', 'vidyagram', 'parmar-ssc'];
 
