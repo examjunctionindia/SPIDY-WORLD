@@ -1266,3 +1266,24 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
   .studybee-home .book-zone-icon{flex-basis:15px}
   .studybee-home .book-zone-copy strong{font-size:10.5px}
 }
+
+
+/* Book Zone — slimmer vertical profile while preserving icon and purple styling. */
+.studybee-home .book-zone-pill{
+  padding:2px 11px;
+  min-height:0;
+  line-height:1.05;
+}
+.studybee-home .book-zone-copy{
+  gap:1px;
+  line-height:1.05;
+}
+.studybee-home .book-zone-label{
+  line-height:1.05;
+}
+.studybee-home .book-zone-copy strong{
+  line-height:1.05;
+}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{padding:2px 11px}
+}
