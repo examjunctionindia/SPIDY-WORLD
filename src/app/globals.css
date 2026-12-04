@@ -1296,3 +1296,10 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
 @media(max-width:600px){
   .studybee-home .book-zone-pill{padding:3px 11px}
 }
+
+
+/* Give the Book Zone pill a little more vertical body. */
+.studybee-home .book-zone-pill{padding:5px 11px}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{padding:5px 11px}
+}
