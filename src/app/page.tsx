@@ -129,9 +129,10 @@ export default function HomePage() {
   return (
     <main className="site-shell studybee-home">
       <header className="topbar">
-        <a className="brand" href="#home" aria-label="Beat Verse home">
-          <span className="brand-symbol beatverse-bee-logo"><LibraryBig size={23} strokeWidth={2.1} /></span>
-          <span className="brand-name">{mainSettings.siteName || 'BEAT VERSE'}<small>{mainSettings.tagline || 'YOUR LEARNING UNIVERSE'}</small></span>
+        <a className="studybee-chill-zone book-zone-header" href="#book-zone" onClick={(event) => event.preventDefault()} aria-label="Book Zone link will be added soon">
+          <span className="chill-zone-spark" aria-hidden="true">✦</span>
+          <span>Book Zone</span>
+          <span className="chill-zone-arrow" aria-hidden="true">↗</span>
         </a>
         <nav className="top-actions" aria-label="Main navigation">
           <a className="nav-link" href="#about">About</a>
@@ -153,12 +154,6 @@ export default function HomePage() {
           </div>
         </section>}
       </header>
-
-      <a className="studybee-chill-zone" href="#chill-zone" onClick={(event) => event.preventDefault()} aria-label="Book Zone link will be added soon">
-        <span className="chill-zone-spark" aria-hidden="true">✦</span>
-        <span>Book Zone</span>
-        <span className="chill-zone-arrow" aria-hidden="true">↗</span>
-      </a>
 
       {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
         <div className="studybee-hero-inner">
