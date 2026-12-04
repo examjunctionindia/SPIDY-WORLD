@@ -154,6 +154,12 @@ export default function HomePage() {
         </section>}
       </header>
 
+      <a className="studybee-chill-zone" href="#chill-zone" onClick={(event) => event.preventDefault()} aria-label="Chill Zone link will be added soon">
+        <span className="chill-zone-spark" aria-hidden="true">✦</span>
+        <span>Chill Zone</span>
+        <span className="chill-zone-arrow" aria-hidden="true">↗</span>
+      </a>
+
       {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
         <div className="studybee-hero-inner">
           <div className="hero-logo-wrap" aria-label="Beat Verse logo">
