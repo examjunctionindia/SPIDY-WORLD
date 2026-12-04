@@ -1,6 +1,7 @@
 export const SUPABASE_URL = 'https://yzvwxautsauevfspdqnw.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_dcZFmdlOIQTUzbRUtjNNMA_POLJQHnP';
 export const SESSION_KEY = 'beat-verse-owner-session-v1';
+export const APP_MANAGER_SESSION_KEY = 'beat-verse-app-manager-session-v1';
 
 export type OwnerSession = { access_token:string; refresh_token:string; user:{id:string;app_metadata?:Record<string,unknown>;email?:string} };
 
@@ -47,7 +48,15 @@ export async function signInAppManager(email:string,password:string,appSlug:stri
     await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${data.access_token}`}});
     throw new Error('This account is not authorized to manage this app.');
   }
-  const session=data as OwnerSession; saveSession(session); return session;
+  const session=data as OwnerSession; localStorage.setItem(APP_MANAGER_SESSION_KEY,JSON.stringify(session)); return session;
+}
+export function readAppManagerSession():OwnerSession|null{
+  try{return JSON.parse(localStorage.getItem(APP_MANAGER_SESSION_KEY)||'null') as OwnerSession|null;}catch{return null;}
+}
+export async function signOutAppManager(){
+  const session=readAppManagerSession();
+  if(session?.access_token){try{await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`}});}catch{}}
+  localStorage.removeItem(APP_MANAGER_SESSION_KEY);
 }
 export async function signOutOwner(){
   const session=readSession();
