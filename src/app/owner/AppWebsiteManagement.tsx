@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ExternalLink, Eye } from 'lucide-react';
 
 export default function AppWebsiteManagement({appId,appName}:{appId:string;appName:string}) {
-  const visitorUrl = `/apps/${appId}`;
+  const visitorUrl = `/${appId}/`;
   return <section className="owner-panel owner-overview-editor">
     <div className="owner-panel-title"><h2>{appName} · Website Management</h2><span>Visitor Home</span></div>
     <p className="owner-muted">Yahan se app ki public Visitor Home dekhein. Website design aur fixed settings abhi panel se edit nahi hongi.</p>
