@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { LearningApp } from '@/data/apps';
+import { readAppScopedJSON } from '@/lib/app-scoped-storage';
 
 type AppMenuItem={id:string;title:string;url:string;visible:boolean;order:number};
 type AppSettings={logoUrl?:string;navigation?:AppMenuItem[];menuOpenMode?:'drawer'|'page'};
@@ -11,7 +12,7 @@ type AppSettings={logoUrl?:string;navigation?:AppMenuItem[];menuOpenMode?:'drawe
 export default function AppMenuHeader({ app }: { app: LearningApp }) {
   const [open, setOpen] = useState(false);
   const [settings,setSettings]=useState<AppSettings>({});
-  useEffect(()=>{try{const all=JSON.parse(localStorage.getItem('beat-verse-app-website-settings-v1')||'{}') as Record<string,AppSettings>;setSettings(all[app.slug]||{});}catch{setSettings({});}},[app.slug]);
+  useEffect(()=>{setSettings(readAppScopedJSON<AppSettings>(app.slug,'website-settings',{},'beat-verse-app-website-settings-v1'));},[app.slug]);
   const menuItems=(settings.navigation||[{id:'about',title:'About App',url:'#about',visible:true,order:1},{id:'contact',title:'Contact Us',url:'#contact',visible:true,order:2},{id:'help',title:'Help & Support',url:'#help',visible:true,order:3},{id:'privacy',title:'Privacy Policy',url:'/privacy',visible:true,order:4},{id:'terms',title:'Terms & Conditions',url:'/terms',visible:true,order:5}]).filter(item=>item.visible&&item.title.trim()).sort((a,b)=>a.order-b.order);
 
   return (
