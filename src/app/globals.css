@@ -1026,3 +1026,58 @@ body{background-color:#090807;background-image:radial-gradient(circle,rgba(207,1
 
 /* Book Zone occupies the former brand/logo position in the top bar. */
 .studybee-home .book-zone-header{margin:0!important;flex:0 0 auto}
+
+
+/* Neon Book Zone header pill, replacing the former brand/logo. */
+.studybee-home .book-zone-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex:0 0 auto;
+  min-height:48px;
+  padding:7px 15px 7px 11px;
+  border:1.5px solid #a8329e;
+  border-radius:50px;
+  background:rgba(35,15,45,.75);
+  color:#fff;
+  box-shadow:0 0 15px rgba(168,50,158,.5),inset 0 1px 0 rgba(255,255,255,.07);
+  text-decoration:none;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+.studybee-home .book-zone-pill:hover,
+.studybee-home .book-zone-pill:focus-visible{
+  transform:translateY(-2px);
+  border-color:#d65aca;
+  background:rgba(48,18,58,.9);
+  box-shadow:0 0 20px rgba(198,65,188,.62),0 6px 18px rgba(0,0,0,.25);
+}
+.studybee-home .book-zone-icon{
+  width:32px;height:32px;flex:0 0 32px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  color:#e58ade;
+  background:rgba(168,50,158,.16);
+  border:1px solid rgba(216,91,207,.35);
+}
+.studybee-home .book-zone-copy{display:flex;flex-direction:column;gap:3px;line-height:1.1}
+.studybee-home .book-zone-label{
+  color:#e8a1e1;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.25px;
+}
+.studybee-home .book-zone-copy strong{
+  color:#fff;
+  font-size:13px;
+  font-weight:750;
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .studybee-home .book-zone-pill{min-height:45px;padding:6px 12px 6px 9px;gap:8px}
+  .studybee-home .book-zone-icon{width:30px;height:30px;flex-basis:30px}
+  .studybee-home .book-zone-label{font-size:9px}
+  .studybee-home .book-zone-copy strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .studybee-home .book-zone-pill{transition:none!important}
+}
