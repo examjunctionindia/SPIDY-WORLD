@@ -160,7 +160,37 @@ export default function HomePage() {
       {mainSettings.heroVisible !== false && <section className="hero studybee-hero" id="home" style={mainSettings.heroBannerUrl?{backgroundImage:`linear-gradient(90deg,rgba(8,8,8,.88),rgba(8,8,8,.45)),url(${mainSettings.heroBannerUrl})`,backgroundSize:'cover',backgroundPosition:'center'}:undefined}>
         <div className="studybee-hero-inner">
           <div className="hero-logo-wrap" aria-label="Beat Verse logo">
-            <span className="hero-logo-book beatverse-hero-bee"><LibraryBig size={48} strokeWidth={1.7} /></span>
+            <div className="bv-code-logo">
+              <svg viewBox="0 0 200 200" className="bv-svg" role="img" aria-label="BEAT VERSE logo">
+                <defs>
+                  <radialGradient id="bvBg" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stopColor="#2a1536" />
+                    <stop offset="100%" stopColor="#120c16" />
+                  </radialGradient>
+                  <linearGradient id="bvBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#26b8ff" />
+                    <stop offset="100%" stopColor="#0b7fd1" />
+                  </linearGradient>
+                  <linearGradient id="bvGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#ffe08a" />
+                    <stop offset="100%" stopColor="#c98924" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="url(#bvBg)" />
+                <path d="M56 52 H102 C122 52 132 63 132 76 C132 87 124 94 114 97 C127 100 135 109 135 123 C135 139 122 148 100 148 H56 V134 H98 C110 134 117 129 117 121 C117 112 109 107 96 107 H72 V93 H95 C107 93 114 88 114 79 C114 71 107 66 96 66 H56 Z" fill="url(#bvBlue)" />
+                <rect x="68" y="76" width="26" height="5" rx="2" fill="#ffffff" />
+                <rect x="68" y="85" width="22" height="5" rx="2" fill="#ffffff" />
+                <rect x="68" y="114" width="26" height="5" rx="2" fill="#ffffff" />
+                <rect x="68" y="123" width="22" height="5" rx="2" fill="#ffffff" />
+                <path d="M122 68 H152 V126 L133 146 L133 112 L122 102 Z" fill="#ffffff" />
+                <rect x="128" y="82" width="18" height="5" rx="2" fill="url(#bvBlue)" />
+                <rect x="128" y="92" width="14" height="5" rx="2" fill="url(#bvBlue)" />
+                <ellipse cx="122" cy="56" rx="10" ry="6.5" transform="rotate(-20 122 56)" fill="url(#bvGold)" />
+                <path d="M119 50 L115 43 M125 49 L128 42" stroke="url(#bvGold)" strokeWidth="2.2" strokeLinecap="round" />
+                <ellipse cx="118" cy="46" rx="5" ry="3" transform="rotate(-35 118 46)" fill="#ffffff" opacity="0.85" />
+                <ellipse cx="126" cy="45" rx="5" ry="3" transform="rotate(25 126 45)" fill="#ffffff" opacity="0.85" />
+              </svg>
+            </div>
           </div>
           <h1><span className="hero-welcome-line">Welcome to</span><span className="hero-brand-line">BEAT VERSE</span></h1>
           <p className="hero-free-tagline">Education Must Be <strong>Free</strong> For Everyone</p>
