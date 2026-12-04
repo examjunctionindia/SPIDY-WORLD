@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { dbRequest } from '@/lib/beatverse-db';
+import { readAppScopedJSON } from '@/lib/app-scoped-storage';
 
 type AppHomeSettings = {
   bannerUrl?: string;
@@ -19,12 +20,7 @@ export default function AppWebsitePreview({ appId, appName }: { appId: string; a
   const [externalAppLink, setExternalAppLink] = useState('');
 
   useEffect(() => {
-    try {
-      const all = JSON.parse(localStorage.getItem('beat-verse-app-website-settings-v1') || '{}') as Record<string, AppHomeSettings>;
-      setSettings(all[appId] || {});
-    } catch {
-      setSettings({});
-    }
+    setSettings(readAppScopedJSON<AppHomeSettings>(appId, 'website-settings', {}, 'beat-verse-app-website-settings-v1'));
   }, [appId]);
 
   // Futurekul is the only app allowed to show an external app destination.
