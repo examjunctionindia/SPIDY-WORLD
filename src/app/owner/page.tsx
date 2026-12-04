@@ -208,7 +208,38 @@ export default function OwnerPanelPage(){
             <button className={appTab==='content'?'motion-option selected':'motion-option'} onClick={()=>{setAppTab('content');setMessage('');}}>App Content Management</button>
           </div>
         </section>
-        {appTab==='website'?<AppWebsiteManagement appId={currentApp.id} appName={currentApp.name}/>:<section className="owner-panel owner-content-management"><div className="owner-panel-title"><h2>Content Management</h2><span>App Content</span></div><p className="owner-muted">Content Management ka section tayyar hai. Iske andar ke modules aur fields baad mein final karke add kiye jayenge.</p></section>}
+        {appTab==='website'?<AppWebsiteManagement appId={currentApp.id} appName={currentApp.name}/>:<>
+          <section className="owner-panel owner-content-management">
+            <div className="owner-panel-title"><h2>Content Management</h2><span>App Content</span></div>
+            <p className="owner-muted">Category aur Batch Management abhi tay kiye gaye fields ke saath. Baaki content modules baad mein final honge.</p>
+            <div className="owner-panel-title"><h3>Category Management</h3><span>{appCategories.length} categories</span></div>
+            <form className="owner-form" onSubmit={e=>{e.preventDefault();addCategory();}}>
+              <label>Category Name<input value={newCategory} onChange={e=>setNewCategory(e.target.value)} placeholder="SSC, Railway, Banking…" maxLength={120}/></label>
+              <button className="owner-primary" disabled={!newCategory.trim()||busy}><Plus size={14}/> Add Category</button>
+            </form>
+            <div className="owner-category-list">{appCategories.map(category=><div className="owner-category-chip" key={category}><span>{category}</span><button className="owner-delete" type="button" onClick={()=>deleteCategory(category)}><Trash2 size={13}/> Delete</button></div>)}</div>
+          </section>
+          <section className="owner-panel owner-batch-panel">
+            <div className="owner-panel-title"><h2>Batch Management</h2><span>{batches.length} batches</span></div>
+            <form className="owner-form" onSubmit={createBatch}>
+              <label>Batch Title / Name<input required maxLength={180} value={batchForm.name} onChange={e=>setBatchForm({...batchForm,name:e.target.value})} placeholder="SSC GD 2027"/></label>
+              <label>Select Category<select value={batchForm.category} onChange={e=>setBatchForm({...batchForm,category:e.target.value})}><option value="General">General</option>{appCategories.map(category=><option key={category} value={category}>{category}</option>)}</select></label>
+              <label>Batch Image URL (Optional)<input type="url" value={batchForm.thumbnail} onChange={e=>setBatchForm({...batchForm,thumbnail:e.target.value})}/></label>
+              <label>Description (Optional)<textarea value={batchForm.description} onChange={e=>setBatchForm({...batchForm,description:e.target.value})}/></label>
+              <label>Batch Price (₹)<input type="number" min="0" step="1" value={batchForm.originalPrice} onChange={e=>setBatchForm({...batchForm,originalPrice:e.target.value})} placeholder="0 = Free"/></label>
+              <button className="owner-primary" disabled={busy||!batchForm.name.trim()}><Plus size={14}/> Create Batch</button>
+            </form>
+            <div className="owner-batch-list"><h3>Existing Batches</h3>{batches.map(batch=><div className={selectedBatch===batch.id?'owner-batch-item selected':'owner-batch-item'} key={batch.id}>
+              <button className="owner-batch-select" onClick={()=>setSelectedBatch(batch.id)}><strong>{batch.name}</strong><small>{batch.category} · {batch.originalPrice==null||batch.originalPrice===0?'Free':'₹'+batch.originalPrice} · {batch.active?'Visible':'Hidden'}</small><small>Batch ID: {batch.id}</small></button>
+              <button className="owner-status-toggle" disabled={busy} onClick={async()=>{setBusy(true);try{await api('/api/owner/batches/'+batch.id,{method:'PATCH',body:JSON.stringify({active:!batch.active})});setMessage(batch.active?'Batch hidden.':'Batch shown.');await loadBatches(selectedApp);}catch(e){setErrorText(e instanceof Error?e.message:'Batch visibility update failed.');}finally{setBusy(false);}}}>{batch.active?'Hide':'Show'}</button>
+              <button className="owner-delete" disabled={busy} aria-label={'Delete '+batch.name} onClick={()=>void deleteBatch(batch.id)}><Trash2 size={14}/></button>
+            </div>)}</div>
+          </section>
+          <section className="owner-panel owner-content-management">
+            <div className="owner-panel-title"><h2>Other Content Management</h2><span>To be finalized</span></div>
+            <p className="owner-muted">Teacher, Subject, Chapter, Class, Sheet / Notes aur Links ka andar ka layout baad mein final hoga.</p>
+          </section>
+        </>}
       </>}
     </>}
   </main>;
