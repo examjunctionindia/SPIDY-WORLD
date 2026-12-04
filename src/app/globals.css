@@ -1133,8 +1133,10 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
 
 /* Compact Book Zone badge: clean icon, tighter proportions, no text overlap. */
 .studybee-home .book-zone-pill{
-  position:relative!important;
-  z-index:10!important;
+  position:fixed!important;
+  top:max(14px,env(safe-area-inset-top));
+  left:max(18px,calc((100vw - 760px)/2 + 18px));
+  z-index:90!important;
   box-sizing:border-box;
   display:inline-flex;
   align-items:center;
@@ -1179,6 +1181,8 @@ body{background:#0c0b09;background-image:radial-gradient(ellipse at 50% 4%,rgba(
 }
 @media(max-width:600px){
   .studybee-home .book-zone-pill{
+    top:max(12px,env(safe-area-inset-top));
+    left:max(12px,env(safe-area-inset-left));
     gap:8px;
     padding:6px 14px;
     max-width:175px;
