@@ -188,7 +188,7 @@ export default function OwnerPanelPage(){
           </div>
           <div className="owner-app-actions">
             <Link className="owner-secondary" href={`/${app.slug}/`} target="_blank" rel="noreferrer">Visitor Home</Link>
-            <button className="owner-secondary" type="button" disabled title="Secure app-specific password access must be connected server-side before enabling this entry.">Management</button>
+            {app.slug==='selectionway'?<Link className="owner-secondary" href="/owner/apps/selectionway/login/">Management</Link>:<button className="owner-secondary" type="button" disabled title="Secure app-specific access will be enabled when this app is configured.">Management</button>}
             <button className="owner-status-toggle" disabled={busy} onClick={()=>void toggleMainApp(app)}>{app.active?'Hide':'Show'}</button>
           </div>
         </div>)}
