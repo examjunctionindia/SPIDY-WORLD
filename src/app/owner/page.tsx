@@ -96,7 +96,7 @@ export default function OwnerPanelPage(){
   }
   useEffect(()=>{void loadApps();
     try{const saved=JSON.parse(localStorage.getItem('beat-verse-main-website-settings-v1')||'null');if(saved)setMain({telegramUrl:saved.telegramUrl||'',notifications:Array.isArray(saved.notifications)?saved.notifications:[]});}catch{}
-    const session=readSession();if(session?.access_token)dbRequest<{telegram_url:string|null;notifications:MainNotice[]}>('beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true').then(rows=>{if(rows[0])setMain({telegramUrl:rows[0].telegram_url||'',notifications:rows[0].notifications||[]});}).catch(()=>{});
+    const session=readSession();if(session?.access_token)dbRequest<Array<{telegram_url:string|null;notifications:MainNotice[]}>>('beat_verse_main_settings?select=telegram_url,notifications&singleton=eq.true').then(rows=>{if(rows[0])setMain({telegramUrl:rows[0].telegram_url||'',notifications:rows[0].notifications||[]});}).catch(()=>{});
   },[]);
   useEffect(()=>{if(!selectedApp)return;try{const all=JSON.parse(localStorage.getItem('beat-verse-app-categories-v1')||'{}') as Record<string,string[]>;setAppCategories(Array.isArray(all[selectedApp])?all[selectedApp]:[]);}catch{setAppCategories([]);}},[selectedApp]);
   useEffect(()=>{void loadBatches(selectedApp);},[selectedApp]);
