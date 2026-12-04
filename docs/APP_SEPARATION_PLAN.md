@@ -59,3 +59,18 @@ This document records the agreed architecture. It does not itself create a datab
 - Main panel must not contain per-app Website Settings or Content Management forms. Those remain inside each app's separate management area.
 - Keep the main portal as a launcher only. Each app's routes, settings, content, credentials, media and database records must remain app-scoped, so an app can later be extracted into its own website without redesigning the main portal.
 - The Main Owner Panel must not add unnecessary controls such as main website name/logo/tagline editing, app creation for inactive apps, or shared app content editing unless explicitly approved.
+
+
+## Stable URL paths and Main Panel separation
+- The main portal owns the root path `/` and the central Main Owner Panel. The Main Owner Panel remains a separate portal-level launcher; it is not embedded inside any individual app.
+- Use these stable visitor paths while the apps are hosted together:
+  - SelectionWay: `/selectionway/`
+  - CarrierWill: `/carrierwill/`
+  - Vidyagram: `/vidyagram/`
+  - Parmar SSC: `/parmar-ssc/`
+- Keep each app's permanent identity as its stable `app_id` / slug (for example `selectionway`). A URL path is only a route/alias and must not be used as the database identity.
+- Keep each app's visitor routes, batch/content routes, settings, media and management configuration inside its app namespace. Shared components may be reused, but they must receive the selected `app_id` explicitly and never assume data belongs to the Main Portal.
+- The Main Owner Panel app card should use an app registry entry containing the stable app ID and current visitor destination. While combined, the destination is the stable path above. After an app is extracted, change that destination to its independent website URL; the central panel and the other apps do not need to be rebuilt or moved.
+- When an app is extracted, its internal links should resolve against that app's own site base URL. Do not leave cross-app links or data queries dependent on the Main Portal's domain/path.
+- Management entry continues to follow the agreed secure flow: Main Owner Panel selects the app, app-specific password is verified server-side, then that app's management opens. Do not expose a direct unauthenticated management URL or put app passwords in the URL.
+- Future migration must preserve the app ID, migrate only matching app records and assets, then test visitor routes, content routes, management access and app-card destination. This keeps the Main Owner Panel independent from each app's future hosting choice.
