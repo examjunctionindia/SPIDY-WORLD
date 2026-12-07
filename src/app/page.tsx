@@ -4,7 +4,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import SpidyJunctionBatchListing from '@/components/SpidyJunctionBatchListing';
 import { learningApps as fallbackApps } from '@/data/apps';
 import { dbRequest } from '@/lib/beatverse-db';
 import { Bell, BookOpen, Sparkles, X, SlidersHorizontal, ShieldCheck, GraduationCap, Atom, Target, Brain, Trophy, Landmark, FlaskConical, BookMarked, LibraryBig, NotebookText, Bug, BadgeCheck, BriefcaseBusiness, FileText, Mountain, Building2, Send, ArrowRight, Heart } from 'lucide-react';
@@ -212,7 +211,6 @@ export default function HomePage() {
         <span className="studybee-telegram-arrow"><ArrowRight size={23} /></span>
       </a>
 
-      <SpidyJunctionBatchListing />
       {mainSettings.aboutVisible !== false && <section className="join-banner studybee-about" id="about"><div className="join-icon"><BookOpen size={23} /></div><div><h3>{mainSettings.aboutTitle || 'One place. Many possibilities.'}</h3><p>{mainSettings.aboutDescription || 'Find your learning space with SPIDY WORLD.'}</p></div><span className="banner-spark">✦</span></section>}      
       {showLimitedOffer && <div role="presentation" onClick={() => setShowLimitedOffer(false)} style={{position:'fixed',inset:0,zIndex:3000,display:'grid',placeItems:'center',padding:18,background:'rgba(0,0,0,.78)',backdropFilter:'blur(7px)'}}>
         <section role="dialog" aria-modal="true" aria-labelledby="limited-offer-title" onClick={event => event.stopPropagation()} style={{position:'relative',width:'min(100%,460px)',maxHeight:'min(78dvh,620px)',overflowY:'auto',padding:'34px 24px 26px',border:'1px solid rgba(217,183,107,.42)',borderRadius:22,background:'radial-gradient(ellipse at top,#302515,#151411 70%)',boxShadow:'0 24px 80px rgba(0,0,0,.55)',color:'#f3ead8',textAlign:'center'}}>
