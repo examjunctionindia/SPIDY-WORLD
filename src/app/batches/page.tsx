@@ -1,1 +1,0 @@
-import BatchExplorer from './BatchExplorer';export default function BatchesPage(){return <BatchExplorer/>}
