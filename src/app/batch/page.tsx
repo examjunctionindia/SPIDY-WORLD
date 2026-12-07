@@ -1,0 +1,1 @@
+import {Suspense} from 'react';import BatchOpen from './BatchOpen';export default function BatchPage(){return <Suspense fallback={<div className="grid min-h-screen place-items-center bg-[#111] text-white">Batch loading…</div>}><BatchOpen/></Suspense>}
