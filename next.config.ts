@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
-  ...(isGitHubPages ? { basePath: '/beat-verse' } : {}),
+  ...(isGitHubPages ? { basePath: '/SPIDY-WORLD' } : {}),
 };
 
 export default nextConfig;
